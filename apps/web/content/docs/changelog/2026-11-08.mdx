@@ -1,31 +1,27 @@
 ---
 title: "November 8, 2026"
-description: "Plan and Prompt Input AI element tutorials, monochrome token consistency, and clearer disabled states."
+description: "AI element tutorials, monochrome token consistency, and clearer disabled states."
 date: "2026-11-08"
 ---
 
 import { PlanDemo } from "@/examples/plan-demo";
-import { PromptInputDemo } from "@/examples/prompt-input-demo";
 import { QueueDemo } from "@/examples/queue-demo";
 import { ReasoningDemo } from "@/examples/reasoning-demo";
 import { SourcesDemo } from "@/examples/sources-demo";
 import { StackTraceDemo } from "@/examples/stack-trace-demo";
 import { SubagentDemo } from "@/examples/subagent-demo";
-import { SuggestionDemo } from "@/examples/suggestion-demo";
 import { TaskDemo } from "@/examples/task-demo";
 import { TestResultsDemo } from "@/examples/test-results-demo";
 import { ToolDemo } from "@/examples/tool-demo";
 
-This release adds eleven AI element tutorials — **Plan** and **Prompt Input** — plus a monochrome token pass that fixes disabled states across buttons, input groups, OTP inputs, and browser select controls.
+This release adds nine AI element tutorials, including **Plan**, plus a monochrome token pass that fixes disabled states across buttons, input groups, OTP inputs, and browser select controls.
 
 - [Plan](#plan): Stream an agent plan with step status.
-- [Prompt Input](#prompt-input): Composer with attachments, model, and effort pickers.
 - [Queue](#queue): Grouped todo list with pending and completed sections.
 - [Reasoning](#reasoning): Streaming thinking block with collapsible trace.
 - [Sources](#sources): Collapsible list of agent source citations.
 - [Stack Trace](#stack-trace): Failed command with parsed stack frames.
 - [Subagent](#subagent): Live trace of a delegated task with nested tool calls.
-- [Suggestion](#suggestion): Starter prompts above the composer.
 - [Task](#task): Multi-step agent task with running, done, and error states.
 - [Test Results](#test-results): Grouped trace of suites, tests, and failures.
 - [Tool](#tool): Tool call with running, done, error, denied, and approval states.
@@ -88,57 +84,6 @@ import {
 ```
 
 See the [Plan docs](/docs/ai-elements/plan) for the full composition.
-
-<hr className="my-16 border-border/40" />
-
-### Prompt Input
-
-<ComponentPreview name="prompt-input-demo" title="prompt-input-demo.tsx" src="examples/prompt-input-demo.tsx" previewClassName="h-auto py-8">
-  <PromptInputDemo />
-</ComponentPreview>
-
-**Prompt Input** is a composer for chat and agent surfaces. Attachment chips sit above a textarea, and a bottom bar holds the attach action, two pickers, and the send button. It is a composition over InputGroup, Attachment, Dropdown Menu, and Button.
-
-#### Installation
-
-<Steps>
-  <Step>Install the primitives</Step>
-
-```bash
-npx frakment add input-group attachment dropdown-menu button
-```
-
-<Step>Use it in your app</Step>
-
-```tsx
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupTextarea,
-} from "@/components/ui/input-group";
-```
-
-</Steps>
-
-#### Minimal usage
-
-```tsx
-<InputGroup>
-  <InputGroupAddon align="block-start">{/* attachments */}</InputGroupAddon>
-  <InputGroupTextarea placeholder="Ask the agent..." />
-  <InputGroupAddon align="block-end">
-    <InputGroupButton aria-label="Attach files" size="icon-sm" variant="outline">
-      <PlusIcon />
-    </InputGroupButton>
-    <InputGroupButton type="submit" size="icon-sm" variant="default" aria-label="Send">
-      <ArrowUpIcon />
-    </InputGroupButton>
-  </InputGroupAddon>
-</InputGroup>
-```
-
-See the [Prompt Input docs](/docs/ai-elements/prompt-input) for the full composition.
 
 <hr className="my-16 border-border/40" />
 
@@ -418,47 +363,6 @@ See the [Subagent docs](/docs/ai-elements/subagent) for the full composition.
 
 <hr className="my-16 border-border/40" />
 
-### Suggestion
-
-<ComponentPreview name="suggestion-demo" title="suggestion-demo.tsx" src="examples/suggestion-demo.tsx" previewClassName="h-auto py-8">
-  <SuggestionDemo />
-</ComponentPreview>
-
-**Suggestion** renders a horizontal row of starter prompts above the composer. Clicking one sends it immediately. The row scrolls horizontally and fades its edges.
-
-#### Installation
-
-<Steps>
-  <Step>Install the primitives</Step>
-
-```bash
-npx frakment add input-group bubble message button
-```
-
-<Step>Use it in your app</Step>
-
-```tsx
-import { Button } from "@/components/ui/button";
-```
-
-</Steps>
-
-#### Minimal usage
-
-```tsx
-<div className="scroll-fade-x no-scrollbar flex gap-2 overflow-x-auto">
-  {suggestions.map((suggestion) => (
-    <Button key={suggestion} variant="outline" size="sm" onClick={() => send(suggestion)}>
-      {suggestion}
-    </Button>
-  ))}
-</div>
-```
-
-See the [Suggestion docs](/docs/ai-elements/suggestion) for the full composition.
-
-<hr className="my-16 border-border/40" />
-
 ### Task
 
 <ComponentPreview name="task-demo" title="task-demo.tsx" src="examples/task-demo.tsx" previewClassName="h-auto py-8">
@@ -637,7 +541,6 @@ If you previously installed the `ai` registry item, delete the `lib/ai/` folder 
 + import { createChat } from "@frakment/ai"
 ```
 
-See the [Chat docs](/docs/ai-elements/chat) for a current AI integration example.
 
 <hr className="my-16 border-border/40" />
 

@@ -32,7 +32,6 @@ import { BadgeDemo } from "@/examples/badge-demo";
 import { BreadcrumbDemo } from "@/examples/breadcrumb-demo";
 import { ButtonDemo } from "@/examples/button-demo";
 import { CardDemo } from "@/examples/card-demo";
-import { ChatDemo } from "@/examples/chat-demo";
 import { CheckboxDemo } from "@/examples/checkbox-demo";
 import { CodeBlockDemo } from "@/examples/code-block-demo";
 import { CollapsibleDemo } from "@/examples/collapsible-demo";
@@ -48,13 +47,11 @@ import { LabelDemo } from "@/examples/label-demo";
 import { LoginFormBranded } from "@/examples/login-form-branded";
 import { MarkerDemo } from "@/examples/marker-demo";
 import { MessageDemo } from "@/examples/message-demo";
-import { ModelSelectorDemo } from "@/examples/model-selector-demo";
 import { NumberFlowDemo } from "@/examples/number-flow-demo";
 import { PaginationDemo } from "@/examples/pagination-demo";
 import { PlanDemo } from "@/examples/plan-demo";
 import { PopoverDemo } from "@/examples/popover-demo";
 import { ProgressDemo } from "@/examples/progress-demo";
-import { PromptInputDemo } from "@/examples/prompt-input-demo";
 import { RadioGroupDemo } from "@/examples/radio-group-demo";
 import { ReasoningDemo } from "@/examples/reasoning-demo";
 import { SelectDemo } from "@/examples/select-demo";
@@ -67,7 +64,6 @@ import { SonnerDemo } from "@/examples/sonner-demo";
 import { SpinnerDemo } from "@/examples/spinner-demo";
 import { StackTraceDemo } from "@/examples/stack-trace-demo";
 import { SubagentDemo } from "@/examples/subagent-demo";
-import { SuggestionDemo } from "@/examples/suggestion-demo";
 import { SwitchDemo } from "@/examples/switch-demo";
 import { TabsDemo } from "@/examples/tabs-demo";
 import { TaskDemo } from "@/examples/task-demo";
@@ -84,10 +80,8 @@ import { cn } from "@/lib/utils";
 
 const previewGroups = {
   "ai-elements": [
-    { id: "chat-demo", label: "Chat", cli: "npx frakment add chat" },
     { id: "plan-demo", label: "Plan", cli: "npx frakment add plan" },
     { id: "tool-demo", label: "Tool", cli: "npx frakment add tool" },
-    { id: "message-demo", label: "Message", cli: "npx frakment add message" },
     { id: "reasoning-demo", label: "Reasoning", cli: "npx frakment add trace" },
     {
       id: "stack-trace-demo",
@@ -116,21 +110,6 @@ const previewGroups = {
       cli: "npx frakment add code-block",
     },
     { id: "empty-demo", label: "Empty", cli: "npx frakment add empty" },
-    {
-      id: "prompt-input-demo",
-      label: "Prompt Input",
-      cli: "npx frakment add input-group attachment dropdown-menu",
-    },
-    {
-      id: "model-selector-demo",
-      label: "Model Selector",
-      cli: "npx frakment add dropdown-menu input-group",
-    },
-    {
-      id: "suggestion-demo",
-      label: "Suggestion",
-      cli: "npx frakment add input-group message",
-    },
   ],
   components: [
     { id: "accordion", label: "Accordion", cli: "npx frakment add accordion" },
@@ -269,17 +248,12 @@ const previews = {
   tooltip: TooltipDemo,
   "tool-demo": ToolDemo,
   trace: TraceDemo,
-  "chat-demo": ChatDemo,
   "plan-demo": PlanDemo,
   "code-block-demo": CodeBlockDemo,
   "empty-demo": EmptyDemo,
-  "message-demo": MessageDemo,
-  "model-selector-demo": ModelSelectorDemo,
-  "prompt-input-demo": PromptInputDemo,
   "reasoning-demo": ReasoningDemo,
   "stack-trace-demo": StackTraceDemo,
   "subagent-demo": SubagentDemo,
-  "suggestion-demo": SuggestionDemo,
   "task-demo": TaskDemo,
   "terminal-demo": TerminalDemo,
   "test-results-demo": TestResultsDemo,

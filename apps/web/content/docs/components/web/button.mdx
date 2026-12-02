@@ -3,7 +3,6 @@ title: Button
 description: Displays a button or a component that behaves like a button.
 ---
 
-<DocsBaseSwitcher base="web" component="button" className="mb-6" />
 
 import { ButtonDemo } from "@/examples/button-demo";
 import { ButtonDefault } from "@/examples/button-default";
@@ -290,7 +289,7 @@ For grouped actions, see [Button Group](/docs/components/web/button-group). A qu
       default: "default",
       description: "The dimensions of the button.",
     },
-    { name: "href", type: "string", description: "Renders a native anchor with this URL instead of a button. When set, button-only props (type, disabled, form*, name, value) are ignored." },
+    { name: "href", type: "string", description: "Renders a HTML anchor with this URL instead of a button. When set, button-only props (type, disabled, form*, name, value) are ignored." },
     { name: "target", type: "string", description: "Anchor target (for example, _blank). Only applies when href is set." },
     { name: "rel", type: "string", description: "Anchor rel attribute. Use noopener noreferrer with target=_blank. Only applies when href is set." },
     { name: "download", type: "string | boolean", description: "Prompts the browser to download the linked URL. Only applies when href is set." },
@@ -317,7 +316,7 @@ For grouped actions, see [Button Group](/docs/components/web/button-group). A qu
       name: "type",
       type: "button | submit | reset",
       default: "submit",
-      description: "The native button type. Defaults to submit per HTML spec. Set to button when not submitting a form. Ignored when href is set.",
+      description: "The HTML button type. Defaults to submit per HTML spec. Set to button when not submitting a form. Ignored when href is set.",
     },
   ]}
 />

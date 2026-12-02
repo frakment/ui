@@ -1,6 +1,6 @@
 ---
 title: "November 15, 2026"
-description: "Label drops radix, message consolidates, marker/attachment/switch/progress/slider/tooltip ship native, and dialog/item/checkbox/hover-card/tabs join them with docs migration to web paths."
+description: "Label drops radix, message consolidates, components adopt first-party implementations, and docs migrate to web paths."
 date: "2026-11-15"
 ---
 
@@ -22,13 +22,13 @@ import { FieldDemo } from "@/examples/field-demo";
 import { CodeBlockDemo } from "@/examples/code-block-demo";
 import { TextareaDemo } from "@/examples/textarea-demo";
 
-Nine components ship native today, alongside the earlier consolidations in this date. **Label** drops radix, **Message** consolidates four primitives into one, **Marker**, **Attachment**, **Switch**, **Progress**, **Slider**, **Tooltip** drop to native implementations, and **Dialog**, **Item**, **Checkbox**, **Hover Card**, **Tabs** join them with a full native rewrite. Four already-native components move their docs to `/docs/components/web/`.
+Nine components join the registry today, alongside the earlier consolidations in this release. **Label** drops radix, **Message** consolidates four primitives into one, **Marker**, **Attachment**, **Switch**, **Progress**, **Slider**, and **Tooltip** use first-party implementations, and **Dialog**, **Item**, **Checkbox**, **Hover Card**, and **Tabs** are rewritten without Radix. Four components move their docs to `/docs/components/web/`.
 
-- [Label](#label): Native element, drops radix.
+- [Label](#label): HTML element, drops radix.
 - [Message consolidation](#message-consolidation): One component for message, bubble, and scroller.
-- [Marker, Attachment, Switch, Progress](#marker-attachment-switch-progress): Native primitives, `as` and `motion` props.
-- [Slider, Tooltip](#slider-tooltip): Last two radix-only drop to native.
-- [Native primitives (Dialog, Item, Checkbox, Hover Card, Tabs)](#native-primitives-dialog-item-checkbox-hover-card-tabs): Native rewrites, drop radix.
+- [Marker, Attachment, Switch, Progress](#marker-attachment-switch-progress): First-party primitives, `as` and `motion` props.
+- [Slider, Tooltip](#slider-tooltip): Last two radix-only components use first-party implementations.
+- [First-party primitives (Dialog, Item, Checkbox, Hover Card, Tabs)](#first-party-primitives-dialog-item-checkbox-hover-card-tabs): Rewrites without Radix.
 - [Docs migration (Empty, Field, Code Block, Textarea)](#docs-migration-empty-field-code-block-textarea): Move to `web/` paths.
 
 <hr className="my-16 border-border/40" />
@@ -39,7 +39,7 @@ Nine components ship native today, alongside the earlier consolidations in this 
   <LabelDemo />
 </ComponentPreview>
 
-**Label** renders a native `<label>` that forwards clicks to its associated control via `htmlFor`. Behavior is unchanged for consumers using `htmlFor` and `className`. The mousedown guard that prevents double-click text selection is preserved. The `as` prop is intentionally not added: a polymorphic label would lose the `htmlFor` association.
+**Label** renders an HTML `<label>` that forwards clicks to its associated control via `htmlFor`. Behavior is unchanged for consumers using `htmlFor` and `className`. The mousedown guard that prevents double-click text selection is preserved. The `as` prop is intentionally not added: a polymorphic label would lose the `htmlFor` association.
 
 #### Installation
 
@@ -112,9 +112,9 @@ npx frakment@latest add message
 <ComponentPreview name="progress" title="progress.tsx" previewClassName="h-auto py-8">
   <ProgressDemo />
 </ComponentPreview>
-Four more components drop `radix-ui` and ship as native primitives. **Marker** and **Attachment** replace the `asChild` prop with `as` for polymorphic rendering. **Switch** and **Progress** expose a `motion` prop so you can override the CSS transition without editing the file.
+Four more components drop `radix-ui` and use first-party primitives. **Marker** and **Attachment** replace the `asChild` prop with `as` for polymorphic rendering. **Switch** and **Progress** expose a `motion` prop so you can override the CSS transition without editing the file.
 
-All four now render with `role=switch` / `role=progressbar` / native `<div>` + `aria-*` attributes directly, so the shipped file has no external primitive dependency. `prefers-reduced-motion` disables transitions automatically, and inline style changes suppress the internal transition via `useMotionGuard`.
+All four now render with `role=switch` / `role=progressbar` / semantic `<div>` and `aria-*` attributes directly, so the shipped file has no external primitive dependency. `prefers-reduced-motion` disables transitions automatically, and inline style changes suppress the internal transition via `useMotionGuard`.
 
 ```bash
 npx frakment@latest add marker attachment switch progress
@@ -155,7 +155,7 @@ npx frakment@latest add marker attachment switch progress
 <ComponentPreview name="tooltip" title="tooltip.tsx" previewClassName="h-auto py-8">
   <TooltipDemo />
 </ComponentPreview>
-The last two Radix primitives drop to native implementations. **Slider** renders `<div role="slider">` per thumb with pointer and keyboard handling in a single file. **Tooltip** renders `<div role="tooltip">` with automatic positioning, hover/focus trigger, and portal. `radix-ui` is no longer a runtime dependency for either.
+The last two Radix primitives are replaced with direct implementations. **Slider** renders `<div role="slider">` per thumb with pointer and keyboard handling in a single file. **Tooltip** renders `<div role="tooltip">` with automatic positioning, hover/focus trigger, and portal. `radix-ui` is no longer a runtime dependency for either.
 
 `TooltipTrigger` replaces the Radix `asChild` pattern with an `as` prop (R16). `asChild` stays for backward compat (deprecated) but `as={Button}` is the recommended call.
 
@@ -180,7 +180,7 @@ Arrow keys step, Home/End jump, Page Up/Down step × 10. Multi-thumb sliders res
 
 <hr className="my-16 border-border/40" />
 
-### Native primitives (Dialog, Item, Checkbox, Hover Card, Tabs)
+### First-party primitives (Dialog, Item, Checkbox, Hover Card, Tabs)
 
 <ComponentPreview name="dialog" title="dialog.tsx" previewClassName="h-auto py-8">
   <DialogDemo />
@@ -202,7 +202,7 @@ Arrow keys step, Home/End jump, Page Up/Down step × 10. Multi-thumb sliders res
   <TabsDemo />
 </ComponentPreview>
 
-**Dialog**, **Item**, **Checkbox**, **Hover Card**, and **Tabs** now ship as native implementations. **Dialog** renders a `role="dialog"` surface with `aria-modal`, focus trap, Escape close, click-outside close, focus restore, and a `motion` prop. **Hover Card** runs on a self-contained `computePosition` with portal, `openDelay`, and `closeDelay`. **Tabs** implements the WAI-ARIA tabs pattern with roving tabindex and arrow-key navigation. **Checkbox** and **Item** replace the Radix Slot with the polymorphic `as` prop (`asChild` stays for backward compatibility).
+**Dialog**, **Item**, **Checkbox**, **Hover Card**, and **Tabs** now use first-party implementations. **Dialog** renders a `role="dialog"` surface with `aria-modal`, focus trap, Escape close, click-outside close, focus restore, and a `motion` prop. **Hover Card** runs on a self-contained `computePosition` with portal, `openDelay`, and `closeDelay`. **Tabs** implements the WAI-ARIA tabs pattern with roving tabindex and arrow-key navigation. **Checkbox** and **Item** replace the Radix Slot with the polymorphic `as` prop (`asChild` stays for backward compatibility).
 
 **Changed:**
 
@@ -244,5 +244,4 @@ npx frakment@latest add dialog item checkbox hover-card tabs
 **Changed:**
 
 - Docs moved from `/docs/components/<name>` to `/docs/components/web/<name>`.
-- Each page now renders `<DocsBaseSwitcher base="web" component="<name>" />`.
 - All install snippets and related-component links point to the new paths.

@@ -2,7 +2,7 @@
   "name": "@frakment/site",
   "version": "0.0.1",
   "private": true,
-  "description": "Composable and accessible UI primitives for React and React Native with motion built in, customizable styling and AI-ready tooling.",
+  "description": "Composable and accessible UI primitives for React with motion built in, customizable styling and AI-ready tooling.",
   "license": "MIT",
   "author": "The Frakment Authors (https://github.com/frakment/ui)",
   "type": "module",
@@ -26,8 +26,8 @@
     "docs:audit:prose": "textlint --config config/textlint.json \"apps/web/content/docs/**/*.mdx\" README.md",
     "fix": "ultracite fix",
     "prepare": "node scripts/install-hooks.ts",
-    "registry:audit": "node scripts/workspaces.ts registry:audit @frakment/web @frakment/native",
-    "registry:build": "node scripts/workspaces.ts registry:build @frakment/web @frakment/native",
+    "registry:audit": "node scripts/workspaces.ts registry:audit @frakment/web",
+    "registry:build": "node scripts/workspaces.ts registry:build @frakment/web",
     "registry:count": "node scripts/component-count.ts",
     "registry:validate": "node scripts/workspaces.ts registry:validate @frakment/web",
     "release": "node scripts/workspaces.ts build && changeset publish",
@@ -37,7 +37,7 @@
     "test:watch": "node scripts/workspaces.ts test:watch @frakment/web",
     "tooling:typecheck": "tsc --noEmit -p tooling/tsconfig.json",
     "pretypecheck": "node scripts/workspaces.ts build",
-    "typecheck": "tsc --noEmit -p tooling/tsconfig.json && node scripts/workspaces.ts typecheck frakment @frakment/web @frakment/native",
+    "typecheck": "tsc --noEmit -p tooling/tsconfig.json && node scripts/workspaces.ts typecheck frakment @frakment/web",
     "version:packages": "changeset version"
   },
   "overrides": {

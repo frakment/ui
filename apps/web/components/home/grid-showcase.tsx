@@ -10,7 +10,6 @@ import { AttachmentImage } from "@/examples/attachment-image";
 import { AvatarDemo } from "@/examples/avatar-demo";
 import { BadgeDemo } from "@/examples/badge-demo";
 import { ButtonDemo } from "@/examples/button-demo";
-import { CardImage } from "@/examples/card-image";
 import { InputOTPDemo } from "@/examples/input-otp-demo";
 import { PaginationDemo } from "@/examples/pagination-demo";
 import { RadioGroupDemo } from "@/examples/radio-group-demo";
@@ -86,14 +85,6 @@ const items: ShowcaseItem[] = [
     description: "A button component with multiple variants and sizes",
     scale: "scale-100",
     component: <ButtonDemo />,
-  },
-  {
-    id: "card",
-    category: "components",
-    title: "Card",
-    description: "A card component with a header, body, and footer",
-    scale: "scale-55",
-    component: <CardImage />,
   },
   {
     id: "input-otp",

@@ -8,8 +8,6 @@ import { PopoverDemo } from "@/examples/popover-demo";
 import { SelectDemo } from "@/examples/select-demo";
 import { BadgeDemo } from "@/examples/badge-demo";
 import { AvatarDemo } from "@/examples/avatar-demo";
-import { NativeSeparatorDemo } from "@/examples/native/separator-demo";
-import { NativeButtonGroupDemo } from "@/examples/native/button-group-demo";
 import { CollapsibleDemo } from "@/examples/collapsible-demo";
 import { BreadcrumbDemo } from "@/examples/breadcrumb-demo";
 import { InputOTPDemo } from "@/examples/input-otp-demo";
@@ -24,7 +22,6 @@ This release adds **Popover**, migrates **Select**, **Separator**, **Badge**, **
 - [`as` prop rollout](#as-prop-rollout-badge-collapsible-button-group-text): Removes `asChild` from Badge and Collapsible Trigger, adds `as` to Button Group Text.
 - [Separator](#separator): No more `radix-ui`.
 - [Button Group](#button-group): Own primitive replaces the Radix Slot.
-- [Native Separator & Button Group](#native-separator--button-group): Native ports.
 
 <hr className="my-16 border-border/40" />
 
@@ -148,7 +145,7 @@ See the [Button Group docs](/docs/components/web/button-group).
   <SelectDemo />
 </ComponentPreview>
 
-**Select** no longer depends on `radix-ui`. The listbox has two placement modes: `item-aligned` (default, overlaps the selected item with the trigger) and `popper` (anchors below the trigger). Keyboard navigation, type-ahead, and form submission follow the native select contract.
+**Select** no longer depends on `radix-ui`. The listbox has two placement modes: `item-aligned` (default, overlaps the selected item with the trigger) and `popper` (anchors below the trigger). Keyboard navigation, type-ahead, and form submission follow standard select behavior.
 
 **Changed:**
 
@@ -260,7 +257,7 @@ See the [Breadcrumb docs](/docs/components/web/breadcrumb).
   <InputOTPDemo />
 </ComponentPreview>
 
-**Input OTP** no longer depends on `input-otp`. The field renders a real hidden `<input>` so paste, backspace, arrow navigation, and form submission work natively. Each slot is a styled sibling driven by the input value.
+**Input OTP** no longer depends on `input-otp`. The field renders a real hidden `<input>` so paste, backspace, arrow navigation, and form submission work with standard input behavior. Each slot is a styled sibling driven by the input value.
 
 **Changed:**
 
@@ -271,48 +268,3 @@ See the [Breadcrumb docs](/docs/components/web/breadcrumb).
 See the [Input OTP docs](/docs/components/web/input-otp).
 
 <hr className="my-16 border-border/40" />
-
-### Native Separator & Button Group
-
-<ComponentPreview name="native/separator" src="../../apps/native/registry/separator.tsx" title="separator.tsx" previewClassName="h-auto py-8">
-  <NativeSeparatorDemo />
-</ComponentPreview>
-
-<ComponentPreview name="native/button-group" src="../../apps/native/registry/button-group.tsx" title="button-group.tsx" previewClassName="h-auto py-8">
-  <NativeButtonGroupDemo />
-</ComponentPreview>
-
-**Separator** and **Button Group** are now available for React Native via Expo. Separator renders as a `View` with a 1px line. Button Group lays out children in a row or column, strips the inner border and radius on adjacent children, and paints the separator variant with the `input` token so it matches the web composition.
-
-Both read colors from `useThemeColors()`, so light and dark mode track the device system preference.
-
-#### Installation
-
-<Steps>
-  <Step>Install Separator first</Step>
-
-Copy from the [Separator docs](/docs/components/native/separator). No CLI flag for native yet.
-
-<Step>Install Button Group</Step>
-
-Copy from the [Button Group docs](/docs/components/native/button-group).
-
-</Steps>
-
-#### Minimal usage
-
-```tsx
-import { Separator } from "@/components/ui/separator";
-import { Button } from "@/components/ui/button";
-import { ButtonGroup } from "@/components/ui/button-group";
-import { ButtonDemo } from "@/examples/button-demo";
-import { ButtonGroupDemo } from "@/examples/button-group-demo";
-import { SeparatorDemo } from "@/examples/separator-demo";
-
-<Separator />
-
-<ButtonGroup>
-  <Button variant="outline">Archive</Button>
-  <Button variant="outline">Report</Button>
-</ButtonGroup>
-```

@@ -9,13 +9,12 @@ import { LabelDisabled } from "@/examples/label-disabled";
 import { LabelWithInput } from "@/examples/label-with-input";
 import { LabelWithCheckbox } from "@/examples/label-with-checkbox";
 
-<DocsBaseSwitcher base="web" component="label" className="mb-6" />
 
 <ComponentPreview name="label" title="label.tsx">
   <LabelDemo />
 </ComponentPreview>
 
-Label renders a native `<label>` that forwards clicks to its associated control via `htmlFor`. Disabled styling is inherited automatically when the wrapped control is disabled.
+Label renders a HTML `<label>` that forwards clicks to its associated control via `htmlFor`. Disabled styling is inherited automatically when the wrapped control is disabled.
 
 ## Installation
 
@@ -103,7 +102,7 @@ When the associated control is disabled, dim the label with `opacity-50` to matc
 
 ### Label
 
-Renders a native `<label>` element. Accepts all native label attributes.
+Renders a HTML `<label>` element. Accepts all standard label attributes.
 
 <PropsTable
   rows={[
@@ -114,7 +113,7 @@ Renders a native `<label>` element. Accepts all native label attributes.
 
 ## Accessibility
 
-- `Label` renders a native `<label>`. Always link it to the control via `htmlFor` matching the `id` of the control.
+- `Label` renders a HTML `<label>`. Always link it to the control via `htmlFor` matching the `id` of the control.
 - Clicking the label focuses or toggles the associated control. This is the primary benefit for touch users.
 - Do not nest interactive content inside `Label`. A link or button inside a label breaks its click behavior.
 - When marking a field required, add `aria-required="true"` on the control, not the label alone.

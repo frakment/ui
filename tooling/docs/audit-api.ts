@@ -258,8 +258,7 @@ const collectProps = (
 };
 
 const createRegistryProgram = (
-  appRoot: string,
-  platform: "web" | "native"
+  appRoot: string
 ): { program: ts.Program | null; error: string | null } => {
   const configPath = path.join(appRoot, "tsconfig.json");
   const config = ts.readConfigFile(configPath, ts.sys.readFile);
@@ -293,8 +292,7 @@ const createRegistryProgram = (
 
 const getSourceProps = (
   program: ts.Program,
-  sourcePath: string,
-  platform: "web" | "native"
+  sourcePath: string
 ): {
   checker: ts.TypeChecker | null;
   definitions: Map<string, PropDefinition[]>;
@@ -365,42 +363,34 @@ const getSourceProps = (
     definitions,
     error:
       definitions.size === 0
-        ? `No *Props type found in ${platform} registry source.`
+        ? "No *Props type found in registry source."
         : null,
   };
 };
 
 const sourceFileForComponent = (
   repoRoot: string,
-  platform: "web" | "native",
   componentName: string
 ): string =>
-  path.join(repoRoot, "apps", platform, "registry", `${componentName}.tsx`);
+  path.join(repoRoot, "apps", "web", "registry", `${componentName}.tsx`);
 
 export const auditComponentApiTables = async (
   repoRoot: string,
   docsFiles: string[]
 ): Promise<ApiAuditIssue[]> => {
   const issues: ApiAuditIssue[] = [];
-  const programs = new Map<"web" | "native", ts.Program>();
+  let registryProgram: ts.Program | undefined;
   for (const docPath of docsFiles) {
     const docsRelativePath = path
       .relative(path.join(repoRoot, "apps/web/content/docs"), docPath)
       .replace(/\\/gu, "/");
-    const page = docsRelativePath.match(
-      /^components\/(web|native)\/([^/]+)\.mdx$/u
-    );
+    const page = docsRelativePath.match(/^components\/web\/([^/]+)\.mdx$/u);
     if (!(page && fs.readFileSync(docPath, "utf8").includes("<PropsTable"))) {
       continue;
     }
 
-    const platform = page[1] as "web" | "native";
-    const componentName = page[2];
-    const sourcePath = sourceFileForComponent(
-      repoRoot,
-      platform,
-      componentName
-    );
+    const componentName = page[1];
+    const sourcePath = sourceFileForComponent(repoRoot, componentName);
     const file = path.relative(repoRoot, docPath).replace(/\\/gu, "/");
     const content = fs.readFileSync(docPath, "utf8");
     const parsedTables = await getPropsTableExpressions(content);
@@ -430,12 +420,8 @@ export const auditComponentApiTables = async (
       continue;
     }
 
-    let program = programs.get(platform);
-    if (!program) {
-      const created = createRegistryProgram(
-        path.join(repoRoot, "apps", platform),
-        platform
-      );
+    if (!registryProgram) {
+      const created = createRegistryProgram(path.join(repoRoot, "apps", "web"));
       if (!created.program) {
         issues.push({
           code: "api-source-unavailable",
@@ -444,13 +430,11 @@ export const auditComponentApiTables = async (
         });
         continue;
       }
-      program = created.program;
-      programs.set(platform, program);
+      registryProgram = created.program;
     }
     const { checker, definitions, error } = getSourceProps(
-      program,
-      sourcePath,
-      platform
+      registryProgram,
+      sourcePath
     );
     if (error || !fs.existsSync(sourcePath)) {
       issues.push({
@@ -464,7 +448,7 @@ export const auditComponentApiTables = async (
     for (const row of documentedRows) {
       const candidates = definitions.get(row.name);
       if (!candidates?.length) {
-        if (platform === "web" && row.name.startsWith("data-")) {
+        if (row.name.startsWith("data-")) {
           continue;
         }
         issues.push({

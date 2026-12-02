@@ -10,13 +10,12 @@ import { SelectInvalid } from "@/examples/select-invalid";
 import { SelectScrollable } from "@/examples/select-scrollable";
 import { SelectAlignItem } from "@/examples/select-align-item";
 
-<DocsBaseSwitcher base="web" component="select" className="mb-6" />
 
 <ComponentPreview name="select" title="select.tsx">
   <SelectDemo />
 </ComponentPreview>
 
-A select lets the user pick one option from a list. The listbox anchors to the trigger and aligns the selected item with the trigger label, matching native select behavior.
+A select lets the user pick one option from a list. The listbox anchors to the trigger and aligns the selected item with the trigger label, matching browser select behavior.
 
 ## Installation
 
@@ -101,7 +100,7 @@ Set `aria-invalid` on `SelectTrigger` to apply the destructive border and focus 
 
 ## Position
 
-By default the listbox uses `item-aligned` placement. The selected item overlaps the trigger so the list reads like a native select. Pass `position="popper"` to anchor the listbox under the trigger instead.
+By default the listbox uses `item-aligned` placement. The selected item overlaps the trigger so the list reads like a browser select. Pass `position="popper"` to anchor the listbox under the trigger instead.
 
 ```tsx
 <SelectContent position="popper" align="start" sideOffset={4}>
@@ -117,7 +116,7 @@ By default the listbox uses `item-aligned` placement. The selected item overlaps
   <SelectAlignItem />
 </ComponentPreview>
 
-Toggle between `item-aligned` (default) and `popper` placement at runtime. Item-aligned overlaps the selected item with the trigger so the list reads like a native select. Popper anchors the list below the trigger.
+Toggle between `item-aligned` (default) and `popper` placement at runtime. Item-aligned overlaps the selected item with the trigger so the list reads like a browser select. Popper anchors the list below the trigger.
 
 ## Scrollable
 
@@ -165,7 +164,7 @@ Long lists scroll inside the listbox. The viewport caps its height and keeps the
     { name: "required", type: "boolean", default: "false", description: "Marks the field as required in a form." },
     { name: "name", type: "string", description: "Name submitted with the form." },
     { name: "form", type: "string", description: "ID of the form to associate with." },
-    { name: "autoComplete", type: "string", description: "Native autocomplete hint." },
+    { name: "autoComplete", type: "string", description: "Browser autocomplete hint." },
   ]}
 />
 
@@ -248,7 +247,7 @@ The listbox fades and scales in through Frakment's motion engine. Pass `motion` 
 - Use select for five or more options. Fewer options belong in a radio group.
 - Always provide a placeholder. `SelectValue placeholder` keeps the empty state legible.
 - Group long lists. `SelectGroup` and `SelectLabel` help users scan by category.
-- Prefer `popper` for toolbars. The anchored list feels native inside forms; popper reads better alongside inline controls.
+- Prefer `popper` for toolbars. The anchored list feels familiar inside forms; popper reads better alongside inline controls.
 
 ## Related Components
 

@@ -1,8 +1,8 @@
 {
   "skills": [
     {
-      "description": "Provider-neutral instructions for discovering, inspecting, and installing Frakment web and Expo components.",
-      "digest": "sha256:2a30841afff63eac7e122a9a154c938a5667a2c589395683c21fdaa8fab228b3",
+      "description": "Provider-neutral instructions for discovering, inspecting, and installing Frakment web components.",
+      "digest": "sha256:32cee69f557ddd9f4621d955cc59d53dc28a68b64c9fe55171ac35a38e2f872f",
       "name": "frakment-usage",
       "title": "Frakment Usage",
       "url": "/skills/frakment-usage/SKILL.md",

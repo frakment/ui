@@ -4,7 +4,7 @@ import { ChevronDownIcon } from "lucide-react";
 import { useFeedback } from "@/hooks/use-feedback";
 import { cn } from "@/lib/utils";
 
-const NativeSelect = ({
+const HtmlSelect = ({
   className,
   size = "default",
   onChange,
@@ -21,9 +21,9 @@ const NativeSelect = ({
 
   return (
     <div
-      className="group/native-select relative w-fit"
+      className="group/html-select relative w-fit"
       data-size={size}
-      data-slot="native-select-wrapper"
+      data-slot="html-select-wrapper"
     >
       <select
         className={cn(
@@ -34,39 +34,39 @@ const NativeSelect = ({
           className
         )}
         data-size={size}
-        data-slot="native-select"
+        data-slot="html-select"
         onChange={handleChange}
         {...props}
       />
       <ChevronDownIcon
         aria-hidden="true"
-        className="text-muted-foreground pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 opacity-50 select-none group-data-[size=sm]/native-select:right-2.5 group-data-[size=sm]/native-select:size-3.5"
-        data-slot="native-select-icon"
+        className="text-muted-foreground pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 opacity-50 select-none group-data-[size=sm]/html-select:right-2.5 group-data-[size=sm]/html-select:size-3.5"
+        data-slot="html-select-icon"
       />
     </div>
   );
 };
 
-const NativeSelectOption = ({
+const HtmlSelectOption = ({
   className,
   ...props
 }: React.ComponentProps<"option">) => (
   <option
     className={cn("bg-[Canvas] text-[CanvasText]", className)}
-    data-slot="native-select-option"
+    data-slot="html-select-option"
     {...props}
   />
 );
 
-const NativeSelectOptGroup = ({
+const HtmlSelectOptGroup = ({
   className,
   ...props
 }: React.ComponentProps<"optgroup">) => (
   <optgroup
     className={cn("bg-[Canvas] text-[CanvasText]", className)}
-    data-slot="native-select-optgroup"
+    data-slot="html-select-optgroup"
     {...props}
   />
 );
 
-export { NativeSelect, NativeSelectOptGroup, NativeSelectOption };
+export { HtmlSelect, HtmlSelectOptGroup, HtmlSelectOption };

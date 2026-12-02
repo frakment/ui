@@ -261,7 +261,7 @@
     },
     {
       "deprecated": false,
-      "description": "A native toast engine with themes, types, promises, and responsive positioning.",
+      "description": "A built-in toast engine with themes, types, promises, and responsive positioning.",
       "name": "sonner",
       "title": "Sonner",
       "version": "0.0.0"

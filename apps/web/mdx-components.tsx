@@ -8,7 +8,6 @@ import { CodeTabs } from "@/components/docs/code-tabs";
 import { ComponentPreview } from "@/components/docs/component-preview";
 import { ComponentSource } from "@/components/docs/component-source";
 import { CopyButton } from "@/components/docs/copy-button";
-import { DocsBaseSwitcher } from "@/components/docs/docs-base-switcher";
 import {
   FileTree,
   FileTreeFile,
@@ -146,7 +145,6 @@ export const mdxComponents = {
       </>
     );
   },
-  DocsBaseSwitcher,
   FeatureCard: ({
     icon: Icon,
     title,

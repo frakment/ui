@@ -9,7 +9,6 @@ import { TabsDisabled } from "@/examples/tabs-disabled";
 import { TabsIcons } from "@/examples/tabs-icons";
 import { TabsDocs } from "@/examples/tabs-docs";
 
-<DocsBaseSwitcher base="web" component="tabs" className="mb-6" />
 
 <ComponentPreview name="tabs" title="tabs.tsx">
   <TabsDemo />
@@ -125,7 +124,7 @@ Triggers accept icons before the label. Icons size themselves via `[&_svg]:size-
 
 ### TabsList
 
-Accepts native `div` props and forwards them to the tab list. The active trigger is marked with `aria-selected` and `data-state="active"`.
+Accepts standard `div` props and forwards them to the tab list. The active trigger is marked with `aria-selected` and `data-state="active"`.
 
 ### TabsTrigger
 
@@ -138,7 +137,7 @@ Accepts native `div` props and forwards them to the tab list. The active trigger
 
 ## As Prop
 
-`TabsContent` accepts `as` to render a custom element. `TabsTrigger` renders a native `<button>` by default.
+`TabsContent` accepts `as` to render a custom element. `TabsTrigger` renders a HTML `<button>` by default.
 
 ## Controlled
 

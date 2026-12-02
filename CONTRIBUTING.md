@@ -1,59 +1,18 @@
 # Contributing to Frakment
 
-Thanks for contributing. This guide covers the docs style, the changelog policy, and the review workflow.
+Thanks for contributing. This guide explains how to propose, prepare, and submit changes to Frakment.
 
-## Contributor levels
+## Participation
 
-Contributor levels describe the kinds of contributions and responsibilities someone has taken on.
+Anyone may participate by opening issues or discussions, improving documentation, testing, or submitting pull requests.
 
-The descriptions below are guidance, not a checklist, minimum contribution count, required tenure, or promise of promotion.
-
-### Public Contributor
-
-Anyone who participates through issues, discussions, documentation, testing, or pull requests is a Public Contributor.
-
-Public Contributors can submit pull requests from forks without organization membership or repository access.
-
-### Regular Contributor
-
-Regular Contributors have made constructive contributions that help Frakment and collaborate well with reviewers and other contributors.
-
-Contributions can include code, tests, documentation, issue reports, triage, or other useful project work.
-
-### Developer
-
-Developers are trusted contributors who can make and explain technical changes independently while following project conventions and responding constructively to review.
-
-Developers remain responsible for submitting their changes through pull requests.
-
-### Maintainer
-
-Maintainers help steward Frakment by reviewing contributions, supporting contributors, triaging issues, and caring for parts of the project.
-
-Maintainers also submit their own changes through pull requests.
-
-## Recognition and promotion
-
-Contributors may ask to be considered for another level.
-
-Advancement is based on the contributor's work, collaboration, judgment, and willingness to take on the responsibilities of the next level.
-
-There is no required amount of time, fixed number of pull requests, or automatic promotion.
-
-Examples of expected contributions are considered in context and are not absolute eligibility requirements.
-
-Contributor levels do not automatically grant organization membership, repository access, review permissions, or merge privileges.
+You do not need to join the GitHub organization to contribute.
 
 ## Scope
 
-This repository is **product only**. Use whatever tooling you prefer -
-AI assistants, editors, linters, local automation. We do not police your
-stack. Pull requests are judged by their content, not by how they were
-produced.
+Keep pull requests focused on Frakment products and avoid committing personal settings, private notes, or temporary experiments.
 
-**Do not clutter the repo with non-product files.** Editor configuration,
-local AI assistant instructions, personal notes, and temporary experiments
-belong in your local environment or your fork.
+You may use the development tools of your choice, including AI assistants, and are responsible for reviewing and testing your contribution.
 
 ## Cross-repository documentation
 
@@ -71,7 +30,7 @@ Internal CI, tests, and refactors that do not change user-facing behavior do not
 
 ## Package manager
 
-The monorepo supports **npm** and **pnpm** equally for local development and CI. Use whichever you prefer.
+The monorepo supports **npm** and **pnpm** equally for local development and CI. Choose one and use it consistently for the task.
 
 ### Install and build
 
@@ -106,12 +65,18 @@ When you change `package.json#overrides`, mirror the change into `pnpm-workspace
 
 Every PR runs CI checks for linting and formatting, typechecking, registry drift, theme drift, tests, and Gitleaks. Linting and formatting, typechecking, registry drift, and tests run with both npm and pnpm; theme drift and Gitleaks run once.
 
-If either package-manager CI job fails, reproduce locally with:
+Reproduce a package-manager CI failure using the same package manager as the failing job.
 
 ```bash
+# npm
+npm ci
+npm run build
+npm run check
+
+# pnpm
 pnpm install --frozen-lockfile
 pnpm build
-pnpm run check
+pnpm check
 ```
 
 ### Yarn and Bun
@@ -121,7 +86,7 @@ Not supported. The workspace helper and lockfile policy target npm and pnpm only
 ## Ground rules
 
 - **Shipped state only.** Docs describe what exists and works in the current `main`. No roadmap, no milestones, no "planned", no "in development", no "coming soon".
-- **No internal detail.** Never mention build tooling, dev paths, temporary files, local servers, `node_modules`, or scratch notes in docs or changelog.
+- **Product docs only.** User-facing product documentation and changelogs must not include dev paths, temporary files, local servers, `node_modules`, or scratch notes. This contribution guide may describe the tooling and repository paths contributors need.
 - **English only.** Docs and changelog are written in English. No mixed-language prose.
 - **Accurate.** If a component is in the registry, its docs page has a working `<ComponentPreview>`. If it is not shipped, it is not documented.
 
@@ -129,7 +94,7 @@ Not supported. The workspace helper and lockfile policy target npm and pnpm only
 
 Be respectful, civil, and professional. Harassment, discrimination, and personal attacks are not tolerated. This project follows the [Contributor Covenant v2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
 
-Report unacceptable behavior to the maintainer via the private channel in [SECURITY.md](./SECURITY.md). Reports are handled confidentially.
+Report unacceptable behavior using the process in the [organization Code of Conduct](https://github.com/frakment/.github/blob/main/CODE_OF_CONDUCT.md).
 
 ## Reporting bugs
 
@@ -143,11 +108,12 @@ A bug report includes:
 
 - **Expected** vs **actual** behaviour, in one sentence each.
 - **Steps to reproduce** - one to three numbered steps.
-- **Component and version** - e.g. `button@0.1.0`. Run `npm view frakment version`.
+- **Affected component or CLI command** - include the component name or exact command you ran.
+- **CLI version, when relevant** - report the version of the CLI invocation that reproduced the issue.
 - **Environment** - React, Tailwind, Node versions; OS; browser.
 - **Minimal code** - a fenced `tsx` block with only the props and children that matter.
 
-Issues filed without the template are closed with a one-line reply asking for it. The template exists so the fix lands in one pass instead of five.
+Include the information requested by the template so maintainers can reproduce and investigate the issue.
 
 ## Requesting features
 
@@ -371,17 +337,17 @@ npx frakment@latest add x
 ## Workflow
 
 1. Branch from `main`.
-2. Run `npm ci`.
+2. Choose a package manager and install dependencies with `npm ci` or `pnpm install --frozen-lockfile`.
 3. Make your change. Adding a component? See [Adding a new component](#adding-a-new-component). If you change a user-facing package, update the changelog.
-4. Run `npm run fix`, `npm run check`, `npm run typecheck`, `npm test`.
+4. Run the checks with the same package manager you chose: `npm run fix`, `npm run check`, `npm run typecheck`, and `npm test`; or `pnpm fix`, `pnpm check`, `pnpm typecheck`, and `pnpm test`.
 5. Sign off your commits with `git commit -s` (see [Sign-off](#sign-off-dco) below).
 6. Open a pull request. Required checks must pass before merge.
 
-All contributions to the protected default branch go through a pull request, including changes from developers and maintainers.
+Contributions from people who are not repository owners go through a pull request.
 
-Maintainers and developers may help review pull requests, while the owner performs the required final review and is the only person who merges to the protected default branch.
+Owners and maintainers should use pull requests when another reviewer is available. Owner direct pushes are limited to repository administration or urgent maintenance and must follow the repository's branch protection rules.
 
-See the [Frakment governance guide](https://github.com/frakment/.github/blob/main/GOVERNANCE.md) for organization teams and repository access details.
+See the [Frakment governance guide](https://github.com/frakment/.github/blob/main/GOVERNANCE.md) for organization governance and repository permission principles.
 
 ## Commit messages
 
@@ -432,7 +398,7 @@ Examples:
 
 ## Sign-off (DCO)
 
-Every commit must be signed off with the Developer Certificate of Origin (DCO). Add `-s` to your commit command:
+Every human-authored commit must be signed off with the Developer Certificate of Origin (DCO). Add `-s` to your commit command:
 
 ```bash
 git commit -s -m "docs: fix typo in theming page"
@@ -440,7 +406,7 @@ git commit -s -m "docs: fix typo in theming page"
 
 This adds a `Signed-off-by: Your Name <email>` line to the commit message. It certifies you have the right to submit the contribution under this project's license. See [DCO.txt](./docs/legal/DCO.txt) for the full text.
 
-Commits without a valid `Signed-off-by` line fail the DCO check in CI and cannot be merged. Amend existing commits with `git commit --amend -s` (last commit) or `git rebase -i --signoff main` (multiple commits).
+Commits without a valid `Signed-off-by` line fail the DCO check in CI and cannot be merged. The DCO workflow skips Dependabot-generated pull requests. Amend your own commits with `git commit --amend -s` (last commit) or `git rebase -i --signoff main` (multiple commits).
 
 ## Regenerate README assets
 

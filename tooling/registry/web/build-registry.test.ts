@@ -35,23 +35,11 @@ describe("build-registry", () => {
       path.join(rootDir, "frakment.json"),
       "utf8"
     );
-    const nativeRoot = path.resolve(rootDir, "../native");
-    const nativeManifestRaw = await fs.readFile(
-      path.join(nativeRoot, "frakment.json"),
-      "utf8"
-    );
     const webManifest = JSON.parse(webManifestRaw);
-    const nativeManifest = JSON.parse(nativeManifestRaw);
     const webSourceFiles = await fs.readdir(path.join(rootDir, "registry"));
-    const nativeSourceFiles = await fs.readdir(
-      path.join(nativeRoot, "registry")
-    );
 
     expect(webManifest.components.length).toBe(
       webSourceFiles.filter((file) => file.endsWith(".tsx")).length
-    );
-    expect(nativeManifest.components.length).toBe(
-      nativeSourceFiles.filter((file) => file.endsWith(".tsx")).length
     );
   });
 

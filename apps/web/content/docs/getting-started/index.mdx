@@ -1,13 +1,11 @@
 ---
 title: Introduction
-description: Copy-paste components for React web and Expo applications.
+description: Copy-paste components for React applications.
 ---
 
-import { MessageSquareIcon, ListTreeIcon, CodeIcon, SparklesIcon, ZapIcon, BotIcon } from "lucide-react";
+import { BotIcon, CodeIcon, ListTreeIcon, MessageSquareIcon, SparklesIcon } from "lucide-react";
 
-Frakment is a registry of editable React and React Native components that you add to your own project.
-
-The web CLI installs web components, and its Expo mode installs the native components listed in the native catalog.
+Frakment is a registry of editable React components that you add to your own project.
 
 ## What is included
 
@@ -38,12 +36,6 @@ The web CLI installs web components, and its Expo mode installs the native compo
 />
 
 <IntroFeatureCard
-  icon={ZapIcon}
-  title="Web and native"
-  description="Use the web registry in React projects and the Expo registry in React Native projects."
-/>
-
-<IntroFeatureCard
   icon={BotIcon}
   title="Agent tools"
   description="Use the MCP server and published skills to discover components and retrieve installation commands."
@@ -53,7 +45,7 @@ The web CLI installs web components, and its Expo mode installs the native compo
 
 ## Installation
 
-### Web
+### Install with the CLI
 
 Initialize Frakment in an existing React 19 and Tailwind CSS v4 project, then add a component:
 
@@ -64,17 +56,6 @@ npx frakment@latest add button
 
 The CLI requires Node.js 22.18.0 or newer.
 
-### Expo
-
-Initialize Frakment in an existing Expo and NativeWind project, then add a native component:
-
-```bash
-npx frakment@latest init --expo
-npx frakment@latest add button --expo
-```
-
-See the [native installation guide](/docs/getting-started/installation/native) for Expo requirements and setup details.
-
 ### Manual installation
 
 Copy component source from its documentation page and follow the [manual setup guide](/docs/getting-started/installation/manual).
@@ -82,8 +63,6 @@ Copy component source from its documentation page and follow the [manual setup g
 ## Motion
 
 Web components that expose a `motion` prop use CSS transitions and respect the reduced-motion preference.
-
-Native components use immediate state changes and do not expose the web `motion` prop.
 
 See the [animations guide](/docs/guides/animations) for supported web behavior.
 
@@ -103,19 +82,19 @@ Frakment also publishes an [LLM documentation index](/docs/resources/llms) and [
 
 ## Component catalog
 
-| Category | Web | Native |
-| :-- | :-- | :-- |
-| Chat | Message | |
-| Agent interfaces | Trace, Chain of Thought | |
-| Code | Code Block | |
-| Status | Marker, Spinner | |
-| Layout | Item, Separator | Separator |
-| Actions | Button, Badge | Button, Button Group |
-| Forms and navigation | Browse all | |
+| Category | Components |
+| :-- | :-- |
+| Chat | Message |
+| Agent interfaces | Trace, Chain of Thought |
+| Code | Code Block |
+| Status | Marker, Spinner |
+| Layout | Item, Separator |
+| Actions | Button, Button Group, Badge |
+| Forms and navigation | Browse all |
 
-The registry currently contains 43 web entries and three native entries; these counts refer to registry entries, not individual component exports.
+The registry currently contains 43 entries; this count refers to registry entries, not individual component exports.
 
-Browse the [web components](/docs/components), [AI Elements](/docs/ai-elements), or [native components](/docs/components/native).
+Browse the [components](/docs/components) or [AI Elements](/docs/ai-elements).
 
 ## Next steps
 

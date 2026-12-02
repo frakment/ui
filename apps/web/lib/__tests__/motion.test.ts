@@ -34,7 +34,7 @@ describe("parseMotion", () => {
     expect(parseMotion("300ms")?.duration).toBe(300);
   });
 
-  it("parses CSS native easing", () => {
+  it("parses CSS easing values", () => {
     expect(parseMotion("150 ease-out")?.easing).toBe("ease-out");
     expect(parseMotion("200 ease-in-out")?.easing).toBe("ease-in-out");
     expect(parseMotion("linear")?.easing).toBe("linear");

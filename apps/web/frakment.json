@@ -409,7 +409,7 @@
     {
       "name": "sonner",
       "title": "Sonner",
-      "description": "A native toast engine with themes, types, promises, and responsive positioning.",
+      "description": "A built-in toast engine with themes, types, promises, and responsive positioning.",
       "source": "registry/sonner.tsx",
       "target": "components/ui/sonner.tsx",
       "dependencies": ["lucide-react@^1.69.0", "next-themes@^0.4.6"],
@@ -470,7 +470,7 @@
     {
       "name": "frakment-usage",
       "title": "Frakment Usage",
-      "description": "Provider-neutral instructions for discovering, inspecting, and installing Frakment web and Expo components.",
+      "description": "Provider-neutral instructions for discovering, inspecting, and installing Frakment web components.",
       "source": "skills-source/skills/frakment-usage/SKILL.md",
       "version": "0.2.0"
     }

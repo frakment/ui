@@ -7,26 +7,22 @@ export const siteAgentSkillMd = `# ${SITE.NAME}
 
 ## Summary
 
-Help users discover and install components from Frakment, a registry for React web and Expo applications.
+Help users discover and install components from Frakment, a registry for React applications.
 
 ## What Frakment is
 
-Frakment provides editable component source for React 19 and Tailwind CSS v4 web projects, plus native components for Expo projects.
+Frakment provides editable component source for React 19 and Tailwind CSS v4 projects.
 
 ## Registry
 
 - Base URL: ${SITE.URL}
 - Web component index: ${SITE.URL}/r/index.json
-- Expo component index: ${SITE.URL}/r/expo/index.json
 - Web component JSON: ${SITE.URL}/r/{name}.json
-- Expo component JSON: ${SITE.URL}/r/expo/{name}.json
 - Docs: ${SITE.URL}${ROUTES.DOCS}
 
 The CLI requires Node.js 22.18.0 or newer.
 
-The MCP server supports the web registry only. Use the Expo index and the CLI \`--expo\` option for native components.
-
-## Install web components
+## Install components
 
 \`\`\`bash
 npx frakment@latest init
@@ -34,17 +30,6 @@ npx frakment@latest add button
 \`\`\`
 
 The CLI resolves registry dependencies and installs the required npm packages automatically.
-
-## Install native components
-
-Select component names from the Expo index before installing.
-
-\`\`\`bash
-npx frakment@latest init --expo
-npx frakment@latest add button --expo
-\`\`\`
-
-Fetch component names from the registry index instead of guessing slugs.
 
 This skill uses standard Markdown, HTTPS endpoints, and CLI commands. Automatic skill discovery depends on the AI client.
 

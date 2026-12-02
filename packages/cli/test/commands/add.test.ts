@@ -133,13 +133,12 @@ export { cn, Button, Card };
 
 describe("registry selection", () => {
   const web = "https://www.arrafi.dev/frakment/r";
-  const expo = "https://www.arrafi.dev/frakment/r/expo";
   const config = {
-    registries: { expo, web },
+    registries: { web },
     registry: web,
   };
 
-  it("uses web by default, including in an Expo-initialized project", () => {
+  it("uses the configured default registry", () => {
     expect(resolveRegistryUrl(config, {})).toBe(web);
   });
 
@@ -149,28 +148,13 @@ describe("registry selection", () => {
       edited
     );
   });
-  it("uses Expo only when the Expo option is enabled", () => {
-    expect(resolveRegistryUrl(config, { expo: true })).toBe(expo);
+  it("uses the configured web registry when no default is set", () => {
+    expect(resolveRegistryUrl({ registries: { web } })).toBe(web);
   });
 
-  it("uses the default Expo endpoint when config has no Expo registry", () => {
-    expect(resolveRegistryUrl({ registry: web }, { expo: true })).toBe(expo);
-  });
-
-  it("allows an explicit custom registry to override either platform", () => {
+  it("allows an explicit custom registry to override the configured registry", () => {
     const custom = "https://registry.example.com/components";
 
-    expect(
-      resolveRegistryUrl(config, {
-        expo: true,
-        registry: custom,
-      })
-    ).toBe(custom);
-
-    expect(
-      resolveRegistryUrl(config, {
-        registry: custom,
-      })
-    ).toBe(custom);
+    expect(resolveRegistryUrl(config, { registry: custom })).toBe(custom);
   });
 });

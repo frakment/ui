@@ -11,13 +11,12 @@ import { SwitchSettingsRow } from "@/examples/switch-settings-row";
 import { SwitchFeatureFlag } from "@/examples/switch-feature-flag";
 import { SwitchAnatomy } from "@/examples/switch-anatomy";
 
-<DocsBaseSwitcher base="web" component="switch" className="mb-6" />
 
 <ComponentPreview name="switch" title="switch.tsx">
   <SwitchDemo />
 </ComponentPreview>
 
-Switch is a native toggle button with `role="switch"` and `aria-checked`, styled with Frakment tokens. Pair it with `Label` (via `htmlFor`) for accessible click-through, or wrap it in `Field` for larger settings rows.
+Switch is a HTML button with `role="switch"` and `aria-checked`, styled with Frakment tokens. Pair it with `Label` (via `htmlFor`) for accessible click-through, or wrap it in `Field` for larger settings rows.
 
 ## Installation
 
@@ -107,7 +106,7 @@ Compose with `Field` and `FieldContent` (see Field docs) — or lay out manually
 
 ### Switch
 
-Renders a native `<button>` with `role="switch"` and `aria-checked`.
+Renders a HTML `<button>` with `role="switch"` and `aria-checked`.
 
 <PropsTable
   rows={[

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Frakment is a component registry for React interfaces. The Next.js site is in `apps/web`, the Expo registry is in `apps/native`, and shared packages are in `packages/*`. Web and native components are shipped through their respective flat-file registries.
+Frakment is a component registry for React interfaces. The Next.js site is in `apps/web`, and shared packages are in `packages/*`. Components are shipped through the web flat-file registry.
 
 ## Stack
 
@@ -48,7 +48,7 @@ Preview first: for visual changes, `<ComponentPreview>` goes above the prose.
 
 ### Registry
 
-`apps/web/registry/*.tsx` is the source of truth for web components. `apps/web/components/ui/*.tsx` must be byte-identical. Native sources live in `apps/native/registry/*.tsx`. After editing registry sources or metadata, run `npm run registry:build`. If a component imports `@/lib/icons`, its `registryDependencies` must include `icons`.
+`apps/web/registry/*.tsx` is the source of truth for components. `apps/web/components/ui/*.tsx` must be byte-identical. After editing registry sources or metadata, run `npm run registry:build`. If a component imports `@/lib/icons`, its `registryDependencies` must include `icons`.
 
 Initialize the Skills submodule with `git submodule update --init apps/web/skills-source` before running registry builds or tests.
 

@@ -148,7 +148,7 @@
         },
         "source": {
           "type": "string",
-          "pattern": "^skills/"
+          "pattern": "^(skills|skills-source)/"
         },
         "version": {
           "$ref": "#/$defs/semverRange"

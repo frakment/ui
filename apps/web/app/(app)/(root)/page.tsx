@@ -26,32 +26,35 @@ export default function IndexPage() {
               <Avatar>
                 <AvatarImage
                   alt="User"
-                  src="/examples/avatars/claraelise.jpg"
+                  src="/examples/avatars/claraelise.avif"
                 />
                 <AvatarFallback>CE</AvatarFallback>
               </Avatar>
               <Avatar>
                 <AvatarImage
                   alt="User"
-                  src="/examples/avatars/lilygabriella.jpg"
+                  src="/examples/avatars/lilygabriella.avif"
                 />
                 <AvatarFallback>LG</AvatarFallback>
               </Avatar>
               <Avatar>
                 <AvatarImage
                   alt="User"
-                  src="/examples/avatars/lucasvance.jpg"
+                  src="/examples/avatars/lucasvance.avif"
                 />
                 <AvatarFallback>LV</AvatarFallback>
               </Avatar>
               <Avatar>
-                <AvatarImage alt="User" src="/examples/avatars/leojulian.jpg" />
+                <AvatarImage
+                  alt="User"
+                  src="/examples/avatars/leojulian.avif"
+                />
                 <AvatarFallback>LJ</AvatarFallback>
               </Avatar>
               <Avatar>
                 <AvatarImage
                   alt="User"
-                  src="/examples/avatars/oliverbennett.jpg"
+                  src="/examples/avatars/oliverbennett.avif"
                 />
                 <AvatarFallback>OB</AvatarFallback>
               </Avatar>
@@ -77,8 +80,8 @@ export default function IndexPage() {
 
         <section className="container-wrapper">
           <GridShowcase />
-          <FAQs />
           <CTA />
+          <FAQs />
         </section>
       </PageTransition>
     </>

@@ -23,7 +23,6 @@ import { MessageAvatarDemo } from "@/examples/message-avatar-demo";
 import { MessageGroupDemo } from "@/examples/message-group-demo";
 import { MessageHeaderFooterDemo } from "@/examples/message-header-footer-demo";
 
-<DocsBaseSwitcher base="web" component="message" className="mb-6" />
 
 <ComponentPreview name="message" title="message.tsx" previewClassName="h-auto py-8">
   <MessageDemo />
@@ -378,7 +377,7 @@ Returns `{ currentAnchorId: string | null, visibleMessageIds: string[] }`. `curr
 
 ## Accessibility
 
-- `MessageScrollerButton` renders a native `<button>` with an `sr-only` label (Scroll to end / Scroll to start).
+- `MessageScrollerButton` renders a HTML `<button>` with an `sr-only` label (Scroll to end / Scroll to start).
 - `MessageScrollerViewport` uses `overscroll-contain` so nested scroll contexts do not chain to the page.
 - `MessageScrollerItem` sets `content-visibility: auto` for off-screen performance; screen readers still announce off-screen items when navigating.
 - `Bubble` renders a plain `<div>`. Use `BubbleContent` with `as="a"` or `as={Link}` for clickable bubbles; do not nest interactive content inside a non-interactive bubble.

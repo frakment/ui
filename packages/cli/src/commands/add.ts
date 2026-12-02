@@ -16,7 +16,6 @@ const dependencyPattern =
   /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*(?:@[0-9A-Za-z*~^<>=|.+_-]+)?$/u;
 const maxRegistryPayloadBytes = 10 * 1024 * 1024;
 const defaultWebRegistry = "https://www.arrafi.dev/frakment/r";
-const defaultExpoRegistry = "https://www.arrafi.dev/frakment/r/expo";
 
 const defaultAliases = {
   components: "@/components",
@@ -53,7 +52,6 @@ interface RegistryPayload {
 interface RegistryConfig {
   aliases?: AliasesInput;
   registries?: {
-    expo?: string;
     web?: string;
   };
   registry?: string;
@@ -64,7 +62,6 @@ interface RegistryConfig {
 
 interface AddOptions {
   dryRun?: boolean;
-  expo?: boolean;
   overwrite?: boolean;
   registry?: string;
   skipDependencies?: boolean;
@@ -226,7 +223,7 @@ const getRegistryUrl = (value: string): string => {
 
 export function resolveRegistryUrl(
   config: unknown,
-  options: { expo?: boolean; registry?: string } = {}
+  options: { registry?: string } = {}
 ): string {
   const configRecord = isRecord(config) ? config : {};
   const registries = isRecord(configRecord.registries)
@@ -237,11 +234,7 @@ export function resolveRegistryUrl(
       ? configRecord.registry
       : undefined;
   const web = typeof registries.web === "string" ? registries.web : undefined;
-  const expo =
-    typeof registries.expo === "string" ? registries.expo : undefined;
-  const configured = options.expo
-    ? (expo ?? defaultExpoRegistry)
-    : (registry ?? web ?? defaultWebRegistry);
+  const configured = registry ?? web ?? defaultWebRegistry;
 
   return getRegistryUrl(options.registry ?? configured);
 }
@@ -492,17 +485,10 @@ export async function add(
       const s = ora("Installing dependencies").start();
       const packages = missing.map(([, dependency]) => dependency);
       try {
-        if (options.expo) {
-          await execa("npx", ["expo", "install", ...packages], {
-            cwd,
-            stdio: "ignore",
-          });
-        } else {
-          const pm = detectPackageManager(cwd);
-          const args =
-            pm === "npm" ? ["install", ...packages] : ["add", ...packages];
-          await execa(pm, args, { cwd, stdio: "ignore" });
-        }
+        const pm = detectPackageManager(cwd);
+        const args =
+          pm === "npm" ? ["install", ...packages] : ["add", ...packages];
+        await execa(pm, args, { cwd, stdio: "ignore" });
         s.succeed(`Installed ${missing.length} package(s).`);
       } catch (error) {
         s.fail("Failed to install dependencies.");

@@ -57,35 +57,35 @@ const items = [
 
 export default function FAQs() {
   return (
-    <section className="text-foreground container mb-30 flex w-full flex-col items-center justify-center gap-8 lg:mb-40 lg:flex-row lg:items-start lg:gap-4">
-      <div className="flex w-full flex-col items-center justify-center gap-4 lg:items-start">
-        <h2 className="text-foreground text-3xl font-medium sm:text-4xl lg:text-5xl">
-          Frequently asked questions
-        </h2>
-        <p className="text-muted-foreground mb-2 hidden max-w-140 text-sm leading-tight text-pretty lg:inline lg:text-base">
-          Quick FAQs to get you started. Still have questions?{" "}
-          <Link
-            className="text-foreground hover:underline"
-            href="/docs/resources/faq"
-          >
-            See all FAQs.
-          </Link>
-        </p>
+    <section className="text-foreground container mb-30 grid w-full gap-8 lg:mb-40 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+      <div className="flex flex-col justify-between gap-8 lg:pr-4">
+        <div className="flex flex-col items-start gap-4">
+          <h2 className="text-foreground text-3xl font-medium text-balance sm:text-4xl lg:text-5xl">
+            Frequently asked questions
+          </h2>
+          <p className="text-muted-foreground max-w-140 text-sm leading-relaxed text-pretty lg:text-base">
+            Find practical answers about how Frakment fits into your React
+            workflow, from installing and customizing components to updating
+            them as your project grows.
+          </p>
+        </div>
 
-        <p className="text-muted-foreground mb-2 inline max-w-140 text-center text-sm leading-tight text-pretty lg:hidden lg:text-base">
-          Quick FAQs to get you started. Still have questions?
-          <br />
+        <div className="border-border border-t pt-5">
+          <p className="text-muted-foreground mb-3 max-w-100 text-sm leading-relaxed text-pretty lg:text-base">
+            Need more detail about setup, theming, or tooling? Find step-by-step
+            guidance in the full FAQ.
+          </p>
           <Link
-            className="text-foreground hover:underline"
+            className="text-foreground inline-flex items-center text-sm font-medium underline-offset-4 hover:underline lg:text-base"
             href="/docs/resources/faq"
           >
-            See all FAQs.
+            Browse all FAQs
           </Link>
-        </p>
+        </div>
       </div>
 
       <div className="flex w-full items-center justify-center">
-        <Card className="bg-muted p-0">
+        <Card className="bg-muted w-full p-0">
           <CardContent className="p-1.5">
             <Accordion
               className="w-full"

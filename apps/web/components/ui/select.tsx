@@ -450,14 +450,14 @@ interface SelectContextValue {
   contentId: string;
   disabled: boolean;
   form: string | undefined;
+  formOptions: Set<React.ReactElement<React.ComponentProps<"option">>>;
+  formSelectKey: string;
   isFormControl: boolean;
   name: string | undefined;
-  nativeOptions: Set<React.ReactElement<React.ComponentProps<"option">>>;
-  nativeSelectKey: string;
-  onNativeOptionAdd: (
+  onFormOptionAdd: (
     option: React.ReactElement<React.ComponentProps<"option">>
   ) => void;
-  onNativeOptionRemove: (
+  onFormOptionRemove: (
     option: React.ReactElement<React.ComponentProps<"option">>
   ) => void;
   onOpenChange: (open: boolean) => void;
@@ -555,7 +555,7 @@ function Select({
     x: number;
     y: number;
   } | null>(null);
-  const [nativeOptionsSet, setNativeOptionsSet] = React.useState<
+  const [formOptionsSet, setFormOptionsSet] = React.useState<
     Set<React.ReactElement<React.ComponentProps<"option">>>
   >(new Set());
   const itemsMap = React.useRef(new Map<string, ItemData>());
@@ -584,13 +584,13 @@ function Select({
   }, [form, trigger]);
 
   const isFormControl = trigger ? !!form || !!trigger.closest("form") : true;
-  const nativeSelectKey = Array.from(nativeOptionsSet)
+  const formSelectKey = Array.from(formOptionsSet)
     .map((option) => option.props.value)
     .join(";");
 
-  const onNativeOptionAdd = React.useCallback(
+  const onFormOptionAdd = React.useCallback(
     (option: React.ReactElement<React.ComponentProps<"option">>) => {
-      setNativeOptionsSet((prev) => {
+      setFormOptionsSet((prev) => {
         if (prev.has(option)) {
           return prev;
         }
@@ -602,9 +602,9 @@ function Select({
     []
   );
 
-  const onNativeOptionRemove = React.useCallback(
+  const onFormOptionRemove = React.useCallback(
     (option: React.ReactElement<React.ComponentProps<"option">>) => {
-      setNativeOptionsSet((prev) => {
+      setFormOptionsSet((prev) => {
         if (!prev.has(option)) {
           return prev;
         }
@@ -637,10 +637,10 @@ function Select({
       form,
       isFormControl,
       name,
-      nativeOptions: nativeOptionsSet,
-      nativeSelectKey,
-      onNativeOptionAdd,
-      onNativeOptionRemove,
+      formOptions: formOptionsSet,
+      formSelectKey,
+      onFormOptionAdd,
+      onFormOptionRemove,
       onOpenChange: setOpen,
       onTriggerChange: setTrigger,
       onValueChange: handleValueChange,
@@ -668,10 +668,10 @@ function Select({
       name,
       form,
       autoComplete,
-      nativeOptionsSet,
-      nativeSelectKey,
-      onNativeOptionAdd,
-      onNativeOptionRemove,
+      formOptionsSet,
+      formSelectKey,
+      onFormOptionAdd,
+      onFormOptionRemove,
       isFormControl,
     ]
   );
@@ -692,7 +692,7 @@ function SelectBubbleInput() {
   const selectValue = ctx.value ?? "";
   const prevValueRef = React.useRef(selectValue);
 
-  const hasEmptyValueOption = Array.from(ctx.nativeOptions).some(
+  const hasEmptyValueOption = Array.from(ctx.formOptions).some(
     (option) => (option.props.value ?? "") === ""
   );
 
@@ -722,7 +722,7 @@ function SelectBubbleInput() {
       defaultValue={selectValue}
       disabled={ctx.disabled}
       form={ctx.form}
-      key={ctx.nativeSelectKey}
+      key={ctx.formSelectKey}
       name={ctx.name}
       onChange={(event) => ctx.onValueChange(event.target.value)}
       ref={ref}
@@ -733,7 +733,7 @@ function SelectBubbleInput() {
       {shouldShowPlaceholder(ctx.value) && !hasEmptyValueOption ? (
         <option value="" />
       ) : null}
-      {Array.from(ctx.nativeOptions)}
+      {Array.from(ctx.formOptions)}
     </select>
   );
 }
@@ -2065,7 +2065,7 @@ function SelectItemText({ children, ...props }: SelectItemTextProps) {
 
   const textContent = itemTextNode?.textContent;
 
-  const nativeOption = React.useMemo(
+  const formOption = React.useMemo(
     () => (
       <option
         disabled={itemCtx.disabled}
@@ -2078,13 +2078,13 @@ function SelectItemText({ children, ...props }: SelectItemTextProps) {
     [itemCtx.disabled, itemCtx.value, textContent]
   );
 
-  const onNativeOptionAdd = context.onNativeOptionAdd;
-  const onNativeOptionRemove = context.onNativeOptionRemove;
+  const onFormOptionAdd = context.onFormOptionAdd;
+  const onFormOptionRemove = context.onFormOptionRemove;
 
   React.useLayoutEffect(() => {
-    onNativeOptionAdd(nativeOption);
-    return () => onNativeOptionRemove(nativeOption);
-  }, [onNativeOptionAdd, onNativeOptionRemove, nativeOption]);
+    onFormOptionAdd(formOption);
+    return () => onFormOptionRemove(formOption);
+  }, [onFormOptionAdd, onFormOptionRemove, formOption]);
 
   return (
     <>

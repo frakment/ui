@@ -14,13 +14,12 @@ import { InputGroupDemo } from "@/examples/input-group-demo";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 
-<DocsBaseSwitcher base="web" component="input" className="mb-6" />
 
 <ComponentPreview name="input" title="input.tsx" previewClassName="h-auto py-8">
   <InputDemo />
 </ComponentPreview>
 
-Input is a single-line text field for forms and inline editing. It inherits all native `<input>` attributes and behaviors, and pairs with [Field](/docs/components/web/field) for labels and descriptions.
+Input is a single-line text field for forms and inline editing. It inherits all HTML `<input>` attributes and behaviors, and pairs with [Field](/docs/components/web/field) for labels and descriptions.
 
 ## Installation
 
@@ -175,7 +174,7 @@ Extends `React.ComponentProps<"input">`.
 
 <PropsTable
   rows={[
-    { name: "type", type: "string", default: '"text"', description: "Native input type." },
+    { name: "type", type: "string", default: '"text"', description: "HTML input type." },
     { name: "placeholder", type: "string", description: "Shown when the input is empty." },
     { name: "value", type: "string | number | readonly string[]", description: "Controlled value." },
     { name: "defaultValue", type: "string | number | readonly string[]", description: "Uncontrolled initial value." },
@@ -187,15 +186,15 @@ Extends `React.ComponentProps<"input">`.
 
 ## Accessibility
 
-- `Input` renders a native `<input>`. It has no label by default; always pair with a `Label` or `FieldLabel`.
-- Use the native `type` attribute (`email`, `url`, `tel`, `number`) so mobile keyboards adapt.
+- `Input` renders a HTML `<input>`. It has no label by default; always pair with a `Label` or `FieldLabel`.
+- Use the HTML `type` attribute (`email`, `url`, `tel`, `number`) so mobile keyboards adapt.
 - Set `aria-invalid` and `aria-describedby` on error. Do not rely on a red border alone.
 - `disabled` removes the input from the tab order. For informational values, use `readOnly`.
 
 ## Best Practices
 
 - **Always label the input.** Placeholders disappear after typing; labels stay.
-- **Use the native type.** `email`, `url`, `tel`, and `number` trigger the right keyboard on mobile.
+- **Use the HTML type.** `email`, `url`, `tel`, and `number` trigger the right keyboard on mobile.
 - **Show errors inline.** Use `aria-invalid` and a description below the input, not a toast.
 - **Do not disable without reason.** Disabled inputs are invisible to screen readers.
 - **Cap length with `maxLength`.** Do not rely on server-side validation alone.

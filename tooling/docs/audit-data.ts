@@ -124,20 +124,19 @@ const checkRegistryDocs = (
   repoRootPath: string,
   docsRoot: string,
   registryNames: Set<string>,
-  platform: "web" | "native",
   issues: AuditIssue[]
 ) => {
-  const docsDirectory = path.join(docsRoot, "components", platform);
+  const docsDirectory = path.join(docsRoot, "components", "web");
   for (const name of registryNames) {
     const pagePath = path.join(docsDirectory, `${name}.mdx`);
-    const utilityPage =
-      platform === "web" &&
-      fs.existsSync(path.join(docsRoot, "utilities", `${name}.mdx`));
+    const utilityPage = fs.existsSync(
+      path.join(docsRoot, "utilities", `${name}.mdx`)
+    );
     if (!(fs.existsSync(pagePath) || utilityPage)) {
       issues.push({
         code: "missing-component-doc",
         file: relativeFile(repoRootPath, pagePath),
-        message: `Registry component "${name}" has no ${platform} docs page.`,
+        message: `Registry component "${name}" has no web docs page.`,
       });
     }
   }
@@ -154,7 +153,7 @@ const checkRegistryDocs = (
       issues.push({
         code: "orphan-component-doc",
         file: relativeFile(repoRootPath, pagePath),
-        message: `No ${platform} registry component named "${name}" exists.`,
+        message: `No registry component named "${name}" exists.`,
       });
     }
   }
@@ -166,19 +165,12 @@ export const auditDocsData = async (
   const appRoot = path.join(repoRootPath, "apps/web");
   const docsRoot = path.join(appRoot, "content/docs");
   const webManifest = readManifest(path.join(appRoot, "frakment.json"));
-  const nativeManifest = readManifest(
-    path.join(repoRootPath, "apps/native/frakment.json")
-  );
   const webNames = new Set(webManifest.components.map(({ name }) => name));
-  const nativeNames = new Set(
-    nativeManifest.components.map(({ name }) => name)
-  );
   const docsFiles = walkMdxFiles(docsRoot);
   const routes = collectDocRoutes(docsRoot);
   const issues: AuditIssue[] = [];
 
-  checkRegistryDocs(repoRootPath, docsRoot, webNames, "web", issues);
-  checkRegistryDocs(repoRootPath, docsRoot, nativeNames, "native", issues);
+  checkRegistryDocs(repoRootPath, docsRoot, webNames, issues);
 
   for (const filePath of docsFiles) {
     const rawContent = fs.readFileSync(filePath, "utf8");
@@ -287,7 +279,7 @@ export const auditDocsData = async (
         if (token.startsWith("-") || token.startsWith("<")) {
           continue;
         }
-        if (!(webNames.has(token) || nativeNames.has(token))) {
+        if (!webNames.has(token)) {
           issues.push({
             code: "unknown-registry-command",
             file,

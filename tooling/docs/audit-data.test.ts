@@ -20,10 +20,6 @@ const createFixture = () => {
     JSON.stringify({ components: [{ name: "button" }] })
   );
   write(
-    "apps/native/frakment.json",
-    JSON.stringify({ components: [{ name: "separator" }] })
-  );
-  write(
     "apps/web/content/docs/components/web/button.mdx",
     [
       'import { ButtonDemo } from "@/examples/button-demo";',
@@ -38,18 +34,10 @@ const createFixture = () => {
     ].join("\n")
   );
   write(
-    "apps/web/content/docs/components/native/separator.mdx",
-    "Native separator docs."
-  );
-  write(
     "apps/web/examples/button-demo.tsx",
     "export const ButtonDemo = () => null;"
   );
   write("apps/web/registry/button.tsx", "export const Button = () => null;");
-  write(
-    "apps/native/registry/separator.tsx",
-    "export const Separator = () => null;"
-  );
   return { root, write };
 };
 
@@ -64,7 +52,7 @@ describe("auditDocsData", () => {
     const { root } = createFixture();
 
     return expect(auditDocsData(root)).resolves.toEqual({
-      filesScanned: 2,
+      filesScanned: 1,
       issues: [],
     });
   });

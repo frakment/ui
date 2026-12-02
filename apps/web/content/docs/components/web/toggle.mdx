@@ -15,7 +15,7 @@ import { ToggleToolbar } from "@/examples/toggle-toolbar";
   <ToggleDemo />
 </ComponentPreview>
 
-Toggle is a two-state button rendered as a native `<button>` with `aria-pressed`. It supports `default` and `outline` variants, `sm` / `default` / `lg` sizes, and pressed / disabled states.
+Toggle is a two-state button rendered as a HTML `<button>` with `aria-pressed`. It supports `default` and `outline` variants, `sm` / `default` / `lg` sizes, and pressed / disabled states.
 
 ## Installation
 
@@ -55,7 +55,6 @@ npx frakment add toggle
 
 ```tsx title="toggle.tsx"
 import { Toggle } from "@/components/ui/toggle";
-<DocsBaseSwitcher base="web" component="toggle" className="mb-6" />
 ```
 
 ```tsx
@@ -74,7 +73,7 @@ import { Toggle } from "@/components/ui/toggle";
 </Toggle>
 ```
 
-- **Toggle** — native `<button>`; accepts `variant`, `size`, `pressed`, `defaultPressed`, `onPressedChange`, `as`
+- **Toggle** — HTML `<button>`; accepts `variant`, `size`, `pressed`, `defaultPressed`, `onPressedChange`, `as`
 - Icons and text are children; the pressed state styles icon fills via `group-aria-pressed/toggle:`
 
 ## Examples

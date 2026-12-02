@@ -29,29 +29,38 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. Run `npx frakment add bubble`
+        1. Run `npx frakment@latest add button`
         2. Open the file in ...
         3. See error
     validations:
       required: true
 
   - type: input
-    id: frakment-version
+    id: affected-component
     attributes:
-      label: Frakment version
-      description: Output of `npx frakment@latest --version` or the version in your package.json.
-      placeholder: "0.1.0"
+      label: Component, page, or CLI command
+      description: Name the affected component or page, or include the exact CLI command you ran.
+      placeholder: button, /docs/components/button, or npx frakment@latest add button
     validations:
       required: true
 
   - type: input
+    id: cli-version
+    attributes:
+      label: CLI version, if applicable
+      description: Report the version of the CLI invocation that reproduced the issue.
+      placeholder: "<version>"
+    validations:
+      required: false
+
+  - type: input
     id: node-version
     attributes:
-      label: Node.js version
-      description: Output of `node --version`.
+      label: Node.js version, if applicable
+      description: Include this for CLI issues; output of `node --version`.
       placeholder: "22.18.0"
     validations:
-      required: true
+      required: false
 
   - type: dropdown
     id: os
@@ -64,6 +73,14 @@ body:
         - Other
     validations:
       required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version, if applicable
+      placeholder: Chrome 131
+    validations:
+      required: false
 
   - type: textarea
     id: logs

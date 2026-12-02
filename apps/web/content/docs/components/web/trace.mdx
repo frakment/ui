@@ -62,7 +62,6 @@ npx frakment add trace
 
 ~~~tsx title="trace.tsx"
 import { Trace, TraceLine, TraceIcon, TraceTitle } from "@/components/ui/trace";
-<DocsBaseSwitcher base="web" component="trace" className="mb-6" />
 ~~~
 
 ~~~tsx title="trace.tsx"
@@ -241,7 +240,7 @@ Extends `React.ComponentProps<"div">`. Supports `open`, `defaultOpen`, `onOpenCh
 
 ### TraceCollapsibleTrigger
 
-Renders a native `<button>`. Chevron rotates 90° when open via a CSS transform.
+Renders a HTML `<button>`. Chevron rotates 90° when open via a CSS transform.
 ### TraceCollapsibleContent
 
 Extends `React.ComponentProps<"div">`. Animates height via CSS grid rows (`0fr` ↔ `1fr`) with an opacity fade, re-targeting on content growth automatically. Accepts `motion` (per-instance override), `animation` (deprecated BC), and `animateHeight` (pass `false` to render plain show/hide).

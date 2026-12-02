@@ -6,6 +6,15 @@ contact_links:
   - name: Security vulnerability
     url: https://github.com/frakment/ui/security/advisories/new
     about: Report security issues privately. Do not open a public issue.
+  - name: Code of Conduct concern
+    url: https://github.com/frakment/ui/security/advisories/new
+    about: Use a private report and prefix the title with [conduct]. Reports go to the project owner @arrafipd and are not reviewed independently.
+  - name: Community support
+    url: https://github.com/frakment/.github/blob/main/SUPPORT.md
+    about: Find the right support channel for UI, MCP, or Skills.
+  - name: Code of Conduct
+    url: https://github.com/frakment/.github/blob/main/CODE_OF_CONDUCT.md
+    about: Read Frakment's shared community standards.
   - name: Documentation
     url: https://www.arrafi.dev/frakment/docs
     about: Browse the official documentation before opening an issue.

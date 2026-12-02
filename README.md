@@ -10,7 +10,7 @@
 
 # Frakment
 
-**Composable and accessible UI primitives for React and React Native with motion built in, customizable styling and AI-ready tooling.**
+**Composable and accessible UI primitives for React with motion built in, customizable styling and AI-ready tooling.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 [![npm](https://img.shields.io/npm/v/frakment?style=for-the-badge&color=000)](https://www.npmjs.com/package/frakment)
@@ -25,8 +25,7 @@ npx frakment@latest init
 npx frakment@latest add button
 ```
 
-- **43 web registry entries** across primitives, AI elements, composites, and utilities
-- **3 native registry entries** for Expo and React Native
+- **43 registry entries** across primitives, AI elements, composites, and utilities
 - **Accessibility checks** — selected web components have axe tests and focused keyboard/ARIA interaction tests
 - **Configurable web transitions** — supported components expose CSS motion controls
 
@@ -53,6 +52,8 @@ See [CONTRIBUTING.md](https://github.com/frakment/ui/blob/main/CONTRIBUTING.md#p
 ## Contributing
 
 See [CONTRIBUTING.md](https://github.com/frakment/ui/blob/main/CONTRIBUTING.md).
+
+For questions and community standards, see the [organization Support guide](https://github.com/frakment/.github/blob/main/SUPPORT.md) and [Code of Conduct](https://github.com/frakment/.github/blob/main/CODE_OF_CONDUCT.md); security reports are handled under [SECURITY.md](./SECURITY.md).
 
 ## License
 

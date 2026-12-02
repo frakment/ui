@@ -93,7 +93,6 @@ export function buildNavGroups(tree: PageTreeRoot): NavGroup[] {
       isComponentsFolder(item)
         ? getAllPagesFromFolder(item)
             .filter((p) => p.url !== ROUTES.docsComponents)
-            .filter((p) => !p.url.startsWith("/docs/components/native/"))
             .map((p) => ({
               ...p,
               url: p.url.replace("/docs/components/web/", "/docs/components/"),
@@ -137,11 +136,7 @@ export function normalizeActivePath(path: string | null | undefined): string {
   if (!path) {
     return "";
   }
-  return path
-    .replace(/\/+$/u, "")
-    .replace(/\/web\//gu, "/")
-    .replace(/\/native\//gu, "/")
-    .replace(/\/([^/]+)\/native$/u, "/$1");
+  return path.replace(/\/+$/u, "").replace(/\/web\//gu, "/");
 }
 
 export function isActiveDocPath(

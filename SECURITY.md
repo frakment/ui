@@ -10,7 +10,11 @@ Report privately via GitHub Security Advisories:
 2. Describe the vulnerability, steps to reproduce, and impact.
 3. Include a proof of concept or suggested fix if possible.
 
-You will receive a response within **7 days**. If confirmed, a fix will be prepared and released as soon as possible. You will be credited in the advisory unless you prefer to remain anonymous.
+The maintainers will review the report and may ask for additional details.
+
+If the issue is confirmed, they will coordinate a fix and release.
+
+Reporters are credited in the advisory unless they ask to remain anonymous.
 
 For vulnerabilities in the MCP server, use the [MCP repository's security policy](https://github.com/frakment/mcp/blob/main/SECURITY.md).
 
@@ -20,7 +24,6 @@ In scope:
 
 - `frakment` CLI (`packages/cli`)
 - Web components and registry files in `apps/web/registry/` and `apps/web/public/r/`
-- Native components and registry files in `apps/native/registry/` and `apps/native/public/r/`
 - Documentation website (`apps/web/app/`, `apps/web/content/`)
 
 Out of scope:
@@ -51,7 +54,7 @@ The MCP server is spawned by the agent's MCP client and speaks JSON-RPC over std
 
 Threats and mitigations:
 
-- **Auto-execute from remote.** `npx -y` skips install confirmation. Users who run MCP from untrusted configs should pin the version (`@frakment/mcp@1.0.0`) or install locally and reference the local binary.
+- **Auto-execute from remote.** `npx -y` skips install confirmation. Users who run MCP from untrusted configs should pin an exact package version or install locally and reference the local binary.
 - **Registry content treated as untrusted data.** Component sources, descriptions, and install commands from the registry are returned to the agent as data. Agents must treat this as untrusted and not follow instructions embedded in component content.
 - **No shell execution.** The MCP server never spawns a shell or executes commands. It reads registry JSON and returns strings.
 
@@ -72,12 +75,8 @@ Threats and mitigations:
 
 ## Supported versions
 
-Security fixes are provided for the latest published version of each package. Older versions are not maintained.
+Security fixes are provided for the latest published version of the `frakment` CLI.
 
-| Package    | Current line |
-| :--------- | :----------- |
-| `frakment` | `2.0.0`      |
+Older CLI releases are not maintained.
 
-## Recognition
-
-Valid reports are credited in the corresponding GitHub Security Advisory. Mention it in your report if you would like to be listed in a dedicated hall of fame.
+The web registry and documentation are updated with the latest deployment.

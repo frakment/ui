@@ -16,7 +16,7 @@ import { sponsors } from "@/lib/sponsors";
 
 export const metadata: Metadata = createPageMetadata({
   description:
-    "Support Frakment, an open-source registry of reusable React web and Expo-native components.",
+    "Support Frakment, an open-source registry of reusable React components.",
   path: ROUTES.SPONSOR,
   title: "Sponsor",
 });
@@ -40,9 +40,9 @@ const SponsorPage = async () => {
             Built with the Community
           </h1>
           <p className="text-muted-foreground max-w-140 text-sm leading-tight text-pretty lg:text-base">
-            Frakment is an open-source registry of reusable React web and
-            Expo-native components. Support the project by sponsoring
-            maintenance, contributing components, or starring us on GitHub.
+            Frakment is an open-source registry of reusable React components.
+            Support the project by sponsoring maintenance, contributing
+            components, or starring us on GitHub.
           </p>
           <div className="mt-4 flex items-center gap-3">
             <ExternalLinkButton href={LINK.GITHUB} size="lg" variant="outline">

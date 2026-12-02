@@ -17,7 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
   <TextareaDemo />
 </ComponentPreview>
 
-Textarea is a styled native `<textarea>` with `field-sizing-content` for automatic height, a consistent focus ring, and disabled / invalid states. Every native attribute is forwarded to the underlying `<textarea>`.
+Textarea is a styled HTML `<textarea>` with `field-sizing-content` for automatic height, a consistent focus ring, and disabled / invalid states. Every standard HTML attribute is forwarded to the underlying `<textarea>`.
 
 ## Installation
 
@@ -50,7 +50,6 @@ npx frakment add textarea
 
 ```tsx title="textarea.tsx"
 import { Textarea } from "@/components/ui/textarea";
-<DocsBaseSwitcher base="web" component="textarea" className="mb-6" />
 ```
 
 ```tsx title="textarea.tsx"
@@ -63,7 +62,7 @@ import { Textarea } from "@/components/ui/textarea";
 <Textarea />
 ```
 
-- **Textarea** — native `<textarea>` with `data-slot="textarea"`, `field-sizing-content`, `min-h-16`, and Frakment focus / disabled / invalid styling
+- **Textarea** — HTML `<textarea>` with `data-slot="textarea"`, `field-sizing-content`, `min-h-16`, and Frakment focus / disabled / invalid styling
 
 ## Examples
 
@@ -162,7 +161,7 @@ Extends `React.ComponentProps<"textarea">`.
 
 ## Accessibility
 
-- `Textarea` renders a native `<textarea>`. Always pair with a `Label` or `FieldLabel`.
+- `Textarea` renders a HTML `<textarea>`. Always pair with a `Label` or `FieldLabel`.
 - `rows` sets the initial height; the textarea grows with content when `field-sizing-content` is applied.
 - Set `aria-invalid` and `aria-describedby` on error, same as `Input`.
 - Provide a character count via `aria-describedby` when a hard limit exists.

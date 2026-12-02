@@ -27,8 +27,8 @@ export const SITE = {
     TWITTER: "@arrafipd",
   },
   DESCRIPTION: {
-    LONG: "Composable and accessible UI primitives for React and React Native with motion built in, customizable styling and AI-ready tooling.",
-    SHORT: "Composable UI primitives for React and React Native",
+    LONG: "Composable and accessible UI primitives for React with motion built in, customizable styling and AI-ready tooling.",
+    SHORT: "Accessible UI components for React",
   },
   KEYWORDS: [
     "Frakment",

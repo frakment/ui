@@ -63,6 +63,7 @@ The web registry index response has this shape:
 ## Steps
 
 <!-- context-drift-ignore-next-line CD001 -->
+
 If `components.json` does not exist, initialize Frakment in the existing project before adding components.
 
 For web projects, run `npx frakment@latest init`; web components require React 19 and Tailwind CSS v4.

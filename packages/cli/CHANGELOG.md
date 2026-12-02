@@ -1,5 +1,11 @@
 # frakment
 
+## 3.0.0
+
+### Major Changes
+
+- f903c0b: Limit the registry and CLI workflows to React web projects.
+
 ## 2.0.3
 
 ### Patch Changes

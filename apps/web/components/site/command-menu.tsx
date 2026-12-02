@@ -118,7 +118,7 @@ const CommandMenuItem = ({
   return (
     <CommandItem
       className={cn(
-        "data-[selected=true]:border-input data-[selected=true]:bg-input/50 h-9 rounded-md border border-transparent px-3! font-medium",
+        "data-[selected=true]:border-input data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground h-9 rounded-md border border-transparent px-3! font-medium",
         className
       )}
       ref={ref}
@@ -272,20 +272,12 @@ export const CommandMenu = ({
       <DialogTrigger asChild>
         <Button
           aria-label="Search documentation"
-          className={cn(
-            "text-surface-foreground/60 hover:bg-accent md:bg-surface dark:md:bg-card relative size-8 justify-center p-0 font-normal shadow-none md:h-8 md:w-40 md:justify-start md:gap-2 md:pl-2.5 lg:w-56 xl:w-64"
-          )}
+          className={cn("relative size-8")}
           onClick={handleOpenClick}
           variant="ghost"
           {...props}
         >
-          <SearchIcon className="text-foreground md:text-surface-foreground/40 size-4.5 shrink-0 md:size-3.5" />
-          <span className="text-surface-foreground/40 hidden lg:inline-flex">
-            Search documentation...
-          </span>
-          <span className="text-surface-foreground/40 hidden md:inline-flex lg:hidden">
-            Search...
-          </span>
+          <SearchIcon className="text-foreground size-4.5 shrink-0" />
         </Button>
       </DialogTrigger>
       <DialogContent

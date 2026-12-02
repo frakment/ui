@@ -54,7 +54,7 @@ export const CodeCollapsibleWrapper = ({
 
   return (
     <Collapsible
-      className={cn("group/collapsible relative md:-mx-1", className)}
+      className={cn("group/collapsible relative", className)}
       onOpenChange={(open) => {
         setIsOpened(open);
         setHasInteracted(true);

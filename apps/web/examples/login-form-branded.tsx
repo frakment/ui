@@ -40,7 +40,7 @@ export function LoginFormBranded({
 }: React.ComponentProps<"div">) {
   return (
     <div
-      className={cn("mx-auto flex w-full max-w-sm flex-col gap-6", className)}
+      className={cn("mx-auto flex w-full max-w-xl! flex-col gap-6", className)}
       {...props}
     >
       <form onSubmit={(event) => event.preventDefault()}>

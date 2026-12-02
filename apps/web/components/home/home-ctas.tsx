@@ -94,10 +94,23 @@ const BrowseComponentsButton = () => {
   );
 };
 
-export const HomeCtas = ({ className }: { className?: string }) => (
+const alignClasses = {
+  left: "justify-start",
+  center: "justify-center",
+  end: "justify-end",
+} as const;
+
+export const HomeCtas = ({
+  className,
+  align = "center",
+}: {
+  className?: string;
+  align?: keyof typeof alignClasses;
+}) => (
   <div
     className={cn(
-      "flex flex-wrap items-center justify-center gap-4",
+      "flex flex-wrap items-center gap-4",
+      alignClasses[align],
       className
     )}
   >

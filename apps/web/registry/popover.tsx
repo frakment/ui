@@ -492,7 +492,9 @@ export interface PopoverContentProps extends React.ComponentProps<"div"> {
   align?: "start" | "center" | "end";
   alignOffset?: number;
   avoidCollisions?: boolean;
+  avoidFlipping?: boolean;
   motion?: string;
+  positionerZIndex?: React.CSSProperties["zIndex"];
   side?: "top" | "right" | "bottom" | "left";
   sideOffset?: number;
 }
@@ -501,8 +503,10 @@ function PopoverContent({
   align = "center",
   alignOffset = 0,
   avoidCollisions = true,
+  avoidFlipping = true,
   className,
   motion,
+  positionerZIndex,
   side = "bottom",
   sideOffset = 4,
   style,
@@ -526,7 +530,7 @@ function PopoverContent({
     middleware: [
       offset({ alignmentAxis: alignOffset, mainAxis: sideOffset }),
       avoidCollisions && shift({ padding: 0 }),
-      avoidCollisions && flip(),
+      avoidCollisions && avoidFlipping && flip(),
     ],
     placement: `${side}${align === "center" ? "" : `-${align}`}` as never,
     strategy: "fixed",
@@ -650,6 +654,7 @@ function PopoverContent({
         transform: isPositioned
           ? positionStyles.transform
           : "translate(0, -200%)",
+        zIndex: positionerZIndex,
       }}
     >
       <div

@@ -84,7 +84,6 @@ export const DocsSidebar = ({
       {...props}
     >
       <div className="h-9" />
-      <div className="from-background via-background/80 to-background/50 absolute top-8 z-10 h-8 w-(--sidebar-menu-width) shrink-0 bg-linear-to-b blur-xs" />
       <div className="via-border absolute top-12 right-2 bottom-0 hidden h-full w-px bg-linear-to-b from-transparent to-transparent lg:flex" />
       <SidebarContent className="no-scrollbar mx-auto w-(--sidebar-menu-width) overflow-x-hidden px-2">
         <div className="pt-6" />
@@ -100,7 +99,7 @@ export const DocsSidebar = ({
             pathname={pathname}
           />
         ))}
-        <div className="from-background via-background/80 to-background/50 sticky -bottom-1 z-10 h-16 shrink-0 bg-linear-to-t blur-xs" />
+        <div className="sticky -bottom-1 z-10 h-16 shrink-0 bg-linear-to-t from-(--site-canvas) via-(--site-canvas)/80 to-(--site-canvas)/50 blur-xs" />
       </SidebarContent>
     </Sidebar>
   );

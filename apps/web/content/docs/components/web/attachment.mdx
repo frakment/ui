@@ -14,7 +14,11 @@ import { AttachmentUploadQueue } from "@/examples/attachment-upload-queue";
 
 <DocsBaseSwitcher base="web" component="attachment" className="mb-6" />
 
-<ComponentPreview name="attachment" title="attachment.tsx" previewClassName="h-auto py-6">
+<ComponentPreview
+  name="attachment"
+  title="attachment.tsx"
+  previewClassName="h-auto py-6"
+>
   <AttachmentDemo />
 </ComponentPreview>
 
@@ -95,7 +99,12 @@ Attachment
 
 Control the visual state with the `state` prop. States affect color, shimmer, and action visibility.
 
-<ComponentPreview name="attachment-states" title="attachment-states.tsx" src="examples/attachment-states.tsx" previewClassName="h-auto py-6">
+<ComponentPreview
+  name="attachment-states"
+  title="attachment-states.tsx"
+  src="examples/attachment-states.tsx"
+  previewClassName="h-auto py-6"
+>
   <AttachmentStates />
 </ComponentPreview>
 
@@ -103,7 +112,12 @@ Control the visual state with the `state` prop. States affect color, shimmer, an
 
 Pass `variant="image"` to **AttachmentMedia** to render a thumbnail. Combine with `orientation="vertical"` for a taller card.
 
-<ComponentPreview name="attachment-image" title="attachment-image.tsx" src="examples/attachment-image.tsx" previewClassName="h-auto py-6">
+<ComponentPreview
+  name="attachment-image"
+  title="attachment-image.tsx"
+  src="examples/attachment-image.tsx"
+  previewClassName="h-auto py-6"
+>
   <AttachmentImage />
 </ComponentPreview>
 
@@ -111,7 +125,12 @@ Pass `variant="image"` to **AttachmentMedia** to render a thumbnail. Combine wit
 
 Wrap multiple attachments in **AttachmentGroup** for horizontal snap scrolling. Cards keep their intrinsic width and snap on touch devices.
 
-<ComponentPreview name="attachment-group" title="attachment-group.tsx" src="examples/attachment-group.tsx" previewClassName="h-auto py-6">
+<ComponentPreview
+  name="attachment-group"
+  title="attachment-group.tsx"
+  src="examples/attachment-group.tsx"
+  previewClassName="h-auto py-6"
+>
   <AttachmentGroupDemo />
 </ComponentPreview>
 
@@ -129,7 +148,12 @@ Add `scroll-fade-e` to `AttachmentGroup` so the right edge fades when more cards
 
 Use the `size` prop to change density. `sm` and `xs` reduce the media slot, padding, and description.
 
-<ComponentPreview name="attachment-sizes" title="attachment-sizes.tsx" src="examples/attachment-sizes.tsx" previewClassName="h-auto py-6">
+<ComponentPreview
+  name="attachment-sizes"
+  title="attachment-sizes.tsx"
+  src="examples/attachment-sizes.tsx"
+  previewClassName="h-auto py-6"
+>
   <AttachmentSizes />
 </ComponentPreview>
 
@@ -137,7 +161,12 @@ Use the `size` prop to change density. `sm` and `xs` reduce the media slot, padd
 
 **AttachmentTrigger** fills the card so the entire surface is clickable while actions stay independently interactive. Pass `as` to render a different element, or compose it with `DialogTrigger as={AttachmentTrigger}` for a preview dialog.
 
-<ComponentPreview name="attachment-trigger" title="attachment-trigger.tsx" src="examples/attachment-trigger.tsx" previewClassName="h-auto py-6">
+<ComponentPreview
+  name="attachment-trigger"
+  title="attachment-trigger.tsx"
+  src="examples/attachment-trigger.tsx"
+  previewClassName="h-auto py-6"
+>
   <AttachmentTriggerDemo />
 </ComponentPreview>
 
@@ -155,7 +184,10 @@ Use the `size` prop to change density. `sm` and `xs` reduce the media slot, padd
       <XIcon />
     </AttachmentAction>
   </AttachmentActions>
-  <DialogTrigger as={AttachmentTrigger} aria-label="Preview research-summary.pdf" />
+  <DialogTrigger
+    as={AttachmentTrigger}
+    aria-label="Preview research-summary.pdf"
+  />
 </Attachment>
 ```
 
@@ -163,13 +195,23 @@ Use the `size` prop to change density. `sm` and `xs` reduce the media slot, padd
 
 ### Upload queue
 
-<ComponentPreview name="attachment-upload-queue" title="attachment-upload-queue.tsx" src="examples/attachment-upload-queue.tsx" previewClassName="h-auto py-6">
+<ComponentPreview
+  name="attachment-upload-queue"
+  title="attachment-upload-queue.tsx"
+  src="examples/attachment-upload-queue.tsx"
+  previewClassName="h-auto py-6"
+>
   <AttachmentUploadQueue />
 </ComponentPreview>
 
 ### Attachment group
 
-<ComponentPreview name="attachment-group-context" title="attachment-group-context.tsx" src="examples/attachment-group-context.tsx" previewClassName="h-auto py-6">
+<ComponentPreview
+  name="attachment-group-context"
+  title="attachment-group-context.tsx"
+  src="examples/attachment-group-context.tsx"
+  previewClassName="h-auto py-6"
+>
   <AttachmentGroupContext />
 </ComponentPreview>
 
@@ -179,9 +221,24 @@ Use the `size` prop to change density. `sm` and `xs` reduce the media slot, padd
 
 <PropsTable
   rows={[
-    { name: "state", type: "idle | uploading | processing | error | done", defaultValue: "idle", description: "Visual state of the attachment." },
-    { name: "size", type: "default | sm | xs", defaultValue: "default", description: "Density of the card." },
-    { name: "orientation", type: "horizontal | vertical", defaultValue: "horizontal", description: "Layout direction of media and content." },
+    {
+      name: "state",
+      type: "idle | uploading | processing | error | done",
+      defaultValue: "idle",
+      description: "Visual state of the attachment.",
+    },
+    {
+      name: "size",
+      type: "default | sm | xs",
+      defaultValue: "default",
+      description: "Density of the card.",
+    },
+    {
+      name: "orientation",
+      type: "horizontal | vertical",
+      defaultValue: "horizontal",
+      description: "Layout direction of media and content.",
+    },
   ]}
 />
 
@@ -193,7 +250,12 @@ Extends `React.ComponentProps<"div">`. Stacks multiple attachments with horizont
 
 <PropsTable
   rows={[
-    { name: "variant", type: "icon | image", defaultValue: "icon", description: "Renders a thumbnail instead of an icon when set to image." },
+    {
+      name: "variant",
+      type: "icon | image",
+      defaultValue: "icon",
+      description: "Renders a thumbnail instead of an icon when set to image.",
+    },
   ]}
 />
 
@@ -209,20 +271,30 @@ Extends `React.ComponentProps<typeof Button>`. Requires `aria-label` since it re
 
 <PropsTable
   rows={[
-    { name: "as", type: "React.ElementType", description: "Render as a different element or component. Accepts HTML tag names or React components. Defaults to button." },
-    { name: "aria-label", type: "string", description: "Required. Describes the target action (e.g. Preview report.pdf)." },
+    {
+      name: "as",
+      type: "React.ElementType",
+      description:
+        "Render as a different element or component. Accepts HTML tag names or React components. Defaults to button.",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      description:
+        "Required. Describes the target action (e.g. Preview report.pdf).",
+    },
   ]}
 />
 
 ## Data Attributes
 
-| Attribute | Values |
-| :-- | :-- |
-| `data-slot` | `attachment`, `attachment-media`, `attachment-content`, `attachment-title`, `attachment-description`, `attachment-actions`, `attachment-action`, `attachment-trigger`, `attachment-group` |
-| `data-state` | `idle` \| `uploading` \| `processing` \| `error` \| `done` |
-| `data-size` | `default` \| `sm` \| `xs` |
-| `data-orientation` | `horizontal` \| `vertical` |
-| `data-variant` | `icon` \| `image` |
+| Attribute          | Values                                                                                                                                                                                    |
+| :----------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data-slot`        | `attachment`, `attachment-media`, `attachment-content`, `attachment-title`, `attachment-description`, `attachment-actions`, `attachment-action`, `attachment-trigger`, `attachment-group` |
+| `data-state`       | `idle` \| `uploading` \| `processing` \| `error` \| `done`                                                                                                                                |
+| `data-size`        | `default` \| `sm` \| `xs`                                                                                                                                                                 |
+| `data-orientation` | `horizontal` \| `vertical`                                                                                                                                                                |
+| `data-variant`     | `icon` \| `image`                                                                                                                                                                         |
 
 ## Accessibility
 

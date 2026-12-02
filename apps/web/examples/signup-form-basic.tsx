@@ -22,7 +22,7 @@ export function SignupFormBasic({
   ...props
 }: React.ComponentProps<typeof Card>) {
   return (
-    <Card className={cn("mx-auto w-full max-w-sm", className)} {...props}>
+    <Card className={cn("mx-auto w-full max-w-xl!", className)} {...props}>
       <CardHeader>
         <CardTitle>Create an account</CardTitle>
         <CardDescription>

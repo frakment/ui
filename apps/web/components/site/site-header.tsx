@@ -3,6 +3,7 @@ import { FrakmentMark } from "@/components/site/brand/frakment-mark";
 import { BrandContextMenu } from "@/components/site/brand-context-menu";
 import { SiteButton } from "@/components/site/button";
 import { CommandMenu } from "@/components/site/command-menu";
+import { HeaderFrame } from "@/components/site/header-frame";
 import { MainNav } from "@/components/site/main-nav";
 import { MobileNav } from "@/components/site/mobile-nav";
 import { ModeSwitcher } from "@/components/site/mode-switcher";
@@ -20,10 +21,7 @@ const navItems = [
 ];
 
 export const SiteHeader = () => (
-  <header
-    className="bg-background sticky top-0 z-50 w-full"
-    style={{ viewTransitionName: "site-header" }}
-  >
+  <HeaderFrame>
     <div className="container-wrapper 3xl:fixed:px-0 px-6">
       <div className="3xl:fixed:container flex h-(--header-height) items-center gap-2">
         <BrandContextMenu>
@@ -60,5 +58,5 @@ export const SiteHeader = () => (
         </div>
       </div>
     </div>
-  </header>
+  </HeaderFrame>
 );

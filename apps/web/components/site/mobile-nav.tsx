@@ -5,6 +5,7 @@ import type { LinkProps } from "next/link";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { useMobileNavOpenChange } from "@/components/site/header-frame";
 import {
   Popover,
   PopoverContent,
@@ -108,6 +109,15 @@ export const MobileNav = ({
 }) => {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const setHeaderNavOpen = useMobileNavOpenChange();
+  const handleOpenChange = useCallback(
+    (nextOpen: boolean) => {
+      setOpen(nextOpen);
+      setHeaderNavOpen(nextOpen);
+    },
+    [setHeaderNavOpen]
+  );
+
   useEffect(() => {
     if (!open) {
       return;
@@ -127,7 +137,7 @@ export const MobileNav = ({
   }, [open]);
 
   return (
-    <Popover onOpenChange={setOpen} open={open}>
+    <Popover onOpenChange={handleOpenChange} open={open}>
       <PopoverTrigger
         as={Button}
         className={cn(
@@ -160,17 +170,20 @@ export const MobileNav = ({
       <PopoverContent
         align="start"
         alignOffset={-16}
-        className="bg-background/90 no-scrollbar h-[calc(100dvh-4rem)] w-screen max-w-full overflow-y-auto overscroll-contain rounded-none border-none p-0 shadow-none backdrop-blur"
+        avoidFlipping={false}
+        className="z-50 h-dvh w-screen max-w-full overflow-hidden rounded-none border-none bg-(--site-canvas)/90 p-0 shadow-none backdrop-blur"
+        motion="300 ease-in-out"
+        positionerZIndex={2_147_483_646}
         side="bottom"
-        sideOffset={0}
+        sideOffset={-44}
       >
-        <div className="flex flex-col gap-12 overflow-auto px-6 py-6">
+        <div className="mt-[var(--header-height)] flex h-[calc(100dvh-var(--header-height))] flex-col gap-12 overflow-y-auto overscroll-contain px-6 py-6">
           <div className="flex flex-col gap-4">
             <div className="text-muted-foreground text-sm font-medium">
               Menu
             </div>
             <div className="flex flex-col gap-3">
-              <MobileLink href={ROUTES.HOME} onOpenChange={setOpen}>
+              <MobileLink href={ROUTES.HOME} onOpenChange={handleOpenChange}>
                 Home
               </MobileLink>
             </div>
@@ -185,7 +198,7 @@ export const MobileNav = ({
                 url: i.href,
               }))}
               pathname={pathname}
-              setOpen={setOpen}
+              setOpen={handleOpenChange}
             />
           ))}
           <div className="flex flex-col gap-4">
@@ -193,7 +206,7 @@ export const MobileNav = ({
               Support
             </div>
             <div className="flex flex-col gap-3">
-              <MobileLink href={ROUTES.SPONSOR} onOpenChange={setOpen}>
+              <MobileLink href={ROUTES.SPONSOR} onOpenChange={handleOpenChange}>
                 Support
               </MobileLink>
             </div>

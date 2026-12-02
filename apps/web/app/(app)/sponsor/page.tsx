@@ -36,15 +36,13 @@ const SponsorPage = async () => {
     <PageTransition>
       <section className="container-wrapper relative">
         <div className="container flex max-w-170 flex-col items-center gap-4 py-16 text-center md:py-20 lg:py-24">
-          <h1 className="text-foreground max-w-72.5 text-2xl font-semibold sm:max-w-full">
-            Support Frakment
+          <h1 className="text-foreground text-3xl font-medium sm:text-4xl lg:text-5xl">
+            Built with the Community
           </h1>
-          <p className="text-muted-foreground max-w-md text-sm leading-tight text-pretty">
+          <p className="text-muted-foreground max-w-140 text-sm leading-tight text-pretty lg:text-base">
             Frakment is an open-source registry of reusable React web and
-            Expo-native components.
-          </p>
-          <p className="text-muted-foreground max-w-md text-sm leading-tight text-pretty">
-            Sponsorships fund maintenance, new components, and infrastructure.
+            Expo-native components. Support the project by sponsoring
+            maintenance, contributing components, or starring us on GitHub.
           </p>
           <div className="mt-4 flex items-center gap-3">
             <ExternalLinkButton href={LINK.GITHUB} size="lg" variant="outline">

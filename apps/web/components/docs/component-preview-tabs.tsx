@@ -32,7 +32,7 @@ export function ComponentPreviewTabs({
       <div data-slot="preview" dir="ltr">
         <div
           className={cn(
-            "preview relative flex min-h-72 w-full items-center justify-center p-4 data-[align=end]:items-start data-[align=start]:items-start sm:p-10 sm:data-[align=end]:items-end [&>*]:max-w-full [&>*]:min-w-0",
+            "preview relative flex min-h-72 items-center justify-center p-4 *:min-w-0 data-[align=end]:items-start data-[align=start]:items-start sm:p-10 sm:data-[align=end]:items-end",
             previewClassName
           )}
           data-align={align}

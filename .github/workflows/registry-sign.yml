@@ -46,8 +46,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view registry >/dev/null 2>&1 || \
-            gh release create registry --title "Frakment Registry" --notes "Signed registry manifest"
+          release_id=$(gh release view registry --json databaseId --jq '.databaseId' 2>/dev/null || true)
+          if [ -z "$release_id" ]; then
+            gh release create registry --title "Frakment Registry" --notes "Signed registry manifest" --latest=false
+          else
+            gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/${release_id}" -f make_latest=false >/dev/null
+          fi
           gh release upload registry \
             apps/public/r/manifest.json \
             apps/public/r/manifest.sigstore.json \

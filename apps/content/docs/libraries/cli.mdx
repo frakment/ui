@@ -1,0 +1,87 @@
+---
+title: CLI Reference
+description: All Frakment commands, flags, and registry format.
+---
+
+Complete reference for the `frakment` CLI. New to Frakment? Start with [Installation](/docs/getting-started/installation) first — this page assumes the project is already bootstrapped.
+
+The CLI requires Node.js 22.22.2 or newer.
+
+## Commands
+
+| Command                | Description                                                                                                                 |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `frakment init`        | Bootstrap the project: write `components.json`, inject the theme block into `globals.css`, and install base dependencies. |
+| `frakment add <name…>` | Fetch components and their registry dependencies, write files, and install missing npm dependencies.                      |
+| `frakment list`        | List all components exposed by the configured registry.                                                                     |
+
+### `frakment add`
+
+<PropsTable
+  rows={[
+    {
+      name: "--dry-run",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Show planned files and dependencies without changing the project.",
+    },
+    {
+      name: "--registry <url>",
+      type: "string",
+      defaultValue: "from components.json",
+      description: "Override the registry URL for this run.",
+    },
+    {
+      name: "--skip-dependencies",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Write component files without installing missing npm dependencies.",
+    },
+    {
+      name: "--overwrite",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Overwrite existing files without prompting.",
+    },
+  ]}
+/>
+
+<Callout type="info" title="Multiple components">
+  Pass several names in one call — dependencies are deduplicated across the
+  batch. Example: `npx frakment@latest add button card badge`.
+</Callout>
+
+### `frakment list`
+
+No flags. Reads `registry` from `components.json` and prints every available component name with a one-line description.
+
+## Registry resolution
+
+During `init`, the CLI writes a `registry` field to `components.json`. `add` and `list` read from it by default.
+### Registry entry format
+
+Each component lives at `<registry-url>/r/<name>.json`:
+
+```json title="r/button.json"
+{
+  "name": "button",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [],
+  "files": [{ "path": "components/ui/button.tsx", "content": "..." }]
+}
+```
+
+`registryDependencies` are resolved recursively before any files are written. Install order: deepest dependency first.
+
+## Idempotency
+
+`init` is safe to re-run. Existing `components.json` is preserved unless you confirm overwriting it. The theme block is replaced in place, so repeated runs do not add duplicates.
+
+
+## Troubleshooting
+
+Specific errors (Tailwind v4 requirement, missing `globals.css`, `src/` layout) are documented in [Installation → Troubleshooting](/docs/getting-started/installation#troubleshooting).
+
+## License
+
+Frakment-authored CLI code is licensed under MIT for personal, educational, and commercial use. Third-party dependencies retain their respective licenses; see the [third-party notices](https://github.com/frakment/ui/blob/main/docs/legal/THIRD_PARTY_NOTICES.md).

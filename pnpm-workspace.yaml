@@ -1,10 +1,9 @@
 packages:
-  - "apps/*"
+  - "apps"
   - "packages/*"
 
 allowBuilds:
   esbuild: true
-  lefthook: true
   ffmpeg-static: true
 
 overrides:

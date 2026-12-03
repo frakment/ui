@@ -162,7 +162,7 @@ const checkRegistryDocs = (
 export const auditDocsData = async (
   repoRootPath: string
 ): Promise<AuditResult> => {
-  const appRoot = path.join(repoRootPath, "apps/web");
+  const appRoot = path.join(repoRootPath, "apps");
   const docsRoot = path.join(appRoot, "content/docs");
   const webManifest = readManifest(path.join(appRoot, "frakment.json"));
   const webNames = new Set(webManifest.components.map(({ name }) => name));
@@ -176,7 +176,7 @@ export const auditDocsData = async (
     const rawContent = fs.readFileSync(filePath, "utf8");
     const content = maskCodeFences(rawContent);
     const file = relativeFile(repoRootPath, filePath);
-    const isHistorical = file.startsWith("apps/web/content/docs/changelog/");
+    const isHistorical = file.startsWith("apps/content/docs/changelog/");
 
     if (!isHistorical) {
       for (const match of content.matchAll(
@@ -250,7 +250,7 @@ export const auditDocsData = async (
             issues.push({
               code: "missing-preview-source",
               file,
-              message: `<${tagName} src="${source}"> does not resolve under apps/web.`,
+              message: `<${tagName} src="${source}"> does not resolve under apps.`,
             });
           }
         }

@@ -371,8 +371,7 @@ const getSourceProps = (
 const sourceFileForComponent = (
   repoRoot: string,
   componentName: string
-): string =>
-  path.join(repoRoot, "apps", "web", "registry", `${componentName}.tsx`);
+): string => path.join(repoRoot, "apps", "registry", `${componentName}.tsx`);
 
 export const auditComponentApiTables = async (
   repoRoot: string,
@@ -382,7 +381,7 @@ export const auditComponentApiTables = async (
   let registryProgram: ts.Program | undefined;
   for (const docPath of docsFiles) {
     const docsRelativePath = path
-      .relative(path.join(repoRoot, "apps/web/content/docs"), docPath)
+      .relative(path.join(repoRoot, "apps/content/docs"), docPath)
       .replace(/\\/gu, "/");
     const page = docsRelativePath.match(/^components\/web\/([^/]+)\.mdx$/u);
     if (!(page && fs.readFileSync(docPath, "utf8").includes("<PropsTable"))) {
@@ -421,7 +420,7 @@ export const auditComponentApiTables = async (
     }
 
     if (!registryProgram) {
-      const created = createRegistryProgram(path.join(repoRoot, "apps", "web"));
+      const created = createRegistryProgram(path.join(repoRoot, "apps"));
       if (!created.program) {
         issues.push({
           code: "api-source-unavailable",

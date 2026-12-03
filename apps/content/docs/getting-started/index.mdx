@@ -1,0 +1,125 @@
+---
+title: Introduction
+description: Learn how Frakment's component registry, CLI, and AI resources fit into a React project.
+---
+
+Frakment is a source-first registry of React interface components for React 19 and Tailwind CSS v4.
+
+Instead of installing a fixed UI package and styling it from the outside, you select the pieces you need and add their source files to your own project.
+
+Those files become part of your application, so you can change their markup, styles, behavior, and composition with the same tools and review process you use for the rest of your code.
+
+## How Frakment fits into your project
+
+Frakment has three parts that work together: the component registry, the CLI, and optional resources for AI-assisted development.
+
+1. **Find a starting point.** Browse the [component catalog](/docs/components) for individual interface building blocks or [AI Elements](/docs/ai-elements) for larger interface examples.
+2. **Initialize the project.** Run `frakment init` once to connect your project to the registry and prepare the shared styles and helpers.
+3. **Add selected components.** Run `frakment add <name>` to copy component source into your project and resolve the dependencies declared for that component.
+4. **Adapt the implementation.** Edit the installed files to match your product, and keep only the components and dependencies your application uses.
+
+The CLI is an installation tool rather than a runtime requirement, so your app renders the source files and dependencies in your project.
+
+## Browse the component catalog
+
+The registry contains small controls, layout primitives, status indicators, and components for conversation and agent interfaces.
+
+### Actions and feedback
+
+Use `button`, `button-group`, `badge`, `toggle`, and `toggle-group` to express actions and selections.
+
+Use `empty`, `marker`, `number-flow`, `progress`, `shimmer`, `sonner`, and `spinner` to communicate empty states, activity, progress, and notifications.
+
+### Forms and input
+
+Build forms from `field`, `label`, `input`, `textarea`, and `input-group`, then add controls such as `checkbox`, `radio-group`, `select`, `slider`, `switch`, or `input-otp`.
+
+These components can be installed individually or combined with registry dependencies such as labels, buttons, and separators.
+
+### Layout and navigation
+
+Compose pages with `card`, `item`, `separator`, `slot`, `accordion`, and `collapsible`.
+
+Use `breadcrumb`, `pagination`, `tabs`, `dropdown-menu`, `popover`, `hover-card`, `tooltip`, `dialog`, and `sheet` for navigation and contextual content.
+
+### Conversation and agent interfaces
+
+Use `message` and `avatar` to build conversation surfaces, and add `attachment` when a conversation needs file content.
+
+Use `trace` to present agent activity and `code-block` to show formatted code, copy actions, line numbers, or diffs.
+
+These groups are navigation aids for the catalog, not separate packages or bundles that you must install together.
+
+Component pages include previews, installation instructions, usage examples, and API details so you can evaluate a component before adding it.
+
+## Install your first component
+
+Frakment components require React 19 and Tailwind CSS v4, and the CLI requires Node.js 22.22.2 or newer.
+
+Run the initializer and add a component from the root of an existing project:
+
+```bash
+npx frakment@latest init
+npx frakment@latest add button
+```
+
+`init` creates `components.json`, adds Frakment's theme styles to the configured CSS file, creates shared helpers, and installs the base dependencies used by the registry.
+
+`add` retrieves the requested component, follows its registry dependencies, writes the source into the configured component directory, and installs any missing npm dependencies declared by those entries.
+
+With the default aliases, a component such as `button` can be imported from `@/components/ui/button`.
+
+The CLI reads the registry URL and import aliases from `components.json`, so check that file if your project uses a different directory layout.
+
+If you prefer to manage each step yourself, copy the component source shown on its documentation page and follow the [manual setup guide](/docs/getting-started/installation/manual).
+
+The [Installation guide](/docs/getting-started/installation) explains the initializer, generated files, framework-specific setup, and common troubleshooting steps.
+
+## Customize styles and motion
+
+The theme styles added during initialization provide CSS variables and dark-mode tokens that you can adapt to your product's colors and appearance.
+
+Components use Tailwind CSS v4 utilities and the configured project aliases, so their source can be changed alongside your application rather than through a separate theme API.
+
+Some components expose a `motion` prop for adjusting their transitions, and those transitions respect the user's reduced-motion preference.
+
+Read the [theming guide](/docs/guides/theming) for color and dark-mode setup, and the [animations guide](/docs/guides/animations) for supported motion behavior.
+
+## Use Frakment with AI tools
+
+Frakment provides interface examples and tools for agents, while your application remains responsible for model access, data, permissions, and backend behavior.
+
+### AI Elements
+
+AI Elements are React interface examples and compositions that you can adapt to your product.
+
+They provide UI building blocks rather than a model provider, an agent runtime, or a backend service.
+
+### MCP server
+
+The Frakment MCP server exposes tools to list and search registry components, inspect component source and dependencies, explore scenarios, and retrieve CLI installation commands.
+
+The server returns information and commands to an MCP-compatible client, but it does not write files into your project or execute the commands it returns.
+
+See the [MCP guide](/docs/utilities/mcp) for setup instructions and the complete tool reference.
+
+### Agent skills
+
+Frakment skills are provider-neutral Markdown instructions that explain how an assistant can discover Frakment resources and work with the registry.
+
+Whether an agent discovers a skill or can call MCP tools depends on that agent and its configuration, and the skill itself does not grant network, terminal, or project-write permissions.
+
+See the [Skills guide](/docs/utilities/skills) for available skills and their public URLs.
+
+### Documentation for assistants
+
+The [LLM documentation resources](/docs/resources/llms) provide an index that assistants can use to find Frakment's published documentation.
+
+## Choose your next step
+
+- [Installation](/docs/getting-started/installation) - set up a project and add your first component.
+- [Components](/docs/components) - browse the full registry and component APIs.
+- [AI Elements](/docs/ai-elements) - explore larger interface examples and compositions.
+- [Theming](/docs/guides/theming) - adapt the generated styles to your design system.
+- [Animations](/docs/guides/animations) - learn which components support motion.
+- [MCP server](/docs/utilities/mcp) and [Skills](/docs/utilities/skills) - connect Frakment resources to compatible AI clients.

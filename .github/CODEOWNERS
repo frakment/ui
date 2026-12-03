@@ -4,7 +4,7 @@
 # Security-sensitive paths require maintainer review
 /.github/ @arrafipd
 /packages/cli/ @arrafipd
-/registry/ @arrafipd
-/public/r/ @arrafipd
+/apps/registry/ @arrafipd
+/apps/public/r/ @arrafipd
 /scripts/ @arrafipd
 /SECURITY.md @arrafipd

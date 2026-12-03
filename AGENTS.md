@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Frakment is a component registry for React interfaces. The Next.js site is in `apps/web`, and shared packages are in `packages/*`. Components are shipped through the web flat-file registry.
+Frakment is a component registry for React interfaces. The Next.js site is in `apps`, and shared packages are in `packages/*`. Components are shipped through the web flat-file registry.
 
 ## Stack
 
@@ -38,19 +38,19 @@ Never write `FraKment`, `FRAKment`, or `frakmenT`.
 - Describe only what ships and works today. No roadmap, milestones, planned, in development, or coming soon.
 - No internal detail: no build tooling, dev paths, temp files, or local server notes.
 - English only. One sentence per paragraph.
-- Component pages follow: frontmatter, short intro, `## Installation` with `<Steps>`, `## Usage` with `<ComponentPreview>`, `## API`. Reference: `apps/web/content/docs/components/web/button.mdx`.
+- Component pages follow: frontmatter, short intro, `## Installation` with `<Steps>`, `## Usage` with `<ComponentPreview>`, `## API`. Reference: `apps/content/docs/components/web/button.mdx`.
 
 ### Changelog
 
-Changelog files live in `apps/web/content/docs/changelog/` and use the `YYYY-MM-DD.mdx` naming format. They are immutable after merge unless the project owner explicitly authorizes a historical correction. Record any such correction in a new changelog entry. Only add an entry for user-facing library or package changes: new registry component, visual or behaviour change, public API change, CLI change, theme token change, registry schema change, package publish or rename. Skip site-only UI, docs typos, and internal tooling.
+Changelog files live in `apps/content/docs/changelog/` and use the `YYYY-MM-DD.mdx` naming format. They are immutable after merge unless the project owner explicitly authorizes a historical correction. Record any such correction in a new changelog entry. Only add an entry for user-facing library or package changes: new registry component, visual or behaviour change, public API change, CLI change, theme token change, registry schema change, package publish or rename. Skip site-only UI, docs typos, and internal tooling.
 
 Preview first: for visual changes, `<ComponentPreview>` goes above the prose.
 
 ### Registry
 
-`apps/web/registry/*.tsx` is the source of truth for components. `apps/web/components/ui/*.tsx` must be byte-identical. After editing registry sources or metadata, run `npm run registry:build`. If a component imports `@/lib/icons`, its `registryDependencies` must include `icons`.
+`apps/registry/*.tsx` is the source of truth for components. `apps/components/ui/*.tsx` must be byte-identical. After editing registry sources or metadata, run `npm run registry:build`. If a component imports `@/lib/icons`, its `registryDependencies` must include `icons`.
 
-Initialize the Skills submodule with `git submodule update --init apps/web/skills-source` before running registry builds or tests.
+Initialize the Skills submodule with `git submodule update --init apps/skills-source` before running registry builds or tests.
 
 ### Commit policy
 
@@ -58,13 +58,13 @@ All of `npm run check`, `npm run typecheck`, and `npm test` must pass before com
 
 ## Editing hazard
 
-Do not edit files under `apps/web/content/docs/` with PowerShell 5.1 string replacement. Its encoding handling corrupts MDX: em-dashes break and letters get replaced. Use an editor or a Node.js script with `fs.readFileSync` / `writeFileSync` and `utf8`.
+Do not edit files under `apps/content/docs/` with PowerShell 5.1 string replacement. Its encoding handling corrupts MDX: em-dashes break and letters get replaced. Use an editor or a Node.js script with `fs.readFileSync` / `writeFileSync` and `utf8`.
 
 ## Agent resources
 
-- Skill source: `apps/web/skills-source/skills/frakment-usage/SKILL.md` in the `frakment/skills` submodule
+- Skill source: `apps/skills-source/skills/frakment-usage/SKILL.md` in the Skills source submodule
 - Registry index: `https://www.arrafi.dev/frakment/r/index.json`
-- MCP server: `npx -y @frakment/mcp` with tools `list_components`, `view_component`, `search_components`, `get_install_command`, `list_scenarios`, `compose`; source and releases live in `frakment/mcp`
+- MCP server: `npx -y @frakment/mcp` with tools `list_components`, `view_component`, `search_components`, `get_install_command`, `list_scenarios`, `compose`; source and releases live in the MCP repository
 - Full agent docs: `https://www.arrafi.dev/frakment/llms.txt`
 
 ## Never

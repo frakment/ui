@@ -9,7 +9,7 @@ Frakment-authored CLI code is licensed under MIT, which permits commercial use, 
 
 ## Requirements
 
-- Node.js >= 22.18.0
+- Node.js >= 22.22.2
 - Tailwind CSS v4 (`@import "tailwindcss";` in your `globals.css`)
 
 ## Package managers

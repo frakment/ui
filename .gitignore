@@ -87,8 +87,5 @@ _node_modules_old
 
 .pnpm-store/
 
-# commit helper
-.commit-msg-temp.txt
-
 # editor-specific workspace settings
 .vscode/

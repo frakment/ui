@@ -57,7 +57,7 @@ When dependencies change, update both lockfiles with `npm install` and `pnpm ins
 pnpm 10+ reads two config blocks from `pnpm-workspace.yaml`, not from `package.json`:
 
 - **`overrides`** — pins transitive dependencies (the same pins declared in `package.json#overrides` for npm). Without mirroring them into `pnpm-workspace.yaml`, pnpm silently resolves unpatched versions.
-- **`allowBuilds`** — the map of packages allowed to run postinstall scripts (`esbuild`, `lefthook`, `ffmpeg-static`). pnpm 12 blocks postinstall by default.
+- **`allowBuilds`** — the map of packages allowed to run postinstall scripts (`esbuild`, `ffmpeg-static`). pnpm 12 blocks postinstall by default.
 
 When you change `package.json#overrides`, mirror the change into `pnpm-workspace.yaml#overrides`. When you add a dependency that needs to run a postinstall script, add it to `allowBuilds` and verify `pnpm install` exits clean.
 
@@ -339,59 +339,13 @@ npx frakment@latest add x
 1. Branch from `main`.
 2. Choose a package manager and install dependencies with `npm ci` or `pnpm install --frozen-lockfile`.
 3. Make your change. Adding a component? See [Adding a new component](#adding-a-new-component). If you change a user-facing package, update the changelog.
-4. Run the checks with the same package manager you chose: `npm run fix`, `npm run check`, `npm run typecheck`, and `npm test`; or `pnpm fix`, `pnpm check`, `pnpm typecheck`, and `pnpm test`.
-5. Push to branches allowed by repository permissions and active branch protection rules.
-6. Open a pull request when required by branch protection or when you want review. Required checks must pass before merge.
+4. GitHub Actions runs the required checks for pull requests. Running checks locally is optional.
+5. Contributors with write access may push to branches allowed by repository permissions.
+6. Submit changes to `main` through a pull request. One approval and any CI checks required by the repository must pass before merge.
 
-Contributors without write access can contribute through a fork and pull request. Branch protection requirements apply to everyone; do not bypass required reviews or checks.
+Contributors without write access can contribute through a fork and pull request. The same `main` branch rules apply to everyone, regardless of role.
 
 See the [Frakment governance guide](https://github.com/frakment/.github/blob/main/GOVERNANCE.md) for organization governance and repository permission principles.
-
-## Commit messages
-
-Every commit follows [Conventional Commits](https://www.conventionalcommits.org/). The `commit-msg` hook rejects messages that do not match the pattern.
-
-Format:
-
-```
-<type>(<scope>)!: <subject>
-
-<body>
-
-<footer>
-```
-
-Types:
-
-| Type       | Use for                                    |
-| :--------- | :----------------------------------------- |
-| `feat`     | New component, new prop, new CLI command   |
-| `fix`      | Bug fix in a component, CLI, or build      |
-| `docs`     | README, CONTRIBUTING, docs page, changelog |
-| `style`    | Formatting, no behaviour change            |
-| `refactor` | Restructure without behaviour change       |
-| `perf`     | Performance improvement                    |
-| `test`     | Add or fix tests                           |
-| `build`    | Build config, package.json, tsconfig       |
-| `ci`       | GitHub Actions, release workflow           |
-| `revert`   | Revert a previous commit                   |
-| `chore`    | Version bump, dependency bump              |
-
-Rules:
-
-- **Lowercase type**, no period at the end of the subject.
-- **Imperative mood** - `add badge variant`, not `added` or `adds`.
-- **Scope optional**, use the component or package name - `feat(button):`, `fix(cli):`.
-- **`!` after type or scope** marks a breaking change - `feat(animation)!: rename constants`.
-- **Body explains why**, not what. The diff shows what.
-
-Examples:
-
-- `feat(credit-card): add masked prop with staggered morph`
-- `fix(cli): reject path traversal in add command`
-- `docs: modernize docs template in CONTRIBUTING`
-- `chore(deps): bump motion to 14.10.0`
-- `feat(animation)!: rename constants to camelCase`
 
 ## Regenerate README assets
 

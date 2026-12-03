@@ -20,7 +20,7 @@ Frakment provides editable component source for React 19 and Tailwind CSS v4 pro
 - Web component JSON: ${SITE.URL}/r/{name}.json
 - Docs: ${SITE.URL}${ROUTES.DOCS}
 
-The CLI requires Node.js 22.18.0 or newer.
+The CLI requires Node.js 22.22.2 or newer.
 
 ## Install components
 

@@ -23,7 +23,7 @@ Counts refer to registry entries, not individual exports; compound entries may e
 
 ## Requirements
 
-Node.js `>=22.18.0` · React `19` · Tailwind CSS `v4`
+Node.js `>=22.22.2` · React `19` · Tailwind CSS `v4`
 
 ## Package manager
 

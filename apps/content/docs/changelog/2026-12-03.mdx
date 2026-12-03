@@ -8,3 +8,5 @@ The CLI now honors configured web registries when listing components and reports
 The CLI verifies official registry component payloads against a Sigstore-signed manifest before writing files or installing dependencies.
 
 The MCP server verifies the official registry index and component payloads against the signed manifest; custom registries are not covered by Frakment's signature policy.
+
+The CLI and MCP server now require Node.js 22.22.2 or newer for updated Sigstore verification dependencies.

@@ -1,5 +1,11 @@
 # frakment
 
+## 3.0.1
+
+### Patch Changes
+
+- 44dc10a: Harden project file writes and report dependency installation failures accurately.
+
 ## 3.0.0
 
 ### Major Changes

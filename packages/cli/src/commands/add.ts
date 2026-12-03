@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import path from "node:path";
 
 import chalk from "chalk";
@@ -24,10 +25,20 @@ const dependencyPattern =
 const maxRegistryPayloadBytes = 10 * 1024 * 1024;
 const maxRegistryManifestBytes = 1024 * 1024;
 const defaultWebRegistry = "https://www.arrafi.dev/frakment/r";
-const registryManifestUrl =
-  "https://github.com/frakment/ui/releases/download/registry/manifest.json";
-const registrySignatureUrl =
-  "https://github.com/frakment/ui/releases/download/registry/manifest.sigstore.json";
+const cliPackage: unknown = createRequire(import.meta.url)(
+  "../../package.json"
+);
+if (
+  typeof cliPackage !== "object" ||
+  cliPackage === null ||
+  !("version" in cliPackage) ||
+  typeof cliPackage.version !== "string"
+) {
+  throw new Error("CLI package version is unavailable");
+}
+const registryReleaseUrl = `https://github.com/frakment/ui/releases/download/${encodeURIComponent(`frakment@${cliPackage.version}`)}`;
+const registryManifestUrl = `${registryReleaseUrl}/manifest.json`;
+const registrySignatureUrl = `${registryReleaseUrl}/manifest.sigstore.json`;
 const registrySignerIdentity =
   "^https://github\\.com/frakment/ui/\\.github/workflows/registry-sign\\.yml@refs/heads/main$";
 const sigstoreIssuer = "https://token.actions.githubusercontent.com";

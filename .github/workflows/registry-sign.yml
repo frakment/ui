@@ -9,11 +9,12 @@ on:
       - apps/examples/**
       - apps/public/r/**
       - tooling/registry/web/build-registry.ts
+      - packages/cli/package.json
       - packages/cli/scripts/sign-registry.ts
       - .github/workflows/registry-sign.yml
 
 concurrency:
-  group: registry-signature
+  group: registry-release-assets
   cancel-in-progress: false
 
 permissions:
@@ -46,13 +47,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          release_id=$(gh release view registry --json databaseId --jq '.databaseId' 2>/dev/null || true)
-          if [ -z "$release_id" ]; then
-            gh release create registry --title "Frakment Registry" --notes "Signed registry manifest" --latest=false
-          else
-            gh api --method PATCH "repos/${GITHUB_REPOSITORY}/releases/${release_id}" -f make_latest=false >/dev/null
+          tag="frakment@$(node -p "require('./packages/cli/package.json').version")"
+          release_exists=false
+          for attempt in $(seq 1 12); do
+            if gh release view "$tag" >/dev/null 2>&1; then
+              release_exists=true
+              break
+            fi
+            if [ "$attempt" -lt 12 ]; then
+              echo "Waiting for versioned GitHub release $tag (attempt $attempt/12)..."
+              sleep 10
+            fi
+          done
+          if [ "$release_exists" = false ]; then
+            echo "::error::Versioned GitHub release $tag was not created."
+            exit 1
           fi
-          gh release upload registry \
+          gh release upload "$tag" \
             apps/public/r/manifest.json \
             apps/public/r/manifest.sigstore.json \
             --clobber

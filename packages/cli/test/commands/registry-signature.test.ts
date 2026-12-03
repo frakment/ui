@@ -1,13 +1,24 @@
 import { createHash } from "node:crypto";
+import { createRequire } from "node:module";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { verifySignedRegistryFile } from "../../src/commands/add.ts";
 
-const manifestUrl =
-  "https://github.com/frakment/ui/releases/download/registry/manifest.json";
-const signatureUrl =
-  "https://github.com/frakment/ui/releases/download/registry/manifest.sigstore.json";
+const cliPackage: unknown = createRequire(import.meta.url)(
+  "../../package.json"
+);
+if (
+  typeof cliPackage !== "object" ||
+  cliPackage === null ||
+  !("version" in cliPackage) ||
+  typeof cliPackage.version !== "string"
+) {
+  throw new Error("CLI package version is unavailable");
+}
+const registryReleaseUrl = `https://github.com/frakment/ui/releases/download/${encodeURIComponent(`frakment@${cliPackage.version}`)}`;
+const manifestUrl = `${registryReleaseUrl}/manifest.json`;
+const signatureUrl = `${registryReleaseUrl}/manifest.sigstore.json`;
 const signerIdentity =
   "^https://github\\.com/frakment/ui/\\.github/workflows/registry-sign\\.yml@refs/heads/main$";
 

@@ -135,7 +135,7 @@ async function main() {
     );
     if (s1.size > 10 * 1024 * 1024) {
       console.warn(
-        "\nWARNING: hero-dark.webp > 10 MB (GitHub limit). Turunkan quality 85 -> 70."
+        "\nWARNING: hero-dark.webp > 10 MB (GitHub limit). Reduce quality from 85 to 70."
       );
     }
   } finally {

@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import chalk from "chalk";
@@ -13,6 +13,7 @@ import {
   findProjectRoot,
 } from "../utils/detect.ts";
 import { logger } from "../utils/logger.ts";
+import { resolveSafePath, writeFileWithinProject } from "../utils/safe-path.ts";
 
 const __dirname = import.meta.dirname;
 const templatesDir = path.resolve(__dirname, "../../templates");
@@ -38,7 +39,7 @@ export async function init() {
   }
 
   const cssPath = detectGlobalsCss(cwd);
-  const cssFullPath = path.join(cwd, cssPath);
+  const cssFullPath = await resolveSafePath(cwd, cssPath);
   const cssCheck = ora("Verifying Tailwind CSS config").start();
   if (!existsSync(cssFullPath)) {
     cssCheck.fail(`CSS file not found: ${cssPath}`);
@@ -56,7 +57,7 @@ export async function init() {
     `Verifying Tailwind CSS config. Found ${chalk.cyan("v4")} in ${chalk.cyan(cssPath)}.`
   );
 
-  const configPath = path.join(cwd, configFile);
+  const configPath = await resolveSafePath(cwd, configFile);
   const configExists = existsSync(configPath);
   let shouldWriteConfig = !configExists;
   if (configExists) {
@@ -88,7 +89,11 @@ export async function init() {
       registry: defaultRegistry,
       tailwind: { ...template.tailwind, css: cssPath },
     };
-    await writeFile(configPath, `${JSON.stringify(config, null, 2)}\n`);
+    await writeFileWithinProject(
+      cwd,
+      configFile,
+      `${JSON.stringify(config, null, 2)}\n`
+    );
     s.succeed("Writing components.json.");
   }
   const themeSpinner = ora("Updating CSS variables").start();
@@ -120,13 +125,14 @@ export async function init() {
   } else {
     css = `${css.trimEnd()}\n\n${wrapped}\n`;
   }
-  await writeFile(cssFullPath, css);
+  await writeFileWithinProject(cwd, cssPath, css);
   themeSpinner.succeed(`Updating CSS variables in ${cssPath}`);
-  if (!existsSync(path.join(cwd, "lib/utils.ts"))) {
+  const utilsPath = await resolveSafePath(cwd, "lib/utils.ts");
+  if (!existsSync(utilsPath)) {
     const s = ora("Creating lib/utils.ts").start();
-    await mkdir(path.join(cwd, "lib"), { recursive: true });
-    await writeFile(
-      path.join(cwd, "lib/utils.ts"),
+    await writeFileWithinProject(
+      cwd,
+      "lib/utils.ts",
       `import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -139,15 +145,15 @@ export function cn(...inputs: ClassValue[]) {
     logger.log("  - lib/utils.ts");
   }
 
-  if (existsSync(path.join(cwd, "lib/motion.ts"))) {
+  const motionPath = await resolveSafePath(cwd, "lib/motion.ts");
+  if (existsSync(motionPath)) {
   } else {
     const s = ora("Creating lib/motion.ts").start();
-    await mkdir(path.join(cwd, "lib"), { recursive: true });
     const motion = await readFile(
       path.join(templatesDir, "lib/motion.ts"),
       "utf-8"
     );
-    await writeFile(path.join(cwd, "lib/motion.ts"), motion);
+    await writeFileWithinProject(cwd, "lib/motion.ts", motion);
     s.succeed("Created 1 file:");
     logger.log("  - lib/motion.ts");
   }
@@ -173,6 +179,8 @@ export function cn(...inputs: ClassValue[]) {
     } catch (error) {
       s.fail("Failed to install dependencies.");
       logger.warn(error instanceof Error ? error.message : "Unknown error");
+      process.exitCode = 1;
+      return;
     }
   }
 

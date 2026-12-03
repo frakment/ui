@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { lstat, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 import chalk from "chalk";
@@ -10,6 +10,12 @@ import prompts from "prompts";
 
 import { detectPackageManager, findProjectRoot } from "../utils/detect.ts";
 import { logger } from "../utils/logger.ts";
+import {
+  resolveSafePath as assertSafePath,
+  writeFileWithinProject,
+} from "../utils/safe-path.ts";
+
+export { assertSafePath };
 
 const componentNamePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const dependencyPattern =
@@ -129,9 +135,12 @@ function assertDependency(dependency: unknown): asserts dependency is string {
   }
 }
 
-const getDependencyName = (dependency: string): string => {
+export const getDependencyName = (dependency: string): string => {
   if (dependency.startsWith("@")) {
-    return dependency.slice(0, dependency.indexOf("@", 1));
+    const versionSeparator = dependency.indexOf("@", 1);
+    return versionSeparator === -1
+      ? dependency
+      : dependency.slice(0, versionSeparator);
   }
   return dependency.split("@")[0];
 };
@@ -270,42 +279,6 @@ async function fetchComponent(
   }
 }
 
-export async function assertSafePath(
-  cwd: string,
-  relativePath: string
-): Promise<string> {
-  if (typeof relativePath !== "string" || relativePath.length === 0) {
-    throw new Error("Invalid file path in registry payload");
-  }
-  if (relativePath.includes("\0")) {
-    throw new Error(`Null byte in path: ${relativePath}`);
-  }
-  if (path.isAbsolute(relativePath) || /^[a-zA-Z]:/.test(relativePath)) {
-    throw new Error(`Absolute path rejected: ${relativePath}`);
-  }
-  if (relativePath.split(/[\\/]/).some((seg) => seg === "..")) {
-    throw new Error(`Parent traversal rejected: ${relativePath}`);
-  }
-  const root = path.resolve(cwd);
-  const target = path.resolve(root, relativePath);
-  if (target !== root && !target.startsWith(root + path.sep)) {
-    throw new Error(`Path escapes project root: ${relativePath}`);
-  }
-  const realRoot = await realpath(root).catch(() => root);
-  let existingParent = path.dirname(target);
-  while (!existsSync(existingParent)) {
-    existingParent = path.dirname(existingParent);
-  }
-  const realParent = await realpath(existingParent).catch(() => existingParent);
-  if (realParent !== realRoot && !realParent.startsWith(realRoot + path.sep)) {
-    throw new Error(`Symlink escape rejected: ${relativePath}`);
-  }
-  if (existsSync(target) && (await lstat(target)).isSymbolicLink()) {
-    throw new Error(`Symlink target rejected: ${relativePath}`);
-  }
-  return target;
-}
-
 async function writeFileSafely(
   file: RegistryFile,
   cwd: string,
@@ -313,24 +286,25 @@ async function writeFileSafely(
   aliases: unknown
 ): Promise<string | null> {
   const targetPath = await assertSafePath(cwd, file.path);
-  if (existsSync(targetPath) && !options.overwrite) {
-    const { overwrite } = await prompts({
+  let overwrite = options.overwrite === true;
+  if (existsSync(targetPath) && !overwrite) {
+    const { overwrite: shouldOverwrite } = await prompts({
       initial: false,
       message: `${file.path} already exists. Overwrite?`,
       name: "overwrite",
       type: "confirm",
     });
-    if (overwrite === undefined || !overwrite) {
+    if (shouldOverwrite === undefined || !shouldOverwrite) {
       logger.info(`Skipped ${file.path}.`);
       return null;
     }
+    overwrite = true;
   }
-  await mkdir(path.dirname(targetPath), { recursive: true });
   const output =
     file.encoding === "base64"
       ? Buffer.from(file.content, "base64")
       : rewriteImports(file.content, aliases).replaceAll("\r\n", "\n");
-  await writeFile(targetPath, output);
+  await writeFileWithinProject(cwd, file.path, output, overwrite);
   return file.path;
 }
 
@@ -493,6 +467,7 @@ export async function add(
       } catch (error) {
         s.fail("Failed to install dependencies.");
         logger.warn(error instanceof Error ? error.message : "Unknown error");
+        process.exitCode = 1;
       }
     }
   }

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,6 +10,78 @@ const manifestPath = path.join(rootDir, "frakment.json");
 const outputDir = path.join(rootDir, "public/r");
 
 const skipPackages = new Set(["react", "react-dom", "next"]);
+const componentNamePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
+
+const isWithin = (root, target) => {
+  const relative = path.relative(root, target);
+  return (
+    relative === "" ||
+    (relative !== ".." &&
+      !relative.startsWith(`..${path.sep}`) &&
+      !path.isAbsolute(relative))
+  );
+};
+
+function assertRelativePath(value, label) {
+  if (
+    typeof value !== "string" ||
+    value.length === 0 ||
+    value.includes("\0") ||
+    path.isAbsolute(value) ||
+    path.win32.isAbsolute(value) ||
+    /^[a-zA-Z]:/u.test(value) ||
+    value.split(/[\\/]/u).some((segment) => segment === ".." || segment === ".")
+  ) {
+    throw new Error(`${label} must be a safe relative path`);
+  }
+}
+
+function assertComponentName(value, label) {
+  if (typeof value !== "string" || !componentNamePattern.test(value)) {
+    throw new Error(`${label} must be a valid component slug`);
+  }
+}
+
+async function resolveSourcePath(relativePath, label) {
+  assertRelativePath(relativePath, label);
+  const root = await fs.realpath(rootDir);
+  const target = path.resolve(root, relativePath);
+  if (!isWithin(root, target)) {
+    throw new Error(`${label} escapes the web project root`);
+  }
+
+  const realTarget = await fs.realpath(target);
+  if (!isWithin(root, realTarget)) {
+    throw new Error(`${label} resolves outside the web project root`);
+  }
+  return realTarget;
+}
+
+async function ensureOutputDirectory(directory) {
+  const root = await fs.realpath(rootDir);
+  const parent = await fs.realpath(path.dirname(directory));
+  if (!isWithin(root, parent)) {
+    throw new Error(`Output directory escapes the web project root: ${directory}`);
+  }
+  const target = path.join(parent, path.basename(directory));
+  await fs.mkdir(target, { recursive: true });
+  const realDirectory = await fs.realpath(directory);
+  if (realDirectory === root || !isWithin(root, realDirectory)) {
+    throw new Error(`Output directory escapes the web project root: ${directory}`);
+  }
+  return realDirectory;
+}
+
+async function writeOutputFile(directory, name, content) {
+  const target = path.join(directory, name);
+  const temporary = path.join(directory, `.frakment-${randomUUID()}.tmp`);
+  await fs.writeFile(temporary, content, { flag: "wx" });
+  try {
+    await fs.rename(temporary, target);
+  } finally {
+    await fs.rm(temporary, { force: true });
+  }
+}
 
 function normalizePackage(spec) {
   if (spec.startsWith("@")) {
@@ -108,23 +180,31 @@ async function walkFiles(dir, baseDir = dir) {
 }
 
 async function main() {
-  console.log("🔨 Building fraktment registry...");
+  console.log("🔨 Building Frakment registry...");
 
   const manifest = JSON.parse(await fs.readFile(manifestPath, "utf8"));
-  await fs.mkdir(outputDir, { recursive: true });
+  if (!Array.isArray(manifest.components)) {
+    throw new Error("Manifest components must be an array");
+  }
+  const safeOutputDir = await ensureOutputDirectory(outputDir);
 
   for (const component of manifest.components) {
+    assertComponentName(component.name, "Component name");
     const files = [];
     const autoExternal = new Set();
     const autoRegistry = new Set();
 
     if (component.sourceDir) {
-      const srcDir = path.resolve(
-        path.dirname(manifestPath),
-        component.sourceDir
+      const srcDir = await resolveSourcePath(
+        component.sourceDir,
+        `Component "${component.name}" sourceDir`
       );
       const dirFiles = await walkFiles(srcDir);
       const targetBase = component.targetDir ?? component.sourceDir;
+      assertRelativePath(
+        targetBase,
+        `Component "${component.name}" targetDir`
+      );
 
       for (const f of dirFiles) {
         const content = (await fs.readFile(f.fullPath, "utf8")).replace(
@@ -133,7 +213,9 @@ async function main() {
         );
         files.push({
           content,
-          path: `${targetBase}/${f.relativePath}`.replace(/\/+/gu, "/"),
+          path: `${targetBase}/${f.relativePath}`
+            .replace(/\\/gu, "/")
+            .replace(/\/+/gu, "/"),
         });
         if (f.fullPath.endsWith(".ts") || f.fullPath.endsWith(".tsx")) {
           const detected = detectImports(content);
@@ -142,15 +224,22 @@ async function main() {
         }
       }
     } else if (component.source) {
-      const srcPath = path.resolve(
-        path.dirname(manifestPath),
-        component.source
+      const srcPath = await resolveSourcePath(
+        component.source,
+        `Component "${component.name}" source`
       );
       const content = (await fs.readFile(srcPath, "utf8")).replace(
         /\r\n/gu,
         "\n"
       );
-      files.push({ content, path: component.target });
+      assertRelativePath(
+        component.target,
+        `Component "${component.name}" target`
+      );
+      files.push({
+        content,
+        path: component.target.replace(/\\/gu, "/"),
+      });
       const detected = detectImports(content);
       detected.external.forEach((x) => autoExternal.add(x));
       detected.registry.forEach((x) => autoRegistry.add(x));
@@ -162,15 +251,22 @@ async function main() {
 
     if (component.additionalFiles && Array.isArray(component.additionalFiles)) {
       for (const additional of component.additionalFiles) {
-        const srcPath = path.resolve(
-          path.dirname(manifestPath),
-          additional.source
+        const srcPath = await resolveSourcePath(
+          additional.source,
+          `Component "${component.name}" additional source`
         );
         const content = (await fs.readFile(srcPath, "utf8")).replace(
           /\r\n/gu,
           "\n"
         );
-        files.push({ content, path: additional.target });
+        assertRelativePath(
+          additional.target,
+          `Component "${component.name}" additional target`
+        );
+        files.push({
+          content,
+          path: additional.target.replace(/\\/gu, "/"),
+        });
         const detected = detectImports(content);
         detected.external.forEach((x) => autoExternal.add(x));
       }
@@ -194,13 +290,20 @@ async function main() {
 
     if (component.assets && Array.isArray(component.assets)) {
       for (const asset of component.assets) {
-        const assetPath = path.resolve(path.dirname(manifestPath), asset.path);
+        const assetPath = await resolveSourcePath(
+          asset.path,
+          `Component "${component.name}" asset`
+        );
         const assetBuf = await fs.readFile(assetPath);
+        assertRelativePath(
+          asset.target,
+          `Component "${component.name}" asset target`
+        );
         files.push({
           content: assetBuf.toString("base64"),
           encoding: "base64",
-          path: asset.target,
-          target: asset.target,
+          path: asset.target.replace(/\\/gu, "/"),
+          target: asset.target.replace(/\\/gu, "/"),
           type: "registry:file",
         });
       }
@@ -218,8 +321,11 @@ async function main() {
     };
     payload.integrity = createIntegrity(payload);
 
-    const outPath = path.join(outputDir, `${component.name}.json`);
-    await fs.writeFile(outPath, JSON.stringify(payload, null, 2));
+    await writeOutputFile(
+      safeOutputDir,
+      `${component.name}.json`,
+      JSON.stringify(payload, null, 2)
+    );
 
     const depsStr = dependencies.length ? dependencies.join(", ") : "-";
     const regStr = registryDependencies.length
@@ -242,44 +348,102 @@ async function main() {
     homepage: manifest.homepage,
     name: manifest.name,
   };
-  await fs.writeFile(
-    path.join(outputDir, "index.json"),
+  await writeOutputFile(
+    safeOutputDir,
+    "index.json",
     JSON.stringify(index, null, 2)
   );
   console.log("  ✓ index.json");
   console.log(`\n✅ Built ${manifest.components.length} component(s).`);
 
-  if (manifest.skills && manifest.skills.length > 0) {
-    const skillsOutDir = path.join(rootDir, "public/skills");
-    await fs.mkdir(skillsOutDir, { recursive: true });
-    const skillIndex = [];
-    for (const skill of manifest.skills) {
-      const srcPath = path.resolve(path.dirname(manifestPath), skill.source);
-      const content = (await fs.readFile(srcPath, "utf8")).replace(
-        /\r\n/gu,
-        "\n"
-      );
-      const skillDir = path.join(skillsOutDir, skill.name);
-      await fs.mkdir(skillDir, { recursive: true });
-      await fs.writeFile(path.join(skillDir, "SKILL.md"), content);
-      const hex = createHash("sha256").update(content, "utf8").digest("hex");
-      skillIndex.push({
-        description: skill.description,
-        digest: `sha256:${hex}`,
-        name: skill.name,
-        title: skill.title,
-        url: `/skills/${skill.name}/SKILL.md`,
-        version: skill.version ?? "0.0.0",
-      });
-      console.log(
-        `  ✓ skill ${skill.name} → public/skills/${skill.name}/SKILL.md`
-      );
+  const skills = manifest.skills ?? [];
+  if (!Array.isArray(skills)) {
+    throw new Error("Manifest skills must be an array");
+  }
+  const skillsOutDir = await ensureOutputDirectory(
+    path.join(rootDir, "public/skills")
+  );
+  const skillIndex = [];
+  for (const skill of skills) {
+    assertComponentName(skill.name, "Skill name");
+    const srcPath = await resolveSourcePath(
+      skill.source,
+      `Skill "${skill.name}" source`
+    );
+    const content = (await fs.readFile(srcPath, "utf8")).replace(
+      /\r\n/gu,
+      "\n"
+    );
+    const skillDir = path.join(skillsOutDir, skill.name);
+    try {
+      if ((await fs.lstat(skillDir)).isSymbolicLink()) {
+        throw new Error(`Skill output path must not be a symlink: ${skill.name}`);
+      }
+    } catch (error) {
+      if (
+        !(error instanceof Error) ||
+        !("code" in error) ||
+        error.code !== "ENOENT"
+      ) {
+        throw error;
+      }
     }
-    await fs.writeFile(
-      path.join(skillsOutDir, "index.json"),
+    await fs.mkdir(skillDir, { recursive: true });
+    const realSkillDir = await fs.realpath(skillDir);
+    if (!isWithin(skillsOutDir, realSkillDir)) {
+      throw new Error(`Skill output path escapes public/skills: ${skill.name}`);
+    }
+    await writeOutputFile(realSkillDir, "SKILL.md", content);
+    const hex = createHash("sha256").update(content, "utf8").digest("hex");
+    skillIndex.push({
+      description: skill.description,
+      digest: `sha256:${hex}`,
+      name: skill.name,
+      title: skill.title,
+      url: `/skills/${skill.name}/SKILL.md`,
+      version: skill.version ?? "0.0.0",
+    });
+    console.log(
+      `  ✓ skill ${skill.name} → public/skills/${skill.name}/SKILL.md`
+    );
+  }
+  if (skills.length > 0) {
+    await writeOutputFile(
+      skillsOutDir,
+      "index.json",
       JSON.stringify({ skills: skillIndex }, null, 2)
     );
     console.log("  ✓ public/skills/index.json");
+  }
+
+  const componentNames = new Set(
+    manifest.components.map((component) => `${component.name}.json`)
+  );
+  for (const entry of await fs.readdir(safeOutputDir, { withFileTypes: true })) {
+    if (
+      entry.isFile() &&
+      entry.name.endsWith(".json") &&
+      entry.name !== "index.json" &&
+      !componentNames.has(entry.name)
+    ) {
+      await fs.unlink(path.join(safeOutputDir, entry.name));
+    }
+  }
+
+  const skillNames = new Set(skills.map((skill) => skill.name));
+  for (const entry of await fs.readdir(skillsOutDir, { withFileTypes: true })) {
+    if (entry.isDirectory() && !skillNames.has(entry.name)) {
+      await fs.rm(path.join(skillsOutDir, entry.name), {
+        force: true,
+        recursive: true,
+      });
+    } else if (
+      entry.isFile() &&
+      entry.name === "index.json" &&
+      skills.length === 0
+    ) {
+      await fs.unlink(path.join(skillsOutDir, entry.name));
+    }
   }
 }
 

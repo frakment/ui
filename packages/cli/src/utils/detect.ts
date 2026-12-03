@@ -21,6 +21,9 @@ export function detectPackageManager(
   if (existsSync(path.join(cwd, "yarn.lock"))) {
     return "yarn";
   }
+  if (existsSync(path.join(cwd, "bun.lock"))) {
+    return "bun";
+  }
   if (existsSync(path.join(cwd, "bun.lockb"))) {
     return "bun";
   }

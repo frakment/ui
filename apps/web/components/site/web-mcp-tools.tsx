@@ -35,6 +35,37 @@ const getPath = (input: unknown, fallback: string): string => {
   return fallback;
 };
 
+export const resolveDocsPath = (
+  requestedPath: string,
+  origin: string
+): string | null => {
+  const destination = new URL(requestedPath, origin);
+  if (destination.origin !== origin) {
+    return null;
+  }
+  let decodedPath = destination.pathname;
+  for (let depth = 0; depth < 5; depth += 1) {
+    let nextPath: string;
+    try {
+      nextPath = decodeURIComponent(decodedPath);
+    } catch {
+      return null;
+    }
+    if (nextPath === decodedPath) {
+      break;
+    }
+    decodedPath = nextPath;
+  }
+  const normalizedDestination = new URL(decodedPath, origin);
+  const isDocsPath =
+    normalizedDestination.pathname === ROUTES.DOCS ||
+    normalizedDestination.pathname.startsWith(`${ROUTES.DOCS}/`);
+  if (normalizedDestination.origin !== origin || !isDocsPath) {
+    return null;
+  }
+  return `${normalizedDestination.pathname}${destination.search}${destination.hash}`;
+};
+
 export const WebMcpTools = () => {
   useEffect(() => {
     const { modelContext } = navigator as Navigator & {
@@ -63,7 +94,15 @@ export const WebMcpTools = () => {
     register({
       description: `Navigate this tab to a ${SITE.NAME} documentation path (e.g. /docs/installation).`,
       execute: (input) => {
-        const path = getPath(input, ROUTES.DOCS);
+        const requestedPath = getPath(input, ROUTES.DOCS);
+        const path = resolveDocsPath(requestedPath, window.location.origin);
+        if (!path) {
+          return Promise.resolve({
+            error: "Only paths within the documentation are allowed.",
+            ok: false,
+          });
+        }
+
         window.location.assign(path);
 
         return Promise.resolve({ ok: true, path });
@@ -72,6 +111,7 @@ export const WebMcpTools = () => {
         properties: {
           path: {
             description: "Path beginning with /docs",
+            pattern: "^/docs(?:/|$)",
             type: "string",
           },
         },

@@ -22,4 +22,4 @@ for (const file of staged) {
     }
   }
 }
-if (found) { console.error("\nCommit ditolak: secret terdeteksi."); process.exit(1); }
+if (found) { console.error("\nCommit rejected: a secret was detected."); process.exit(1); }

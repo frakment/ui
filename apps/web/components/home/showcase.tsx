@@ -491,9 +491,9 @@ export function Showcase() {
                   <ThemeIcon className="size-3.5" strokeWidth="1.5" />
                 </Button>
                 <Button
-                  aria-label={`Lihat dokumentasi ${activeItem.label}`}
+                  aria-label={`View ${activeItem.label} documentation`}
                   size="icon-sm"
-                  title={`Dokumentasi ${activeItem.label}`}
+                  title={`Documentation for ${activeItem.label}`}
                   variant="outline"
                 >
                   <Link

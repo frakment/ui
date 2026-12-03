@@ -34,8 +34,8 @@ export async function ComponentPreview({
   if (!previewNode) {
     return (
       <div className="text-muted-foreground my-4 rounded-md border border-dashed p-6 text-center text-sm">
-        Component <code className="font-mono text-xs">{name}</code> tidak
-        ditemukan di registry.
+        Component <code className="font-mono text-xs">{name}</code> was not
+        found in the registry.
       </div>
     );
   }

@@ -7,8 +7,15 @@ export const readOptionalFromRoot = async (
 ): Promise<string | null> => {
   try {
     return await readFileFromRoot(relativePath);
-  } catch {
-    return null;
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      "code" in error &&
+      (error.code === "ENOENT" || error.code === "ENOTDIR")
+    ) {
+      return null;
+    }
+    throw error;
   }
 };
 

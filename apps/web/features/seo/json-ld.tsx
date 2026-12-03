@@ -2,9 +2,12 @@ import { LINK } from "@/config/links";
 import { ROUTES } from "@/config/routes";
 import { SITE } from "@/config/site";
 
+export const serializeJsonLd = (data: Record<string, unknown>): string =>
+  JSON.stringify(data).replaceAll("<", "\\u003c");
+
 const JsonLdScript = ({ data }: { data: Record<string, unknown> }) => (
   <script
-    dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }}
     type="application/ld+json"
   />
 );

@@ -7,6 +7,24 @@ import ora from "ora";
 
 import { findProjectRoot } from "../utils/detect.ts";
 import { logger } from "../utils/logger.ts";
+import { resolveRegistryUrl } from "./add.ts";
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+export const isRegistryIndex = (
+  value: unknown
+): value is { components: Array<{ name: string; description?: string }> } =>
+  isRecord(value) &&
+  Array.isArray(value.components) &&
+  value.components.every(
+    (component) =>
+      isRecord(component) &&
+      typeof component.name === "string" &&
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(component.name) &&
+      (component.description === undefined ||
+        typeof component.description === "string")
+  );
 
 export async function list(options: { registry?: string }) {
   let cwd: string;
@@ -26,21 +44,38 @@ export async function list(options: { registry?: string }) {
     process.exit(1);
   }
 
-  const config = JSON.parse(await readFile(configPath, "utf-8"));
-  const registryUrl = (options.registry ?? config.registry).replace(/\/$/u, "");
+  let registryUrl: string;
+  try {
+    const configRaw = await readFile(configPath, "utf-8");
+    const config = JSON.parse(configRaw.replace(/^\uFEFF/u, ""));
+    registryUrl = resolveRegistryUrl(config, options);
+  } catch (error) {
+    logger.error(
+      error instanceof Error ? error.message : "Invalid components.json."
+    );
+    process.exit(1);
+  }
   const s = ora("Fetching components").start();
 
   let index: {
     components: Array<{ name: string; description?: string }>;
   };
   try {
-    const res = await fetch(`${registryUrl}/index.json`);
+    const res = await fetch(`${registryUrl}/index.json`, {
+      signal: AbortSignal.timeout(30_000),
+    });
     if (!res.ok) {
       throw new Error(`HTTP ${res.status}`);
     }
-    index = await res.json();
-  } catch {
-    s.fail("Failed to fetch component list.");
+    const response: unknown = await res.json();
+    if (!isRegistryIndex(response)) {
+      throw new Error("Registry index has an invalid shape");
+    }
+    index = response;
+  } catch (error) {
+    s.fail(
+      `Failed to fetch component list: ${error instanceof Error ? error.message : "unknown error"}`
+    );
     process.exit(1);
   }
   s.succeed(`Found ${index.components.length} component(s).`);

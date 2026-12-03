@@ -1,11 +1,18 @@
+import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import {
   assertSafePath,
+  getDependencyName,
   resolveRegistryUrl,
   rewriteImports,
   validateRegistryPayload,
 } from "../../src/commands/add.ts";
+import { isRegistryIndex } from "../../src/commands/list.ts";
+import { detectPackageManager } from "../../src/utils/detect.ts";
 
 const unsignedPayload = {
   dependencies: ["@frakment/react@^0.0.3", "motion@^14.10.0"],
@@ -90,6 +97,63 @@ describe("registry target paths", () => {
     await expect(
       assertSafePath(process.cwd(), "C:\\outside.txt")
     ).rejects.toThrow("Absolute path rejected");
+  });
+
+  it("rejects symlink parents that resolve outside the project", async () => {
+    const projectRoot = mkdtempSync(path.join(os.tmpdir(), "frakment-path-"));
+    const outsideRoot = mkdtempSync(
+      path.join(os.tmpdir(), "frakment-outside-")
+    );
+
+    try {
+      symlinkSync(outsideRoot, path.join(projectRoot, "linked"), "junction");
+      await expect(
+        assertSafePath(projectRoot, "linked/outside.ts")
+      ).rejects.toThrow("Symlink escape rejected");
+    } finally {
+      rmSync(projectRoot, { force: true, recursive: true });
+      rmSync(outsideRoot, { force: true, recursive: true });
+    }
+  });
+});
+
+describe("dependency names", () => {
+  it("keeps scoped package names intact with or without a version", () => {
+    expect(getDependencyName("@scope/package")).toBe("@scope/package");
+    expect(getDependencyName("@scope/package@^1.0.0")).toBe("@scope/package");
+  });
+});
+
+describe("package manager detection", () => {
+  it("detects the modern Bun lockfile", () => {
+    const projectRoot = mkdtempSync(path.join(os.tmpdir(), "frakment-bun-"));
+
+    try {
+      writeFileSync(path.join(projectRoot, "bun.lock"), "");
+      expect(detectPackageManager(projectRoot)).toBe("bun");
+    } finally {
+      rmSync(projectRoot, { force: true, recursive: true });
+    }
+  });
+});
+
+describe("registry index validation", () => {
+  it("accepts a component list with optional descriptions", () => {
+    expect(
+      isRegistryIndex({
+        components: [{ name: "button" }, { name: "card", description: "Card" }],
+      })
+    ).toBe(true);
+  });
+
+  it.each([
+    null,
+    {},
+    { components: "button" },
+    { components: [{ name: 12 }] },
+    { components: [{ name: "button", description: false }] },
+  ])("rejects malformed registry indexes", (index) => {
+    expect(isRegistryIndex(index)).toBe(false);
   });
 });
 

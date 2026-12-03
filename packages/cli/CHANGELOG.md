@@ -1,5 +1,11 @@
 # frakment
 
+## 5.0.0
+
+### Major Changes
+
+- e4f16f3: Bind signed registry verification assets to each CLI version's own GitHub release.
+
 ## 4.0.0
 
 ### Major Changes

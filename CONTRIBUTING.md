@@ -22,7 +22,7 @@ When a contribution to any Frakment repository changes shipped behavior, install
 
 Link and coordinate related pull requests so the documentation change ships with the source change.
 
-The deployed site consumes published skill files through the `apps/web/skills-source` submodule. When published skill content changes, update that submodule pointer in a linked UI pull request; update the Skills documentation page when its user-facing guidance also changes.
+The deployed site consumes published skill files through the `apps/skills-source` submodule. When published skill content changes, update that submodule pointer in a linked UI pull request; update the Skills documentation page when its user-facing guidance also changes.
 
 For repository-specific steps, see the [MCP contribution guide](https://github.com/frakment/mcp/blob/main/CONTRIBUTING.md) and the [Skills contribution guide](https://github.com/frakment/skills/blob/main/CONTRIBUTING.md).
 
@@ -146,12 +146,12 @@ Rich but simple. One sentence per paragraph. Every component page follows the sa
 
 Every component page follows the same preview pattern:
 
-- **Hero** (top of page): `<ComponentPreview name="<component>" title="<component>.tsx">` — no `src` prop. The Code tab shows the registry source (`apps/web/registry/<component>.tsx`).
+- **Hero** (top of page): `<ComponentPreview name="<component>" title="<component>.tsx">` — no `src` prop. The Code tab shows the registry source (`apps/registry/<component>.tsx`).
 - **Every other preview**: `<ComponentPreview name="<slug>" title="<slug>.tsx" src="examples/<slug>.tsx">` — the Code tab shows the demo file, not the registry.
 
 The registry source appears **once** per page (hero). Every other preview's Code tab must show usage, not implementation. `name` without `src` falls back to registry source; use it only for the hero.
 
-Demo files live at `apps/web/examples/<slug>.tsx` and export a named component (`<Slug>`). Import them in the MDX and pass as children.
+Demo files live at `apps/examples/<slug>.tsx` and export a named component (`<Slug>`). Import them in the MDX and pass as children.
 
 ### Component naming
 
@@ -248,7 +248,7 @@ import { X } from "@/components/ui/x";
 
 ### Reference
 
-`apps/web/content/docs/components/web/button.mdx` is the reference implementation. Copy its structure, not its content.
+`apps/content/docs/components/web/button.mdx` is the reference implementation. Copy its structure, not its content.
 
 ### Rules
 
@@ -424,8 +424,8 @@ npx playwright install chromium
 
 What it generates:
 
-- `apps/web/assets/hero-dark.webp` — homepage screenshot, 8K (7680×4320), dark mode
-- `apps/web/assets/og.png` — social preview, 1200×630, dark mode
+- `apps/assets/hero-dark.webp` — homepage screenshot, 8K (7680×4320), dark mode
+- `apps/assets/og.png` — social preview, 1200×630, dark mode
 
 Run this whenever the homepage layout, hero copy, or theme changes. Commit both files together with the change.
 
@@ -446,14 +446,14 @@ Follow every step. The component can install via the CLI and compile fine, yet s
 
 Two files, identical content:
 
-- `apps/web/registry/<name>.tsx` - ships via `npx frakment add <name>`
-- `apps/web/components/ui/<name>.tsx` - mirror for local dev and examples
+- `apps/registry/<name>.tsx` - ships via `npx frakment add <name>`
+- `apps/components/ui/<name>.tsx` - mirror for local dev and examples
 
 Keep them identical. `npm run registry:audit` fails if they diverge.
 
 ### 2. Registry entry
 
-Add to `apps/web/frakment.json` under `components`:
+Add to `apps/frakment.json` under `components`:
 
 ```json
 {
@@ -471,7 +471,7 @@ Add to `apps/web/frakment.json` under `components`:
 
 ### 3. Examples
 
-Create `apps/web/examples/<name>-demo.tsx` with `"use client"` at the top. Add variants as separate files when useful.
+Create `apps/examples/<name>-demo.tsx` with `"use client"` at the top. Add variants as separate files when useful.
 
 Rules:
 
@@ -482,27 +482,27 @@ Rules:
 
 ### 4. Docs page
 
-Create `apps/web/content/docs/{category}/<name>.mdx`. Template: see [Docs style](#docs-style) above. Reference:
+Create `apps/content/docs/{category}/<name>.mdx`. Template: see [Docs style](#docs-style) above. Reference:
 
-- Simple: `apps/web/content/docs/components/web/button.mdx`
-- Composed: `apps/web/content/docs/composites/login-form.mdx`
-- Utility: `apps/web/content/docs/utilities/shimmer.mdx`
+- Simple: `apps/content/docs/components/web/button.mdx`
+- Composed: `apps/content/docs/composites/login-form.mdx`
+- Utility: `apps/content/docs/utilities/shimmer.mdx`
 
 The `<ComponentPreview>` `src` prop must point at the example file. Without it, the Code tab shows the component source instead of the usage example.
 
 ### 5. Sidebar and mobile nav
 
-Add `"<name>"` to `apps/web/content/docs/{category}/meta.json` under `pages`, alphabetically. Without this the page exists at its URL but is not linked from the sidebar, mobile nav, or command menu.
+Add `"<name>"` to `apps/content/docs/{category}/meta.json` under `pages`, alphabetically. Without this the page exists at its URL but is not linked from the sidebar, mobile nav, or command menu.
 
 ### 6. New badge
 
-Add `"/docs/{category}/<name>"` to `pagesNew` in `apps/web/lib/docs.ts`. This drives the blue dot in the sidebar, mobile nav, command menu, and component list grid.
+Add `"/docs/{category}/<name>"` to `pagesNew` in `apps/lib/docs.ts`. This drives the blue dot in the sidebar, mobile nav, command menu, and component list grid.
 
 `pagesNew` is a rotating set of the components shipped on the current working day, not a cumulative list. A new calendar day of shipped work starts a new batch: replace the entire set with only the components shipped that day. Components from previous days graduate and their dots disappear.
 
 ### 7. Changelog
 
-Create the dated MDX entry in `apps/web/content/docs/changelog/`, using `YYYY-MM-DD.mdx` as the filename. Template: see [Changelog policy](#changelog-policy) above. Add the date to `apps/web/content/docs/changelog/meta.json` under `pages`, newest first. One file per day, immutable after merge.
+Create the dated MDX entry in `apps/content/docs/changelog/`, using `YYYY-MM-DD.mdx` as the filename. Template: see [Changelog policy](#changelog-policy) above. Add the date to `apps/content/docs/changelog/meta.json` under `pages`, newest first. One file per day, immutable after merge.
 
 ### 8. Build
 
@@ -520,38 +520,38 @@ npm run build
 
 ### 9. Silent failure checklist
 
-| Missing                                           | Symptom                                                                                           |
-| :------------------------------------------------ | :------------------------------------------------------------------------------------------------ |
-| `apps/web/frakment.json` entry                    | CLI returns 404                                                                                   |
-| Category navigation metadata contains the entry   | Page not in sidebar, mobile nav, or command menu                                                  |
-| `pagesNew` entry in `apps/web/lib/docs.ts`        | Page linked everywhere, no new badge in sidebar, mobile nav, command menu, or component list grid |
-| `apps/web/content/docs/changelog/meta.json` entry | Release missing from changelog                                                                    |
-| `npm run registry:build` not run                  | `apps/web/public/r/<name>.json` missing                                                           |
+| Missing                                         | Symptom                                                                                           |
+| :---------------------------------------------- | :------------------------------------------------------------------------------------------------ |
+| `apps/frakment.json` entry                      | CLI returns 404                                                                                   |
+| Category navigation metadata contains the entry | Page not in sidebar, mobile nav, or command menu                                                  |
+| `pagesNew` entry in `apps/lib/docs.ts`          | Page linked everywhere, no new badge in sidebar, mobile nav, command menu, or component list grid |
+| `apps/content/docs/changelog/meta.json` entry   | Release missing from changelog                                                                    |
+| `npm run registry:build` not run                | `apps/public/r/<name>.json` missing                                                               |
 
 ### PR checklist
 
-- [ ] `apps/web/registry/<name>.tsx` and `apps/web/components/ui/<name>.tsx` are identical
-- [ ] `apps/web/frakment.json` entry has correct deps
-- [ ] `apps/web/examples/<name>-demo.tsx` exists and renders
+- [ ] `apps/registry/<name>.tsx` and `apps/components/ui/<name>.tsx` are identical
+- [ ] `apps/frakment.json` entry has correct deps
+- [ ] `apps/examples/<name>-demo.tsx` exists and renders
 - [ ] Docs page follows [Docs style](#docs-style)
 - [ ] Category navigation metadata has the entry
 - [ ] `pagesNew` has the entry (drives blue dot in sidebar, mobile nav, command menu, component list grid)
-- [ ] Changelog file exists + `apps/web/content/docs/changelog/meta.json` has the entry
-- [ ] `npm run registry:build` ran and `apps/web/public/r/<name>.json` is in the diff
+- [ ] Changelog file exists + `apps/content/docs/changelog/meta.json` has the entry
+- [ ] `npm run registry:build` ran and `apps/public/r/<name>.json` is in the diff
 - [ ] `npm run build` passes
 - [ ] Commit signed off (`git commit -s`)
 
 ## Adding a new docs section
 
-Sections come from two sources: manual groups in `sectionGroups` (in `apps/web/lib/docs.ts`) and auto-discovered folders from the page tree. Add manual sections to `sectionGroups`, then register the folder in `apps/web/content/docs/meta.json` and the route in `apps/web/config/routes.ts`. Auto-discovered folders need only steps 1-3 below.
+Sections come from two sources: manual groups in `sectionGroups` (in `apps/lib/docs.ts`) and auto-discovered folders from the page tree. Add manual sections to `sectionGroups`, then register the folder in `apps/content/docs/meta.json` and the route in `apps/config/routes.ts`. Auto-discovered folders need only steps 1-3 below.
 
-The sidebar, mobile nav, and command menu all call `buildNavGroups(tree)` from `apps/web/lib/docs.ts`. Update `sectionGroups` and `excludedSections` there. Never render nav items directly in consumer files.
+The sidebar, mobile nav, and command menu all call `buildNavGroups(tree)` from `apps/lib/docs.ts`. Update `sectionGroups` and `excludedSections` there. Never render nav items directly in consumer files.
 
 Steps:
 
-1. Create `apps/web/content/docs/<slug>/index.mdx` with frontmatter (`title`, `description`).
-2. Create `apps/web/content/docs/<slug>/meta.json` with `{ "title": "<Display Name>" }`.
-3. Add `"<slug>"` to `apps/web/content/docs/meta.json` `pages` at the desired position.
-4. Add `docsSlug: "/docs/<slug>"` to `apps/web/config/routes.ts`.
-5. If manually grouped, add `{ label: "<Group>", sections: [{ href: routes.docsSlug, name: "<Display Name>" }] }` to `sectionGroups` in `apps/web/lib/docs.ts`. Auto-discovered folders need no `sectionGroups` entry.
+1. Create `apps/content/docs/<slug>/index.mdx` with frontmatter (`title`, `description`).
+2. Create `apps/content/docs/<slug>/meta.json` with `{ "title": "<Display Name>" }`.
+3. Add `"<slug>"` to `apps/content/docs/meta.json` `pages` at the desired position.
+4. Add `docsSlug: "/docs/<slug>"` to `apps/config/routes.ts`.
+5. If manually grouped, add `{ label: "<Group>", sections: [{ href: routes.docsSlug, name: "<Display Name>" }] }` to `sectionGroups` in `apps/lib/docs.ts`. Auto-discovered folders need no `sectionGroups` entry.
 6. Run `npm run build` to verify.

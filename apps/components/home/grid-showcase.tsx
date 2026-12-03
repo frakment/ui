@@ -5,15 +5,15 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { ComponentPreviewTabs } from "@/components/docs/component-preview-tabs";
 import { CollapsibleWrapper } from "@/components/home/collapsible-wrapper";
-import { AccordionCard } from "@/examples/accordion-card";
-import { AttachmentImage } from "@/examples/attachment-image";
-import { AvatarDemo } from "@/examples/avatar-demo";
-import { BadgeDemo } from "@/examples/badge-demo";
-import { ButtonDemo } from "@/examples/button-demo";
-import { InputOTPDemo } from "@/examples/input-otp-demo";
-import { PaginationDemo } from "@/examples/pagination-demo";
-import { RadioGroupDemo } from "@/examples/radio-group-demo";
-import { ToggleGroupDemo } from "@/examples/toggle-group-demo";
+import { AvatarSkeletonDemo } from "@/examples/avatar-skeleton";
+import { BreadcrumbSkeletonDemo } from "@/examples/breadcrumb-skeleton";
+import { ButtonGroupSkeletonDemo } from "@/examples/button-group-skeleton";
+import { CheckboxSkeletonDemo } from "@/examples/checkbox-skeleton";
+import { InputOTPSkeletonDemo } from "@/examples/input-otp-skeleton";
+import { PaginationSkeletonDemo } from "@/examples/pagination-skeleton";
+import { RadioGroupSkeletonDemo } from "@/examples/radio-group-skeleton";
+import { SliderSkeletonDemo } from "@/examples/slider-skeleton";
+import { SwitchSkeletonDemo } from "@/examples/switch-skeleton";
 import { cn } from "@/lib/utils";
 
 type PreviewCategory = "components" | "composites" | "ai-elements";
@@ -51,40 +51,24 @@ const items: ShowcaseItem[] = [
     description:
       "A circular user image with fallback, badge, and stacking group.",
     scale: "scale-100",
-    component: <AvatarDemo />,
+    component: <AvatarSkeletonDemo />,
   },
   {
-    id: "attachment",
-    category: "ai-elements",
-    title: "Attachment",
-    description: "File attachment preview with icon and metadata.",
-    scale: "scale-55",
-    component: <AttachmentImage />,
-  },
-  {
-    id: "accordion",
+    id: "breadcrumb",
     category: "components",
-    title: "Accordion",
+    title: "Breadcrumb",
     description:
-      "A vertically stacked set of interactive headings that each reveal a section of content",
-    scale: "scale-55",
-    component: <AccordionCard />,
+      "Displays a navigational path showing the current page and its parent pages.",
+    scale: "scale-100",
+    component: <BreadcrumbSkeletonDemo />,
   },
   {
-    id: "badge",
+    id: "button-group",
     category: "components",
-    title: "Badge",
-    description: "Displays a badge or a component that looks like a badge",
+    title: "Button Group",
+    description: "Groups related buttons into a single visual unit.",
     scale: "scale-100",
-    component: <BadgeDemo />,
-  },
-  {
-    id: "button",
-    category: "components",
-    title: "Button",
-    description: "A button component with multiple variants and sizes",
-    scale: "scale-100",
-    component: <ButtonDemo />,
+    component: <ButtonGroupSkeletonDemo />,
   },
   {
     id: "input-otp",
@@ -92,31 +76,50 @@ const items: ShowcaseItem[] = [
     title: "Input OTP",
     description: "A form input for entering a one-time password",
     scale: "scale-100",
-    component: <InputOTPDemo />,
+    component: <InputOTPSkeletonDemo />,
   },
   {
     id: "pagination",
     category: "components",
     title: "Pagination",
-    description: "A component for navigating through pages of content",
-    scale: "scale-90",
-    component: <PaginationDemo />,
+    description: "Navigation for splitting content across multiple pages.",
+    scale: "scale-100",
+    component: <PaginationSkeletonDemo />,
+  },
+  {
+    id: "slider",
+    category: "components",
+    title: "Slider",
+    description:
+      "An input where the user selects a value from within a given range.",
+    scale: "scale-100",
+    component: <SliderSkeletonDemo />,
   },
   {
     id: "radio-group",
     category: "components",
     title: "Radio Group",
-    description: "A group of radio buttons with a common container",
+    description:
+      "A set of checkable buttons where only one can be selected at a time.",
     scale: "scale-100",
-    component: <RadioGroupDemo />,
+    component: <RadioGroupSkeletonDemo />,
   },
   {
-    id: "toggle-group",
+    id: "checkbox",
     category: "components",
-    title: "Toggle Group",
-    description: "A group of toggle buttons with a common container",
+    title: "Checkbox",
+    description:
+      "A control that allows the user to toggle between checked and not checked.",
     scale: "scale-100",
-    component: <ToggleGroupDemo />,
+    component: <CheckboxSkeletonDemo />,
+  },
+  {
+    id: "switch",
+    category: "components",
+    title: "Switch",
+    description: "A toggle control for a single on/off setting.",
+    scale: "scale-100",
+    component: <SwitchSkeletonDemo />,
   },
 ];
 
@@ -142,7 +145,7 @@ export default function GridShowcase() {
     <section
       className={cn(
         "container mb-30 flex w-full flex-col items-center justify-center transition-[gap] duration-500 ease-in-out lg:mb-40",
-        isOpened ? "gap-6" : "gap-2"
+        isOpened ? "gap-6" : "lg-gap-6 gap-2"
       )}
     >
       <CollapsibleWrapper

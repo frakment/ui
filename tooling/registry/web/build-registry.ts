@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.resolve(__dirname, "../../../apps/web");
+const rootDir = path.resolve(__dirname, "../../../apps");
 const manifestPath = path.join(rootDir, "frakment.json");
 const outputDir = path.join(rootDir, "public/r");
 

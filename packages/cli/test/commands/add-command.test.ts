@@ -18,7 +18,7 @@ const testDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(testDir, "../../../../");
 const cliPath = path.join(repoRoot, "packages/cli/dist/bin/index.js");
 const buttonPayload = JSON.parse(
-  readFileSync(path.join(repoRoot, "apps/web/public/r/button.json"), "utf8")
+  readFileSync(path.join(repoRoot, "apps/public/r/button.json"), "utf8")
 );
 
 describe("frakment add", () => {

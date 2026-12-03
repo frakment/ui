@@ -23,8 +23,8 @@ For vulnerabilities in the MCP server, use the [MCP repository's security policy
 In scope:
 
 - `frakment` CLI (`packages/cli`)
-- Web components and registry files in `apps/web/registry/` and `apps/web/public/r/`
-- Documentation website (`apps/web/app/`, `apps/web/content/`)
+- Web components and registry files in `apps/registry/` and `apps/public/r/`
+- Documentation website (`apps/app/`, `apps/content/`)
 
 Out of scope:
 

@@ -18,9 +18,13 @@ const packages = new Map();
 for (const root of workspaceRoots) {
   const rootDir = join(process.cwd(), root);
   if (!existsSync(rootDir)) continue;
-  for (const entry of readdirSync(rootDir, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    const pkgPath = join(rootDir, entry.name, "package.json");
+  const packagePaths = [
+    join(rootDir, "package.json"),
+    ...readdirSync(rootDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => join(rootDir, entry.name, "package.json")),
+  ];
+  for (const pkgPath of packagePaths) {
     if (!existsSync(pkgPath)) continue;
     const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
     packages.set(pkg.name, pkg);

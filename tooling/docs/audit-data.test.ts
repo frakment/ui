@@ -16,11 +16,11 @@ const createFixture = () => {
     fs.writeFileSync(filePath, content, "utf8");
   };
   write(
-    "apps/web/frakment.json",
+    "apps/frakment.json",
     JSON.stringify({ components: [{ name: "button" }] })
   );
   write(
-    "apps/web/content/docs/components/web/button.mdx",
+    "apps/content/docs/components/web/button.mdx",
     [
       'import { ButtonDemo } from "@/examples/button-demo";',
       '<ComponentPreview name="button-demo" src="examples/button-demo.tsx">',
@@ -34,10 +34,10 @@ const createFixture = () => {
     ].join("\n")
   );
   write(
-    "apps/web/examples/button-demo.tsx",
+    "apps/examples/button-demo.tsx",
     "export const ButtonDemo = () => null;"
   );
-  write("apps/web/registry/button.tsx", "export const Button = () => null;");
+  write("apps/registry/button.tsx", "export const Button = () => null;");
   return { root, write };
 };
 
@@ -60,7 +60,7 @@ describe("auditDocsData", () => {
   it("reports links, examples, commands, and component pages that drift", async () => {
     const { root, write } = createFixture();
     write(
-      "apps/web/content/docs/components/web/button.mdx",
+      "apps/content/docs/components/web/button.mdx",
       [
         'import { MissingDemo } from "@/examples/missing-demo";',
         '<ComponentPreview name="missing" src="examples/missing.tsx" />',
@@ -70,7 +70,7 @@ describe("auditDocsData", () => {
       ].join("\n")
     );
     write(
-      "apps/web/content/docs/components/web/unknown.mdx",
+      "apps/content/docs/components/web/unknown.mdx",
       "Unknown component page."
     );
 

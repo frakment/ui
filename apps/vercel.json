@@ -1,5 +1,5 @@
 {
-  "installCommand": "cd ../.. && npm ci",
+  "installCommand": "cd .. && npm ci",
   "rewrites": [
     {
       "source": "/.well-known/:path*",

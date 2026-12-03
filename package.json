@@ -7,7 +7,7 @@
   "author": "The Frakment Authors (https://github.com/frakment/ui)",
   "type": "module",
   "workspaces": [
-    "apps/*",
+    "apps",
     "packages/*"
   ],
   "scripts": {
@@ -20,10 +20,10 @@
     "check": "ultracite check",
     "predev": "node scripts/workspaces.ts build",
     "dev": "node scripts/workspaces.ts dev @frakment/web",
-    "docs:audit:claims": "doclify-guardrail check apps/web/content/docs README.md --site-root apps/web/content --exclude CONTRIBUTING.md --format compact --all",
+    "docs:audit:claims": "doclify-guardrail check apps/content/docs README.md --site-root apps/content --exclude CONTRIBUTING.md --format compact --all",
     "docs:audit:context": "context-drift check --root . --config config/context-drift.config.ts --strict",
     "docs:audit:data": "node tooling/docs/audit-data.ts",
-    "docs:audit:prose": "textlint --config config/textlint.json \"apps/web/content/docs/**/*.mdx\" README.md",
+    "docs:audit:prose": "textlint --config config/textlint.json \"apps/content/docs/**/*.mdx\" README.md",
     "fix": "ultracite fix",
     "prepare": "node scripts/install-hooks.ts",
     "registry:audit": "node scripts/workspaces.ts registry:audit @frakment/web",

@@ -10,11 +10,11 @@
 !.yarn/versions
 
 # testing
-/apps/web/coverage
+/apps/coverage
 
 # next.js
-/apps/web/.next/
-/apps/web/out/
+/apps/.next/
+/apps/out/
 
 # production
 /build
@@ -44,7 +44,7 @@ next-env.d.ts
 # generated content
 .contentlayer
 .content-collections
-/apps/web/.source
+/apps/.source
 
 # Backup folders (auto-generated during refactor)
 .backup-*/
@@ -57,10 +57,10 @@ public/avatars/*.png
 .backup-*
 
 # Fumadocs generated source
-/apps/web/.source/
+/apps/.source/
 
 # Next.js build
-/apps/web/.next/
+/apps/.next/
 
 # Logs
 *.log

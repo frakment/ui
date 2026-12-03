@@ -16,7 +16,7 @@ const createFixture = (rows: string) => {
     fs.writeFileSync(filePath, content, "utf8");
   };
   write(
-    "apps/web/tsconfig.json",
+    "apps/tsconfig.json",
     JSON.stringify({
       compilerOptions: {
         jsx: "react-jsx",
@@ -28,7 +28,7 @@ const createFixture = (rows: string) => {
     })
   );
   write(
-    "apps/web/registry/button.tsx",
+    "apps/registry/button.tsx",
     [
       "export interface ButtonProps {",
       '  variant?: "solid" | "outline";',
@@ -45,10 +45,10 @@ const createFixture = (rows: string) => {
   );
   const docPath = path.join(
     root,
-    "apps/web/content/docs/components/web/button.mdx"
+    "apps/content/docs/components/web/button.mdx"
   );
   write(
-    "apps/web/content/docs/components/web/button.mdx",
+    "apps/content/docs/components/web/button.mdx",
     `<PropsTable rows={${rows}} />`
   );
   return { docPath, root };

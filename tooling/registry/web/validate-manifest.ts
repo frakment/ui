@@ -6,7 +6,7 @@ import addFormats from "ajv-formats";
 
 const rootDir = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
-  "../../../apps/web"
+  "../../../apps"
 );
 
 const schema = JSON.parse(

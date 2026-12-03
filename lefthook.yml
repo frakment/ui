@@ -11,12 +11,7 @@ pre-commit:
       stage_fixed: true
 
     - name: registry-build
-      glob:
-        [
-          "apps/web/registry/**",
-          "apps/web/examples/**",
-          "apps/web/frakment.json",
-        ]
+      glob: [ "apps/registry/**", "apps/examples/**", "apps/frakment.json" ]
       run: node tooling/registry/web/build-registry.ts
       stage_fixed: true
 
@@ -25,16 +20,12 @@ pre-commit:
       run: npx ultracite check {staged_files}
 
     - name: typecheck
-      glob: "apps/web/**/*.{ts,tsx}"
+      glob: "apps/**/*.{ts,tsx}"
       run: node scripts/run-package-script.ts typecheck
 
     - name: registry-audit
       glob:
-        [
-          "apps/web/registry/**",
-          "apps/web/components/ui/**",
-          "apps/web/frakment.json",
-        ]
+        [ "apps/registry/**", "apps/components/ui/**", "apps/frakment.json" ]
       run: node tooling/registry/web/audit-registry.ts
 
     - name: secrets

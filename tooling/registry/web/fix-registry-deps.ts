@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.resolve(__dirname, "../../../apps/web");
+const rootDir = path.resolve(__dirname, "../../../apps");
 const repoRoot = path.resolve(__dirname, "../../..");
 const MANIFEST = path.join(rootDir, "frakment.json");
 const registryDir = path.join(rootDir, "registry");

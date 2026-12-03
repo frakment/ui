@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const rootDir = path.resolve(__dirname, "../../../apps/web");
+const rootDir = path.resolve(__dirname, "../../../apps");
 const repoRoot = path.resolve(__dirname, "../../..");
 const buildRegistryScript = path.join(
   repoRoot,

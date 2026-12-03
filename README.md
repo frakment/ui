@@ -3,9 +3,9 @@
 <picture>
   <source
     media="(prefers-color-scheme: dark)"
-    srcset="apps/web/assets/logo-dark.svg"
+    srcset="apps/assets/logo-dark.svg"
   >
-  <img src="apps/web/assets/logo.svg" width="72" height="72" alt="Frakment">
+  <img src="apps/assets/logo.svg" width="72" height="72" alt="Frakment">
 </picture>
 
 # Frakment
@@ -18,7 +18,7 @@
 
 </div>
 
-<img src="apps/web/assets/hero-dark.webp" alt="Frakment homepage" width="100%">
+<img src="apps/assets/hero-dark.webp" alt="Frakment homepage" width="100%">
 
 ```bash
 npx frakment@latest init
@@ -31,7 +31,7 @@ npx frakment@latest add button
 
 Counts refer to registry entries, not individual exports; compound entries may expose multiple related components.
 
-**[Hosted documentation](https://www.arrafi.dev/frakment/docs)** · [Docs source](./apps/web/content/docs) · **[Components](https://www.arrafi.dev/frakment/docs/components)** · **[Changelog](https://github.com/frakment/ui/releases)**
+**[Hosted documentation](https://www.arrafi.dev/frakment/docs)** · [Docs source](./apps/content/docs) · **[Components](https://www.arrafi.dev/frakment/docs/components)** · **[Changelog](https://github.com/frakment/ui/releases)**
 
 ## Requirements
 

@@ -22,7 +22,7 @@ When a contribution to any Frakment repository changes shipped behavior, install
 
 Link and coordinate related pull requests so the documentation change ships with the source change.
 
-The deployed site consumes published skill files through the `apps/skills-source` submodule. When published skill content changes, update that submodule pointer in a linked UI pull request; update the Skills documentation page when its user-facing guidance also changes.
+The deployed site consumes published skill files through the `apps/skills-source` submodule. When published skill content changes, update that submodule pointer in the UI repository; link related pull requests when both changes use pull requests. Update the Skills documentation page when its user-facing guidance also changes.
 
 For repository-specific steps, see the [MCP contribution guide](https://github.com/frakment/mcp/blob/main/CONTRIBUTING.md) and the [Skills contribution guide](https://github.com/frakment/skills/blob/main/CONTRIBUTING.md).
 
@@ -340,14 +340,10 @@ npx frakment@latest add x
 2. Choose a package manager and install dependencies with `npm ci` or `pnpm install --frozen-lockfile`.
 3. Make your change. Adding a component? See [Adding a new component](#adding-a-new-component). If you change a user-facing package, update the changelog.
 4. Run the checks with the same package manager you chose: `npm run fix`, `npm run check`, `npm run typecheck`, and `npm test`; or `pnpm fix`, `pnpm check`, `pnpm typecheck`, and `pnpm test`.
-5. Sign off your commits with `git commit -s` (see [Sign-off](#sign-off-dco) below).
-6. Open a pull request for changes to protected branches. Required checks must pass before merge.
+5. Push to branches allowed by repository permissions and active branch protection rules.
+6. Open a pull request when required by branch protection or when you want review. Required checks must pass before merge.
 
-Contributions from people who are not repository owners go through a pull request.
-
-Owners and maintainers should use pull requests when another reviewer is available. An owner may push directly only for repository administration or urgent maintenance, and only when active branch protection rules explicitly permit it.
-
-This narrow exception never permits bypassing required reviews, status checks, or other protections; if repository rules require a pull request, one is still mandatory.
+Contributors without write access can contribute through a fork and pull request. Branch protection requirements apply to everyone; do not bypass required reviews or checks.
 
 See the [Frakment governance guide](https://github.com/frakment/.github/blob/main/GOVERNANCE.md) for organization governance and repository permission principles.
 
@@ -388,7 +384,6 @@ Rules:
 - **Scope optional**, use the component or package name - `feat(button):`, `fix(cli):`.
 - **`!` after type or scope** marks a breaking change - `feat(animation)!: rename constants`.
 - **Body explains why**, not what. The diff shows what.
-- **`Signed-off-by`** trailer required (see [Sign-off](#sign-off-dco)).
 
 Examples:
 
@@ -397,18 +392,6 @@ Examples:
 - `docs: modernize docs template in CONTRIBUTING`
 - `chore(deps): bump motion to 14.10.0`
 - `feat(animation)!: rename constants to camelCase`
-
-## Sign-off (DCO)
-
-Every human-authored commit must be signed off with the Developer Certificate of Origin (DCO). Add `-s` to your commit command:
-
-```bash
-git commit -s -m "docs: fix typo in theming page"
-```
-
-This adds a `Signed-off-by: Your Name <email>` line to the commit message. It certifies you have the right to submit the contribution under this project's license. See [DCO.txt](./docs/legal/DCO.txt) for the full text.
-
-Commits without a valid `Signed-off-by` line fail the DCO check in CI and cannot be merged. The DCO workflow skips Dependabot-generated pull requests. Amend your own commits with `git commit --amend -s` (last commit) or `git rebase -i --signoff main` (multiple commits).
 
 ## Regenerate README assets
 
@@ -541,7 +524,6 @@ npm run build
 - [ ] Changelog file exists + `apps/content/docs/changelog/meta.json` has the entry
 - [ ] `npm run registry:build` ran and `apps/public/r/<name>.json` is in the diff
 - [ ] `npm run build` passes
-- [ ] Commit signed off (`git commit -s`)
 
 ## Adding a new docs section
 

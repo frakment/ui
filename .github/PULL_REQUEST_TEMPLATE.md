@@ -19,7 +19,6 @@ Fixes #
 - [ ] Tested locally (`npm run dev`)
 - [ ] Screenshot or recording attached (if UI change)
 - [ ] Commit messages follow conventional format (`feat:`, `fix:`, `docs:`, etc.)
-- [ ] Commits are signed off with `git commit -s` (DCO)
 
 ## Notes for reviewers
 

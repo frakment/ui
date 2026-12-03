@@ -2,7 +2,7 @@
   "skills": [
     {
       "description": "Provider-neutral instructions for discovering, inspecting, and installing Frakment web components.",
-      "digest": "sha256:3c41b00dfecc9926b611a64f1d6eab45d567dd6e6c61215cc65a2cf8f9f5dccb",
+      "digest": "sha256:04c0269f01e3ce1507c063f9e8573b603ede383f1928195d095dded04524af45",
       "name": "frakment-usage",
       "title": "Frakment Usage",
       "url": "/skills/frakment-usage/SKILL.md",

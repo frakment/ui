@@ -1,6 +1,6 @@
 {
   "name": "frakment",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "MIT-licensed CLI and design system for the Frakment component registry",
   "keywords": [
     "components",

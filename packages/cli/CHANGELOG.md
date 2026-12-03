@@ -1,5 +1,15 @@
 # frakment
 
+## 4.0.0
+
+### Major Changes
+
+- 30d9270: Require Node.js 22.22.2 or newer for patched Sigstore verification dependencies.
+
+### Patch Changes
+
+- 30d9270: The CLI verifies official registry component payloads against a Sigstore-signed manifest before writing files or installing dependencies.
+
 ## 3.0.1
 
 ### Patch Changes

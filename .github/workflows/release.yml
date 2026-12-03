@@ -12,7 +12,7 @@ permissions: read-all
 
 jobs:
   release:
-    uses: frakment/.github/.github/workflows/ui-release-reusable.yml@28ec1f54da08ec880b3c4ba921ee693d0b50de13
+    uses: frakment/.github/.github/workflows/ui-release-reusable.yml@b8a55247ea3f20e882421ea03aa013681794e6fe
     permissions:
       contents: write
       pull-requests: write

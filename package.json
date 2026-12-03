@@ -46,19 +46,19 @@
   },
   "devDependencies": {
     "@basedkoala/context-drift": "0.2.0",
-    "@biomejs/biome": "^2.6.8",
-    "@changesets/cli": "^3.0.3",
+    "@biomejs/biome": "^2.6.9",
+    "@changesets/cli": "^3.1.0",
     "@mdx-js/mdx": "3.1.1",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "doclify-guardrail": "2.0.3",
     "lightningcss": "1.33.0",
     "playwright": "^1.65.1",
-    "textlint": "16.1.2",
+    "textlint": "16.1.4",
     "textlint-plugin-mdx": "1.1.0",
     "textlint-rule-common-misspellings": "1.0.1",
     "typescript": "^5.9.3",
-    "ultracite": "8.3.1",
-    "vitest": "^5.1.1"
+    "ultracite": "8.3.2",
+    "vitest": "^5.1.2"
   },
   "optionalDependencies": {
     "@esbuild/darwin-arm64": "^0.28.2",

@@ -14,6 +14,8 @@ interface GitHubRepository {
   full_name: string;
 }
 
+const githubRequestTimeoutMs = 10_000;
+
 const getGitHubHeaders = () => {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
@@ -27,6 +29,12 @@ const getGitHubHeaders = () => {
   return headers;
 };
 
+const fetchGitHub = (url: string, options: RequestInit = {}) =>
+  fetch(url, {
+    ...options,
+    signal: AbortSignal.timeout(githubRequestTimeoutMs),
+  });
+
 const fetchOrganizationRepositories = async (): Promise<GitHubRepository[]> => {
   const repositories: GitHubRepository[] = [];
   let page = 1;
@@ -35,7 +43,7 @@ const fetchOrganizationRepositories = async (): Promise<GitHubRepository[]> => {
     const url = `https://api.github.com/orgs/${GITHUB.org}/repos?type=public&per_page=100&page=${page}`;
 
     try {
-      const response = await fetch(url, { headers: getGitHubHeaders() });
+      const response = await fetchGitHub(url, { headers: getGitHubHeaders() });
       if (!response.ok) {
         console.error(
           `GitHub returned ${response.status} while listing ${GITHUB.org} repositories.`
@@ -68,7 +76,7 @@ const fetchRepositoryContributors = async (
   const url = `https://api.github.com/repos/${repository.full_name}/contributors?per_page=100`;
 
   try {
-    const response = await fetch(url, { headers: getGitHubHeaders() });
+    const response = await fetchGitHub(url, { headers: getGitHubHeaders() });
     if (!response.ok) {
       console.error(
         `GitHub returned ${response.status} while listing contributors for ${repository.full_name}.`
@@ -111,7 +119,7 @@ export const getStargazers = unstable_cache(
       let page = 1;
 
       while (page <= 5) {
-        const response = await fetch(
+        const response = await fetchGitHub(
           `https://api.github.com/repos/${GITHUB.org}/${GITHUB.repo}/stargazers?per_page=100&page=${page}`,
           {
             headers: {
@@ -149,7 +157,7 @@ export const getStargazers = unstable_cache(
 export const getStargazerCount = unstable_cache(
   async () => {
     try {
-      const response = await fetch(
+      const response = await fetchGitHub(
         `https://api.github.com/repos/${GITHUB.org}/${GITHUB.repo}`,
         {
           headers: {

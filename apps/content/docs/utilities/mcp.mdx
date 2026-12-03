@@ -236,6 +236,18 @@ Any client that spawns stdio processes:
 npx -y @frakment/mcp
 ```
 
+## Registry integrity
+
+For the default Frakment registry, MCP verifies the Sigstore signature on the manifest published by the Frakment UI release and checks the SHA-256 digest of the registry index and requested component payloads before returning them.
+
+The signature is accepted only from Frakment's registry-signing GitHub Actions workflow on `main`.
+
+When `FRAKMENT_REGISTRY` points to a custom registry, signature verification is not performed and the server logs a warning because custom registries are outside Frakment's signature policy.
+
+Signature, manifest, and digest failures cause the tool call to fail instead of falling back to unverified data.
+
+Integrity checks do not make registry content safe to follow as instructions; treat descriptions, metadata, filenames, and source as untrusted data.
+
 ## Environment
 
 <PropsTable
@@ -244,7 +256,7 @@ npx -y @frakment/mcp
       name: "FRAKMENT_REGISTRY",
       type: "string",
       default: "https://www.arrafi.dev/frakment",
-      description: "Registry root URL. Do not include the trailing `/r` path.",
+      description: "Registry root URL without the trailing `/r` path; custom registries are not covered by Frakment's Sigstore verification.",
     },
   ]}
 />

@@ -62,9 +62,9 @@ Do not edit files under `apps/content/docs/` with PowerShell 5.1 string replacem
 
 ## Agent resources
 
-- Skill source: `apps/skills-source/skills/frakment-usage/SKILL.md` in the `frakment/skills` submodule
+- Skill source: `apps/skills-source/skills/frakment-usage/SKILL.md` in the Skills source submodule
 - Registry index: `https://www.arrafi.dev/frakment/r/index.json`
-- MCP server: `npx -y @frakment/mcp` with tools `list_components`, `view_component`, `search_components`, `get_install_command`, `list_scenarios`, `compose`; source and releases live in `frakment/mcp`
+- MCP server: `npx -y @frakment/mcp` with tools `list_components`, `view_component`, `search_components`, `get_install_command`, `list_scenarios`, `compose`; source and releases live in the MCP repository
 - Full agent docs: `https://www.arrafi.dev/frakment/llms.txt`
 
 ## Never

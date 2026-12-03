@@ -17,4 +17,4 @@ concurrency:
 
 jobs:
   ci:
-    uses: frakment/.github/.github/workflows/ui-ci-reusable.yml@07feda662f01616aa3cf4c1c2af70757813c6f5c
+    uses: frakment/.github/.github/workflows/ui-ci-reusable.yml@294f8e50abc41981bcfed39713598cd5cfc7efc2

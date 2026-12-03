@@ -42,4 +42,4 @@ pre-push:
     - name: build
       run: node scripts/run-package-script.ts build
     - name: test
-      run: node scripts/run-package-script.ts test
+      run: node scripts/run-package-script.ts test:only

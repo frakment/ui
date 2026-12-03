@@ -1,8 +1,10 @@
 ---
-title: "Safer CLI registry workflows"
-description: "The CLI now honors configured web registries and reports dependency installation failures."
+title: "Safer CLI and MCP registry workflows"
+description: "The CLI honors configured registries and reports dependency failures; the CLI and MCP verify official registry data."
 ---
 
 The CLI now honors configured web registries when listing components and reports dependency installation failures instead of showing a successful initialization.
 
 The CLI verifies official registry component payloads against a Sigstore-signed manifest before writing files or installing dependencies.
+
+The MCP server verifies the official registry index and component payloads against the signed manifest; custom registries are not covered by Frakment's signature policy.

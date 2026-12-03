@@ -16,9 +16,9 @@ You may use the development tools of your choice, including AI assistants, and a
 
 ## Cross-repository documentation
 
-The deployed website and public documentation are maintained in [`frakment/ui`](https://github.com/frakment/ui), even when the related source changes live in another Frakment repository.
+The deployed website and public documentation are maintained in the [Frakment UI repository](https://github.com/frakment/ui), even when the related source changes live in another Frakment repository.
 
-When a contribution to any Frakment repository changes shipped behavior, installation, configuration, public APIs or tools, or published skill content, update the corresponding documentation or published source in `frakment/ui` as part of the same contribution.
+When a contribution to any Frakment repository changes shipped behavior, installation, configuration, public APIs or tools, or published skill content, update the corresponding documentation or published source in the UI repository as part of the same contribution.
 
 Link and coordinate related pull requests so the documentation change ships with the source change.
 
@@ -341,11 +341,13 @@ npx frakment@latest add x
 3. Make your change. Adding a component? See [Adding a new component](#adding-a-new-component). If you change a user-facing package, update the changelog.
 4. Run the checks with the same package manager you chose: `npm run fix`, `npm run check`, `npm run typecheck`, and `npm test`; or `pnpm fix`, `pnpm check`, `pnpm typecheck`, and `pnpm test`.
 5. Sign off your commits with `git commit -s` (see [Sign-off](#sign-off-dco) below).
-6. Open a pull request. Required checks must pass before merge.
+6. Open a pull request for changes to protected branches. Required checks must pass before merge.
 
 Contributions from people who are not repository owners go through a pull request.
 
-Owners and maintainers should use pull requests when another reviewer is available. Owner direct pushes are limited to repository administration or urgent maintenance and must follow the repository's branch protection rules.
+Owners and maintainers should use pull requests when another reviewer is available. An owner may push directly only for repository administration or urgent maintenance, and only when active branch protection rules explicitly permit it.
+
+This narrow exception never permits bypassing required reviews, status checks, or other protections; if repository rules require a pull request, one is still mandatory.
 
 See the [Frakment governance guide](https://github.com/frakment/.github/blob/main/GOVERNANCE.md) for organization governance and repository permission principles.
 

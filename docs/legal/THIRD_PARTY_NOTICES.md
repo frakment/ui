@@ -13,7 +13,7 @@ The root [LICENSE](../../LICENSE) applies to Frakment-authored code only; third-
 
 ## Runtime Dependencies
 
-Direct runtime dependencies of the web workspace:
+Direct runtime dependencies of the site workspace:
 
 This version list is not a complete license-by-license inventory or a grant of rights; consult each package's license for its terms.
 

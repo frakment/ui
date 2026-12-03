@@ -445,6 +445,24 @@ async function main() {
       await fs.unlink(path.join(skillsOutDir, entry.name));
     }
   }
+
+  const registryFiles = ["index.json", ...componentNames].sort();
+  const registryDigests = Object.fromEntries(
+    await Promise.all(
+      registryFiles.map(async (name) => {
+        const content = await fs.readFile(path.join(safeOutputDir, name));
+        return [
+          name,
+          `sha256:${createHash("sha256").update(content).digest("hex")}`,
+        ];
+      })
+    )
+  );
+  await writeOutputFile(
+    safeOutputDir,
+    "manifest.json",
+    JSON.stringify({ files: registryDigests, version: 1 }, null, 2)
+  );
 }
 
 main().catch((err) => {

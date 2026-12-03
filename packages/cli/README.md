@@ -84,6 +84,8 @@ The default registry URL is written to `components.json` during `init`. If the p
 npx frakment@latest add badge --registry http://localhost:8765
 ```
 
+The CLI verifies official registry payloads against a Sigstore-signed manifest published by the Frakment GitHub repository. Custom registry URLs are outside that signature policy and should only be used when trusted.
+
 ## Troubleshooting
 
 ### "Frakment requires Tailwind v4"

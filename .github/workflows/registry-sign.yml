@@ -1,0 +1,54 @@
+name: Sign registry manifest
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - apps/frakment.json
+      - apps/registry/**
+      - apps/examples/**
+      - apps/public/r/**
+      - tooling/registry/web/build-registry.ts
+      - packages/cli/scripts/sign-registry.ts
+      - .github/workflows/registry-sign.yml
+
+concurrency:
+  group: registry-signature
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with:
+          version: 12.14.0
+          run_install: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24.22.3
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm registry:build
+      - run: node packages/cli/scripts/sign-registry.ts
+      - name: Publish signed manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view registry >/dev/null 2>&1 || \
+            gh release create registry --title "Frakment Registry" --notes "Signed registry manifest"
+          gh release upload registry \
+            apps/public/r/manifest.json \
+            apps/public/r/manifest.sigstore.json \
+            --clobber

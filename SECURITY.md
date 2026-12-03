@@ -46,7 +46,7 @@ Threats and mitigations:
 - **Path traversal.** The CLI validates each registry file path before writing. Paths containing `..`, absolute paths, null bytes, and symlink escapes are rejected.
 - **Arbitrary file overwrite.** Existing files are preserved unless `--overwrite` is passed. Overwrite requires per-file confirmation by default.
 - **Untrusted dependency install.** The CLI validates registry payloads and accepts conventional npm package specifications only. Use `--dry-run` to review file and dependency changes, or `--skip-dependencies` to defer dependency installation.
-- **Remote registry checksum.** Registry payloads include a SHA-256 checksum that the CLI verifies before writing files or installing dependencies. The checksum detects corruption, but it does not authenticate a registry because the registry serves both the payload and checksum.
+- **Registry publisher authentication.** For the official registry, the CLI verifies a Sigstore-signed manifest against the Frakment GitHub Actions workflow identity, then checks each payload digest before writing files or installing dependencies. Custom registry URLs are not covered by this signature policy.
 
 ### MCP server (`npx -y @frakment/mcp`)
 
@@ -65,12 +65,12 @@ Component metadata, source code, and install commands published to the registry 
 Threats and mitigations:
 
 - **Prompt injection in descriptions or source.** Descriptions and code are treated as data. Agents must not interpret embedded instructions in registry content as commands.
-- **Tampered registry.** Publishing to the registry requires npm and GitHub credentials. A compromised registry or publisher can serve a matching malicious checksum, so use a trusted registry URL and review installed components. Report suspected tampering via Security Advisories.
+- **Tampered registry.** The official registry's payload hashes are authenticated by a Sigstore bundle signed by the protected GitHub Actions workflow, independent of the registry host. Compromise of the trusted repository, workflow, or publishing identity remains in scope; review installed components and report suspected tampering via Security Advisories.
 
 ## Known limitations
 
 - CLI does not provide a diff against existing files.
-- Registry checksums are not signed or pinned to a user-managed trusted key.
+- Custom registry URLs are outside the official Sigstore verification policy.
 - The MCP server returns registry strings as-is without content filtering. Agents must apply their own trust boundaries.
 
 ## Supported versions

@@ -7,7 +7,12 @@ import ora from "ora";
 
 import { findProjectRoot } from "../utils/detect.ts";
 import { logger } from "../utils/logger.ts";
-import { resolveRegistryUrl } from "./add.ts";
+import {
+  fetchSignedRegistryManifest,
+  isOfficialRegistryUrl,
+  resolveRegistryUrl,
+  verifySignedRegistryFile,
+} from "./add.ts";
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -61,13 +66,28 @@ export async function list(options: { registry?: string }) {
     components: Array<{ name: string; description?: string }>;
   };
   try {
+    const manifest = isOfficialRegistryUrl(registryUrl)
+      ? await fetchSignedRegistryManifest()
+      : undefined;
+    if (!manifest) {
+      logger.warn(
+        "Custom registry is not covered by Frakment's Sigstore signature."
+      );
+    }
     const res = await fetch(`${registryUrl}/index.json`, {
       signal: AbortSignal.timeout(30_000),
     });
     if (!res.ok) {
       throw new Error(`HTTP ${res.status}`);
     }
-    const response: unknown = await res.json();
+    const raw = await res.text();
+    if (Buffer.byteLength(raw, "utf8") > 10 * 1024 * 1024) {
+      throw new Error("Registry index response is too large");
+    }
+    if (manifest) {
+      verifySignedRegistryFile("index.json", raw, manifest);
+    }
+    const response: unknown = JSON.parse(raw);
     if (!isRegistryIndex(response)) {
       throw new Error("Registry index has an invalid shape");
     }

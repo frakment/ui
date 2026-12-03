@@ -7,6 +7,7 @@ import chalk from "chalk";
 import { execa } from "execa";
 import ora from "ora";
 import prompts from "prompts";
+import type { Bundle } from "sigstore";
 
 import { detectPackageManager, findProjectRoot } from "../utils/detect.ts";
 import { logger } from "../utils/logger.ts";
@@ -21,7 +22,15 @@ const componentNamePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const dependencyPattern =
   /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*(?:@[0-9A-Za-z*~^<>=|.+_-]+)?$/u;
 const maxRegistryPayloadBytes = 10 * 1024 * 1024;
+const maxRegistryManifestBytes = 1024 * 1024;
 const defaultWebRegistry = "https://www.arrafi.dev/frakment/r";
+const registryManifestUrl =
+  "https://github.com/frakment/ui/releases/download/registry/manifest.json";
+const registrySignatureUrl =
+  "https://github.com/frakment/ui/releases/download/registry/manifest.sigstore.json";
+const registrySignerIdentity =
+  "^https://github\\.com/frakment/ui/\\.github/workflows/registry-sign\\.yml@refs/heads/main$";
+const sigstoreIssuer = "https://token.actions.githubusercontent.com";
 
 const defaultAliases = {
   components: "@/components",
@@ -53,6 +62,11 @@ interface RegistryPayload {
   integrity: string;
   name: string;
   registryDependencies?: string[];
+}
+
+interface SignedRegistryManifest {
+  files: Record<string, string>;
+  version: 1;
 }
 
 interface RegistryConfig {
@@ -120,6 +134,79 @@ const createIntegrity = (payload: unknown): string =>
   `sha256:${createHash("sha256")
     .update(canonicalize(payload), "utf8")
     .digest("hex")}`;
+
+async function fetchRegistryText(
+  url: string,
+  maxBytes: number
+): Promise<string> {
+  const response = await fetch(url, { signal: AbortSignal.timeout(10_000) });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} from ${url}`);
+  }
+  const contentLength = Number(response.headers.get("content-length"));
+  if (Number.isFinite(contentLength) && contentLength > maxBytes) {
+    throw new Error(`Response from ${url} is too large`);
+  }
+  const raw = await response.text();
+  if (Buffer.byteLength(raw, "utf8") > maxBytes) {
+    throw new Error(`Response from ${url} is too large`);
+  }
+  return raw;
+}
+
+export async function fetchSignedRegistryManifest(): Promise<SignedRegistryManifest> {
+  const [manifestRaw, signatureRaw] = await Promise.all([
+    fetchRegistryText(registryManifestUrl, maxRegistryManifestBytes),
+    fetchRegistryText(registrySignatureUrl, maxRegistryManifestBytes),
+  ]);
+  const manifest: unknown = JSON.parse(manifestRaw);
+  const signature = JSON.parse(signatureRaw) as Bundle;
+  const sigstore = await import("sigstore");
+
+  await sigstore.verify(signature, Buffer.from(manifestRaw, "utf8"), {
+    certificateIdentityURI: registrySignerIdentity,
+    certificateIssuer: sigstoreIssuer,
+  });
+
+  if (
+    !isRecord(manifest) ||
+    manifest.version !== 1 ||
+    !isRecord(manifest.files)
+  ) {
+    throw new Error("Signed registry manifest has an invalid format");
+  }
+
+  const files: Record<string, string> = {};
+  for (const [name, digest] of Object.entries(manifest.files)) {
+    if (
+      !/^(?:index|[a-z0-9]+(?:-[a-z0-9]+)*)\.json$/u.test(name) ||
+      typeof digest !== "string" ||
+      !/^sha256:[a-f0-9]{64}$/u.test(digest)
+    ) {
+      throw new Error("Signed registry manifest has an invalid file entry");
+    }
+    files[name] = digest;
+  }
+
+  return { files, version: 1 };
+}
+
+export function verifySignedRegistryFile(
+  name: string,
+  raw: string,
+  manifest: SignedRegistryManifest
+): void {
+  const expectedDigest = manifest.files[name];
+  const actualDigest = `sha256:${createHash("sha256")
+    .update(raw, "utf8")
+    .digest("hex")}`;
+  if (!expectedDigest || expectedDigest !== actualDigest) {
+    throw new Error(`Registry file ${name} does not match the signed manifest`);
+  }
+}
+
+export const isOfficialRegistryUrl = (url: string): boolean =>
+  url === defaultWebRegistry;
 
 function assertComponentName(name: unknown): asserts name is string {
   if (typeof name !== "string" || !componentNamePattern.test(name)) {
@@ -251,7 +338,8 @@ export function resolveRegistryUrl(
 async function fetchComponent(
   name: string,
   registryUrl: string,
-  spinner: Spinner
+  spinner: Spinner,
+  manifest?: SignedRegistryManifest
 ): Promise<RegistryPayload> {
   try {
     const res = await fetch(`${registryUrl}/${name}.json`, {
@@ -267,6 +355,9 @@ async function fetchComponent(
     const raw = await res.text();
     if (Buffer.byteLength(raw, "utf8") > maxRegistryPayloadBytes) {
       throw new Error("Registry response is too large");
+    }
+    if (manifest) {
+      verifySignedRegistryFile(`${name}.json`, raw, manifest);
     }
     const payload = validateRegistryPayload(JSON.parse(raw), name);
     spinner.text = `Fetching ${name}...`;
@@ -354,6 +445,21 @@ export async function add(
   }
 
   const registrySpinner = ora("Checking registry").start();
+  let signedManifest: SignedRegistryManifest | undefined;
+  if (registryUrl === defaultWebRegistry) {
+    try {
+      signedManifest = await fetchSignedRegistryManifest();
+    } catch (error) {
+      registrySpinner.fail(
+        `Registry signature verification failed: ${error instanceof Error ? error.message : "unknown error"}`
+      );
+      process.exit(1);
+    }
+  } else {
+    logger.warn(
+      "Custom registry is not covered by Frakment's Sigstore signature."
+    );
+  }
   const roots = new Set(componentNames);
   const queue = [...roots];
   const fetched = new Map<string, RegistryPayload>();
@@ -367,7 +473,12 @@ export async function add(
     if (fetched.has(name)) {
       continue;
     }
-    const payload = await fetchComponent(name, registryUrl, registrySpinner);
+    const payload = await fetchComponent(
+      name,
+      registryUrl,
+      registrySpinner,
+      signedManifest
+    );
     fetched.set(name, payload);
     for (const d of payload.dependencies ?? []) {
       const packageName = getDependencyName(d);

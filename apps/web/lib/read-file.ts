@@ -11,6 +11,32 @@ const isWithin = (root: string, target: string): boolean => {
   );
 };
 
+const findWorkspaceRoot = async (start: string): Promise<string> => {
+  let directory = start;
+
+  while (true) {
+    try {
+      await fs.access(path.join(directory, "pnpm-workspace.yaml"));
+      return directory;
+    } catch (error) {
+      if (
+        typeof error !== "object" ||
+        error === null ||
+        !("code" in error) ||
+        (error.code !== "ENOENT" && error.code !== "ENOTDIR")
+      ) {
+        throw error;
+      }
+    }
+
+    const parent = path.dirname(directory);
+    if (parent === directory) {
+      return start;
+    }
+    directory = parent;
+  }
+};
+
 export const readFileFromRoot = async (relativePath: string) => {
   if (
     !relativePath ||
@@ -21,8 +47,9 @@ export const readFileFromRoot = async (relativePath: string) => {
     throw new Error("File path must be relative to the project root");
   }
 
-  const root = await fs.realpath(process.cwd());
-  const target = path.resolve(root, relativePath);
+  const workingDirectory = await fs.realpath(process.cwd());
+  const root = await findWorkspaceRoot(workingDirectory);
+  const target = path.resolve(workingDirectory, relativePath);
   if (!isWithin(root, target)) {
     throw new Error("File path escapes the project root");
   }

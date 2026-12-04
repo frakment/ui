@@ -21,6 +21,31 @@ Use the MCP server in clients that support MCP over stdio; otherwise follow the 
 | :-- | :-- |
 | `frakment` | Introduces the Frakment site and its resources. |
 | `frakment-usage` | Provider-neutral HTTP, MCP, and CLI workflows for web components. |
+| `frakment-component-{slug}` | Read-only guidance for a web component and its documented API. |
+
+The API section of each shipped web component page includes its generated Agent skill as a copyable Markdown code block.
+
+## Skills over MCP
+
+Frakment MCP exposes skills through the SEP-2640 `skills/list` and `skills/get` methods and makes their files available as MCP resources.
+
+Each listed skill includes its frontmatter, resource URI, SHA-256 digest, byte size, and trust metadata.
+
+Clients should verify every resource's byte size and SHA-256 digest and confirm that the parsed `SKILL.md` frontmatter matches the listed frontmatter before activating the skill.
+
+The server verifies the official manifest signature and fetched resource digests, but clients should still perform their own verification.
+
+The `Verified` tier means the manifest was signed by Frakment's registry-signing workflow.
+
+The `Community` tier identifies component skills generated from a custom registry.
+
+The `Experimental` tier is available for skills whose signed manifest explicitly declares that tier.
+
+A verified signature establishes provenance and integrity, not that instructions are safe or appropriate.
+
+Skills provide instructions only and do not grant terminal, network, or project-write permissions.
+
+The MCP server does not execute skill instructions, run tests, or modify project files.
 
 ## Discover skills
 

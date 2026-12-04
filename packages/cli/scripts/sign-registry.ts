@@ -12,7 +12,22 @@ const signaturePath = path.resolve(
   scriptDir,
   "../../../apps/public/r/manifest.sigstore.json"
 );
+const skillsManifestPath = path.resolve(
+  scriptDir,
+  "../../../apps/public/skills/manifest.json"
+);
+const skillsSignaturePath = path.resolve(
+  scriptDir,
+  "../../../apps/public/skills/manifest.sigstore.json"
+);
 
-const manifest = await fs.readFile(manifestPath);
-const bundle = await sign(manifest);
-await fs.writeFile(signaturePath, JSON.stringify(bundle, null, 2));
+async function signManifest(sourcePath: string, signaturePath: string) {
+  const manifest = await fs.readFile(sourcePath);
+  const bundle = await sign(manifest);
+  await fs.writeFile(signaturePath, JSON.stringify(bundle, null, 2));
+}
+
+await Promise.all([
+  signManifest(manifestPath, signaturePath),
+  signManifest(skillsManifestPath, skillsSignaturePath),
+]);

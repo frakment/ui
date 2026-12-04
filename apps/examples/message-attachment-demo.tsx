@@ -14,6 +14,7 @@ import {
   Message,
   MessageContent,
 } from "@/components/ui/message";
+import { withBasePath } from "@/config/base-path";
 
 export function MessageAttachmentDemo() {
   return (
@@ -22,7 +23,10 @@ export function MessageAttachmentDemo() {
         <MessageContent>
           <Attachment orientation="vertical">
             <AttachmentMedia variant="image">
-              <img alt="Workspace" src="/examples/attachment/workspace.avif" />
+              <img
+                alt="Workspace"
+                src={withBasePath("/examples/attachment/workspace.avif")}
+              />
             </AttachmentMedia>
           </Attachment>
           <Bubble>

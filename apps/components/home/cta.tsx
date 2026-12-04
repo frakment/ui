@@ -1,5 +1,6 @@
 import { CircleFadingCheck } from "lucide-react";
 import Image from "next/image";
+
 import { HomeCtas } from "@/components/home/home-ctas";
 import {
   Avatar,
@@ -7,6 +8,7 @@ import {
   AvatarGroup,
   AvatarImage,
 } from "@/components/site/avatar";
+import { withBasePath } from "@/config/base-path";
 
 const benefits = [
   {
@@ -51,35 +53,35 @@ export default function CTA() {
               <Avatar>
                 <AvatarImage
                   alt="User"
-                  src="/examples/avatars/claraelise.avif"
+                  src={withBasePath("/examples/avatars/claraelise.avif")}
                 />
                 <AvatarFallback>CE</AvatarFallback>
               </Avatar>
               <Avatar>
                 <AvatarImage
                   alt="User"
-                  src="/examples/avatars/lilygabriella.avif"
+                  src={withBasePath("/examples/avatars/lilygabriella.avif")}
                 />
                 <AvatarFallback>LG</AvatarFallback>
               </Avatar>
               <Avatar>
                 <AvatarImage
                   alt="User"
-                  src="/examples/avatars/lucasvance.avif"
+                  src={withBasePath("/examples/avatars/lucasvance.avif")}
                 />
                 <AvatarFallback>LV</AvatarFallback>
               </Avatar>
               <Avatar>
                 <AvatarImage
                   alt="User"
-                  src="/examples/avatars/leojulian.avif"
+                  src={withBasePath("/examples/avatars/leojulian.avif")}
                 />
                 <AvatarFallback>LJ</AvatarFallback>
               </Avatar>
               <Avatar>
                 <AvatarImage
                   alt="User"
-                  src="/examples/avatars/oliverbennett.avif"
+                  src={withBasePath("/examples/avatars/oliverbennett.avif")}
                 />
                 <AvatarFallback>OB</AvatarFallback>
               </Avatar>
@@ -124,7 +126,7 @@ export default function CTA() {
           className="object-fit h-full w-full"
           fill
           sizes="(min-width: 1024px) 50vw, 100vw"
-          src="/examples/cta/cta.avif"
+          src={withBasePath("/examples/cta/cta.avif")}
         />
       </div>
     </section>

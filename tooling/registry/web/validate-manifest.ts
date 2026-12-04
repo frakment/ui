@@ -28,6 +28,4 @@ if (!validate(manifest)) {
   process.exit(1);
 }
 
-console.log(
-  `OK Manifest valid (${manifest.components.length} components, ${manifest.skills?.length || 0} skills)`
-);
+console.log(`OK Manifest valid (${manifest.components.length} components)`);

@@ -19,21 +19,15 @@ export function PaginationSkeletonDemo() {
           </div>
         </PaginationItem>
         <PaginationItem>
-          <PaginationLink href="?page=1">
-            <PaginationLink href="?page=1">1</PaginationLink>
-          </PaginationLink>
+          <PaginationLink href="?page=1">1</PaginationLink>
         </PaginationItem>
         <PaginationItem>
           <PaginationLink href="?page=2" isActive>
-            <PaginationLink href="?page=2" isActive>
-              2
-            </PaginationLink>
+            2
           </PaginationLink>
         </PaginationItem>
         <PaginationItem>
-          <PaginationLink href="?page=3">
-            <PaginationLink href="?page=3">3</PaginationLink>
-          </PaginationLink>
+          <PaginationLink href="?page=3">3</PaginationLink>
         </PaginationItem>
         <PaginationItem>
           <PaginationEllipsis />

@@ -40,6 +40,7 @@ const ComponentCode = ({
 export const ComponentSource = async ({
   name,
   src,
+  content,
   title,
   collapsible = true,
   className,
@@ -47,18 +48,19 @@ export const ComponentSource = async ({
 }: {
   name?: string;
   src?: string;
+  content?: string;
   title?: string;
   collapsible?: boolean;
   className?: string;
   language?: string;
 }) => {
-  let code: string | null = null;
+  let code: string | null = content ?? null;
 
-  if (name) {
+  if (content === undefined && name) {
     code = (await getDemoSource(name)) ?? (await getRegistrySource(name));
   }
 
-  if (src) {
+  if (content === undefined && src) {
     code = await readOptionalFromRoot(src);
   }
 
@@ -66,7 +68,9 @@ export const ComponentSource = async ({
     return null;
   }
 
-  code = await formatCode(code);
+  if (content === undefined) {
+    code = await formatCode(code);
+  }
 
   const lang = language ?? title?.split(".").pop() ?? "tsx";
   const highlightedCode = await highlightCode(code, lang);

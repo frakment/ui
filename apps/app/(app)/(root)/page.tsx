@@ -9,6 +9,7 @@ import {
   AvatarGroup,
   AvatarImage,
 } from "@/components/site/avatar";
+import { withBasePath } from "@/config/base-path";
 import { ROUTES } from "@/config/routes";
 import { BreadcrumbJsonLd } from "@/features/seo/json-ld";
 
@@ -26,35 +27,35 @@ export default function IndexPage() {
               <Avatar>
                 <AvatarImage
                   alt="User"
-                  src="/examples/avatars/claraelise.avif"
+                  src={withBasePath("/examples/avatars/claraelise.avif")}
                 />
                 <AvatarFallback>CE</AvatarFallback>
               </Avatar>
               <Avatar>
                 <AvatarImage
                   alt="User"
-                  src="/examples/avatars/lilygabriella.avif"
+                  src={withBasePath("/examples/avatars/lilygabriella.avif")}
                 />
                 <AvatarFallback>LG</AvatarFallback>
               </Avatar>
               <Avatar>
                 <AvatarImage
                   alt="User"
-                  src="/examples/avatars/lucasvance.avif"
+                  src={withBasePath("/examples/avatars/lucasvance.avif")}
                 />
                 <AvatarFallback>LV</AvatarFallback>
               </Avatar>
               <Avatar>
                 <AvatarImage
                   alt="User"
-                  src="/examples/avatars/leojulian.avif"
+                  src={withBasePath("/examples/avatars/leojulian.avif")}
                 />
                 <AvatarFallback>LJ</AvatarFallback>
               </Avatar>
               <Avatar>
                 <AvatarImage
                   alt="User"
-                  src="/examples/avatars/oliverbennett.avif"
+                  src={withBasePath("/examples/avatars/oliverbennett.avif")}
                 />
                 <AvatarFallback>OB</AvatarFallback>
               </Avatar>

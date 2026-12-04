@@ -7,8 +7,10 @@ import { formatLabelFromSlug } from "@/lib/utils";
 export const docsDir = `content${ROUTES.DOCS}`;
 
 export const excludedSections = new Set([
+  "advanced",
   "getting-started",
   "guides",
+  "libraries",
   "skills",
   "mcp",
   "changelog",
@@ -30,6 +32,7 @@ export const sectionGroups: SectionGroup[] = [
     sections: [
       { href: ROUTES.docsGettingStarted, name: "Introduction" },
       { href: ROUTES.docsInstallation, name: "Installation" },
+      { href: ROUTES.docsLibrariesCli, name: "CLI Reference" },
       { href: ROUTES.docsComponentsJson, name: "components.json" },
     ],
   },
@@ -40,6 +43,8 @@ export const sectionGroups: SectionGroup[] = [
       { href: ROUTES.docsTypography, name: "Typography" },
       { href: ROUTES.docsDarkMode, name: "Dark mode" },
       { href: ROUTES.docsAnimations, name: "Animations" },
+      { href: ROUTES.docsAdvancedJavascript, name: "JavaScript" },
+      { href: ROUTES.docsAdvancedTailwindV4, name: "Tailwind CSS v4" },
     ],
   },
 ];

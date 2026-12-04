@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { withBasePath } from "@/config/base-path";
 import { metaThemeColors, SITE } from "@/config/site";
 
 export default function manifest(): MetadataRoute.Manifest {
@@ -10,13 +11,13 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       {
         sizes: "any",
-        src: "/favicon.svg",
+        src: withBasePath("/favicon.svg"),
         type: "image/svg+xml",
       },
     ],
     name: SITE.NAME,
     short_name: SITE.NAME,
-    start_url: "/frakment",
+    start_url: withBasePath("/"),
     theme_color: metaThemeColors.light,
   };
 }

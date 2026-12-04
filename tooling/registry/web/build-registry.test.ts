@@ -78,25 +78,11 @@ describe("build-registry", () => {
     expect(attachment.registryDependencies).toContain("shimmer");
   });
 
-  it("generates skill files under public/skills", async () => {
-    const skillPath = path.join(
-      rootDir,
-      "public/skills/frakment-usage/SKILL.md"
-    );
-    const content = await fs.readFile(skillPath, "utf8");
-
-    expect(content).toContain("name: frakment-usage");
-  });
-
   it("removes generated outputs that are no longer in the manifest", async () => {
     const staleComponent = path.join(outputDir, "__stale-registry-test__.json");
-    const skillsDir = path.join(rootDir, "public/skills");
-    const staleSkill = path.join(skillsDir, "__stale-registry-test__");
 
     try {
-      await fs.mkdir(staleSkill, { recursive: true });
       await fs.writeFile(staleComponent, "{}");
-      await fs.writeFile(path.join(staleSkill, "SKILL.md"), "stale");
 
       execFileSync(process.execPath, [buildRegistryScript], {
         cwd: rootDir,
@@ -104,10 +90,8 @@ describe("build-registry", () => {
       });
 
       await expect(fs.access(staleComponent)).rejects.toThrow();
-      await expect(fs.access(staleSkill)).rejects.toThrow();
     } finally {
       await fs.rm(staleComponent, { force: true });
-      await fs.rm(staleSkill, { force: true, recursive: true });
     }
   });
 });

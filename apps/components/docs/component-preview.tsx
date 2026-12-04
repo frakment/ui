@@ -1,6 +1,7 @@
 import { ComponentPreviewTabs } from "@/components/docs/component-preview-tabs";
 import { ComponentSource } from "@/components/docs/component-source";
 import { getRegistryComponent } from "@/lib/registry";
+import { cn } from "@/lib/utils";
 
 interface ComponentPreviewProps {
   align?: "center" | "start" | "end";
@@ -41,13 +42,15 @@ export async function ComponentPreview({
   }
 
   return (
-    <ComponentPreviewTabs
-      align={align}
-      className={className}
-      component={previewNode}
-      hideCode={hideCode}
-      previewClassName={previewClassName}
-      source={<ComponentSource name={name} src={src} title={title} />}
-    />
+    <div className="mt-4 mb-12">
+      <ComponentPreviewTabs
+        align={align}
+        className={cn("m-0", className)}
+        component={previewNode}
+        hideCode={hideCode}
+        previewClassName={previewClassName}
+        source={<ComponentSource name={name} src={src} title={title} />}
+      />
+    </div>
   );
 }

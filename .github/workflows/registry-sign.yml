@@ -7,7 +7,8 @@ on:
       - apps/frakment.json
       - apps/registry/**
       - apps/examples/**
-      - apps/public/r/**
+      - apps/skills-source
+      - tooling/registry/web/build-skills.ts
       - tooling/registry/web/build-registry.ts
       - packages/cli/package.json
       - packages/cli/scripts/sign-registry.ts
@@ -42,8 +43,9 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm registry:build
+      - run: pnpm skills:build
       - run: node packages/cli/scripts/sign-registry.ts
-      - name: Publish signed manifest
+      - name: Publish signed manifests
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -63,7 +65,12 @@ jobs:
             echo "::error::Versioned GitHub release $tag was not created."
             exit 1
           fi
+          mkdir -p release-assets
+          cp apps/public/skills/manifest.json release-assets/skills-manifest.json
+          cp apps/public/skills/manifest.sigstore.json release-assets/skills-manifest.sigstore.json
           gh release upload "$tag" \
             apps/public/r/manifest.json \
             apps/public/r/manifest.sigstore.json \
+            release-assets/skills-manifest.json \
+            release-assets/skills-manifest.sigstore.json \
             --clobber

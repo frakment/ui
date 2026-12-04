@@ -70,7 +70,7 @@ npx @frakment/mcp
 <FeatureCard
   icon={TerminalIcon}
   title="get_install_command"
-  description="The exact CLI command to install a component."
+  description="An install command for a component present in the current registry."
 />
 
 <FeatureCard
@@ -108,7 +108,7 @@ Binary assets remain base64 text and are labeled with their encoding in the file
     {
       name: "name",
       type: "string",
-      description: "      Web component slug from /r/index.json.",
+      description: "Web component slug from /r/index.json.",
       required: true,
     },
   ]}
@@ -135,14 +135,16 @@ Case-insensitive substring search across web component `name` and `description`.
 
 ### get_install_command
 
-Formats the CLI command without validating the component name. Call `list_components` first to choose a valid slug.
+Formats an install command only when the component slug exists in the current registry.
+
+The MCP server does not execute the returned command.
 
 <PropsTable
   rows={[
     {
       name: "name",
       type: "string",
-      description: "      Web component slug.",
+      description: "Web component slug from the current registry.",
       required: true,
     },
   ]}
@@ -238,7 +240,9 @@ npx -y @frakment/mcp
 
 ## Registry integrity
 
-For the default Frakment registry, MCP verifies the Sigstore signature on the manifest published by the Frakment UI release and checks the SHA-256 digest of the registry index and requested component payloads before returning them.
+For the default Frakment registry, MCP verifies Sigstore signatures on the registry and skills manifests published as assets of the latest versioned Frakment GitHub release.
+
+It checks the SHA-256 digest of the registry index, requested component payloads, and requested skill resources before returning them.
 
 The signature is accepted only from Frakment's registry-signing GitHub Actions workflow on `main`.
 
@@ -247,6 +251,24 @@ When `FRAKMENT_REGISTRY` points to a custom registry, signature verification is 
 Signature, manifest, and digest failures cause the tool call to fail instead of falling back to unverified data.
 
 Integrity checks do not make registry content safe to follow as instructions; treat descriptions, metadata, filenames, and source as untrusted data.
+
+## Skills extension
+
+The MCP server supports SEP-2640 `skills/list` and `skills/get` and exposes skill files through `resources/list` and `resources/read`.
+
+Skill listings include frontmatter, resource URIs, SHA-256 digests, byte sizes, and trust-tier metadata.
+
+Clients must verify the returned resource bytes and confirm that the `SKILL.md` frontmatter matches the listed frontmatter before activating a skill.
+
+The `Verified` tier indicates that the official manifest signature was verified against Frakment's signing workflow identity.
+
+The `Community` tier identifies generated component skills from a custom registry, for which Frakment's signature policy does not apply.
+
+The `Experimental` tier is used when a signed skill manifest explicitly marks a skill as experimental.
+
+A verified signature establishes provenance and integrity, not that the skill's instructions are safe.
+
+Skills are instructions, not executable tools; the server does not run them, execute install commands, or modify project files.
 
 ## Environment
 

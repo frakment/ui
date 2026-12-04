@@ -356,66 +356,6 @@ async function main() {
   console.log("  ✓ index.json");
   console.log(`\n✅ Built ${manifest.components.length} component(s).`);
 
-  const skills = manifest.skills ?? [];
-  if (!Array.isArray(skills)) {
-    throw new Error("Manifest skills must be an array");
-  }
-  const skillsOutDir = await ensureOutputDirectory(
-    path.join(rootDir, "public/skills")
-  );
-  const skillIndex = [];
-  for (const skill of skills) {
-    assertComponentName(skill.name, "Skill name");
-    const srcPath = await resolveSourcePath(
-      skill.source,
-      `Skill "${skill.name}" source`
-    );
-    const content = (await fs.readFile(srcPath, "utf8")).replace(
-      /\r\n/gu,
-      "\n"
-    );
-    const skillDir = path.join(skillsOutDir, skill.name);
-    try {
-      if ((await fs.lstat(skillDir)).isSymbolicLink()) {
-        throw new Error(`Skill output path must not be a symlink: ${skill.name}`);
-      }
-    } catch (error) {
-      if (
-        !(error instanceof Error) ||
-        !("code" in error) ||
-        error.code !== "ENOENT"
-      ) {
-        throw error;
-      }
-    }
-    await fs.mkdir(skillDir, { recursive: true });
-    const realSkillDir = await fs.realpath(skillDir);
-    if (!isWithin(skillsOutDir, realSkillDir)) {
-      throw new Error(`Skill output path escapes public/skills: ${skill.name}`);
-    }
-    await writeOutputFile(realSkillDir, "SKILL.md", content);
-    const hex = createHash("sha256").update(content, "utf8").digest("hex");
-    skillIndex.push({
-      description: skill.description,
-      digest: `sha256:${hex}`,
-      name: skill.name,
-      title: skill.title,
-      url: `/skills/${skill.name}/SKILL.md`,
-      version: skill.version ?? "0.0.0",
-    });
-    console.log(
-      `  ✓ skill ${skill.name} → public/skills/${skill.name}/SKILL.md`
-    );
-  }
-  if (skills.length > 0) {
-    await writeOutputFile(
-      skillsOutDir,
-      "index.json",
-      JSON.stringify({ skills: skillIndex }, null, 2)
-    );
-    console.log("  ✓ public/skills/index.json");
-  }
-
   const componentNames = new Set(
     manifest.components.map((component) => `${component.name}.json`)
   );
@@ -427,22 +367,6 @@ async function main() {
       !componentNames.has(entry.name)
     ) {
       await fs.unlink(path.join(safeOutputDir, entry.name));
-    }
-  }
-
-  const skillNames = new Set(skills.map((skill) => skill.name));
-  for (const entry of await fs.readdir(skillsOutDir, { withFileTypes: true })) {
-    if (entry.isDirectory() && !skillNames.has(entry.name)) {
-      await fs.rm(path.join(skillsOutDir, entry.name), {
-        force: true,
-        recursive: true,
-      });
-    } else if (
-      entry.isFile() &&
-      entry.name === "index.json" &&
-      skills.length === 0
-    ) {
-      await fs.unlink(path.join(skillsOutDir, entry.name));
     }
   }
 

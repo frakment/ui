@@ -5,6 +5,7 @@ import { Callout } from "@/components/docs/callout";
 import { CodeBlockCommand } from "@/components/docs/code-block-command";
 import { CodeCollapsibleWrapper } from "@/components/docs/code-collapsible-wrapper";
 import { CodeTabs } from "@/components/docs/code-tabs";
+import { ComponentAgentSkill } from "@/components/docs/component-agent-skill";
 import { ComponentPreview } from "@/components/docs/component-preview";
 import { ComponentSource } from "@/components/docs/component-source";
 import { CopyButton } from "@/components/docs/copy-button";
@@ -89,6 +90,7 @@ export const mdxComponents = {
   CodeBlockCommand,
   CodeCollapsibleWrapper,
   CodeTabs,
+  ComponentAgentSkill,
   ComponentPreview,
   ComponentSource,
   ComponentsList,

@@ -1,4 +1,5 @@
 import { createMDX } from "fumadocs-mdx/next";
+import { BASE_PATH } from "./config/base-path";
 import { LINK } from "./config/links";
 import { ROUTES } from "./config/routes";
 
@@ -23,7 +24,7 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
-  basePath: process.env.NODE_ENV === "production" ? "/frakment" : "",
+  basePath: BASE_PATH,
   devIndicators: false,
   experimental: {
     optimizePackageImports: [

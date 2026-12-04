@@ -26,6 +26,7 @@
     "registry:count": "node scripts/component-count.ts",
     "registry:validate": "node scripts/workspaces.ts registry:validate @frakment/site",
     "release": "node scripts/workspaces.ts build && changeset publish",
+    "skills:build": "node tooling/registry/web/build-skills.ts",
     "start": "node scripts/workspaces.ts start @frakment/site",
     "test": "node scripts/workspaces.ts build && node scripts/run-package-script.ts test:only",
     "test:only": "node scripts/workspaces.ts test @frakment/site && vitest run --config config/vitest.packages.config.ts",
@@ -58,7 +59,8 @@
     "textlint-rule-common-misspellings": "1.0.1",
     "typescript": "^5.9.3",
     "ultracite": "8.3.1",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.1",
+    "yaml": "^2.9.1"
   },
   "optionalDependencies": {
     "@esbuild/darwin-arm64": "^0.28.2",

@@ -465,14 +465,5 @@
       "dependencies": [],
       "type": "registry:ui"
     }
-  ],
-  "skills": [
-    {
-      "name": "frakment-usage",
-      "title": "Frakment Usage",
-      "description": "Provider-neutral instructions for discovering, inspecting, and installing Frakment web components.",
-      "source": "skills-source/skills/frakment-usage/SKILL.md",
-      "version": "0.2.0"
-    }
   ]
 }

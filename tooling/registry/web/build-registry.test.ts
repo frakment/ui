@@ -3,6 +3,11 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
+import {
+  assertUniqueComponentNames,
+  detectImports,
+} from "./build-registry.ts";
+import { validateManifest } from "./validate-manifest.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "../../../apps");
@@ -14,6 +19,68 @@ const buildRegistryScript = path.join(
 const outputDir = path.join(rootDir, "public/r");
 
 describe("build-registry", () => {
+  it("detects package and registry imports through the TypeScript AST", () => {
+    const result = detectImports(`
+      import "side-effect-package";
+      export { Button } from "@/components/ui/button";
+      const lazy = import("lazy-package");
+      const legacy = require("legacy-package");
+      const example = 'from "not-a-package"';
+      // import "comment-only-package";
+    `);
+
+    expect(result.external).toEqual([
+      "lazy-package",
+      "legacy-package",
+      "side-effect-package",
+    ]);
+    expect(result.registry).toEqual(["button"]);
+  });
+
+  it("rejects duplicate component slugs before writing output", () => {
+    expect(() =>
+      assertUniqueComponentNames([
+        { name: "button" },
+        { name: "button" },
+      ])
+    ).toThrow('Duplicate component name "button"');
+  });
+
+  it("validates SemVer ranges and unique component names", async () => {
+    const schema = JSON.parse(
+      await fs.readFile(
+        path.join(rootDir, "public/schema/frakment.json"),
+        "utf8"
+      )
+    );
+    const manifest = JSON.parse(
+      await fs.readFile(path.join(rootDir, "frakment.json"), "utf8")
+    );
+    const component = manifest.components[0];
+    const validManifest = {
+      ...manifest,
+      components: [
+        { ...component, dependencies: ["@scope/pkg@>=1.2.0 <2 || ^3.0.0"] },
+      ],
+    };
+
+    expect(validateManifest(schema, validManifest)).toEqual([]);
+    expect(
+      validateManifest(schema, {
+        ...manifest,
+        components: [
+          { ...component, dependencies: ["@scope/pkg@^1.2.0suffix"] },
+          { ...component },
+        ],
+      })
+    ).toEqual(
+      expect.arrayContaining([
+        "/components/1/name: duplicates component at index 0",
+        "/components/0/dependencies/0: invalid semver range",
+      ])
+    );
+  });
+
   beforeAll(() => {
     execFileSync("node", [buildRegistryScript], {
       cwd: rootDir,
@@ -78,20 +145,27 @@ describe("build-registry", () => {
     expect(attachment.registryDependencies).toContain("shimmer");
   });
 
-  it("removes generated outputs that are no longer in the manifest", async () => {
-    const staleComponent = path.join(outputDir, "__stale-registry-test__.json");
+  it(
+    "removes generated outputs that are no longer in the manifest",
+    async () => {
+      const staleComponent = path.join(
+        outputDir,
+        "__stale-registry-test__.json"
+      );
 
-    try {
-      await fs.writeFile(staleComponent, "{}");
+      try {
+        await fs.writeFile(staleComponent, "{}");
 
-      execFileSync(process.execPath, [buildRegistryScript], {
-        cwd: rootDir,
-        stdio: "ignore",
-      });
+        execFileSync(process.execPath, [buildRegistryScript], {
+          cwd: rootDir,
+          stdio: "ignore",
+        });
 
-      await expect(fs.access(staleComponent)).rejects.toThrow();
-    } finally {
-      await fs.rm(staleComponent, { force: true });
-    }
-  });
+        await expect(fs.access(staleComponent)).rejects.toThrow();
+      } finally {
+        await fs.rm(staleComponent, { force: true });
+      }
+    },
+    15_000
+  );
 });

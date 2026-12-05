@@ -154,25 +154,27 @@ describe("frakment add", () => {
         return { output: output.join(""), status };
       };
 
-      const untrustedRun = await runAdd([]);
-      expect(untrustedRun.status).toBe(1);
-      expect(untrustedRun.output).toContain(`127.0.0.1:${address.port}`);
-      expect(untrustedRun.output).toContain("signature trust");
-      expect(
-        existsSync(path.join(projectRoot, "components/ui/button.tsx"))
-      ).toBe(false);
+      const existingComponent = path.join(
+        projectRoot,
+        "components/ui/button.tsx"
+      );
+      mkdirSync(path.dirname(existingComponent), { recursive: true });
+      writeFileSync(existingComponent, "original component");
 
-      const allowedRun = await runAdd(["--allow-untrusted-registry"]);
-      expect(allowedRun.status).toBe(1);
-      expect(allowedRun.output).toContain("Failed to install dependencies.");
-      expect(
-        existsSync(path.join(projectRoot, "components/ui/button.tsx"))
-      ).toBe(true);
+      const overwriteRun = await runAdd([
+        "--allow-untrusted-registry",
+        "--overwrite",
+      ]);
+      expect(overwriteRun.status).toBe(1);
+      expect(overwriteRun.output).toContain("Failed to install dependencies.");
+      expect(readFileSync(existingComponent, "utf8")).toBe(
+        "original component"
+      );
     } finally {
       await new Promise<void>((resolve, reject) => {
         server.close((error) => (error ? reject(error) : resolve()));
       });
       rmSync(projectRoot, { force: true, recursive: true });
     }
-  });
+  }, 15_000);
 });

@@ -6,7 +6,35 @@ import * as React from "react";
 
 import { Button } from "@/components/ui/button";
 import { Shimmer } from "@/components/ui/shimmer";
+import { installFrakmentComponentStyles } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+
+const scrollFadeStyles = [
+  `@property --scroll-fade-size {
+    syntax: "<length-percentage>";
+    inherits: false;
+    initial-value: 24px;
+  }`,
+  `@property --scroll-fade-r {
+    syntax: "<length-percentage>";
+    inherits: false;
+    initial-value: 0px;
+  }`,
+  `@keyframes frakment-scroll-fade-r {
+    0% {
+      --scroll-fade-r: var(--scroll-fade-size);
+    }
+    100% {
+      --scroll-fade-r: 0px;
+    }
+  }`,
+];
+
+const scrollFadeEnd =
+  "[--scroll-fade-size:24px] [--scroll-fade-r:var(--scroll-fade-size)] [-webkit-mask-image:linear-gradient(to_right,black_0,black_calc(100%_-_var(--scroll-fade-r)),transparent_100%)] [mask-image:linear-gradient(to_right,black_0,black_calc(100%_-_var(--scroll-fade-r)),transparent_100%)] supports-[animation-timeline:scroll()]:[animation:frakment-scroll-fade-r_linear_both] supports-[animation-timeline:scroll()]:[animation-timeline:scroll(self_inline)]";
+
+const scrollFadeNone =
+  "[--scroll-fade-t:0px] [--scroll-fade-b:0px] [--scroll-fade-l:0px] [--scroll-fade-r:0px] [-webkit-mask-image:none] [mask-image:none] supports-[animation-timeline:scroll()]:[animation:none]";
 
 const attachmentVariants = cva(
   "group/attachment bg-card text-card-foreground focus-within:ring-ring/50 has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-xl border transition-colors focus-within:ring-1 data-[state=idle]:border-dashed",
@@ -194,11 +222,29 @@ function AttachmentTrigger({
 }
 
 function AttachmentGroup({ className, ...props }: React.ComponentProps<"div">) {
+  React.useInsertionEffect(() => {
+    installFrakmentComponentStyles(
+      "frakment-scroll-fade-attachment",
+      scrollFadeStyles
+    );
+  }, [scrollFadeStyles]);
+
+  const classNames = className?.split(/\s+/u) ?? [];
+  const fadeClassName = classNames.includes("scroll-fade-none")
+    ? scrollFadeNone
+    : classNames.includes("scroll-fade-e")
+      ? scrollFadeEnd
+      : undefined;
+  const customClassName = classNames
+    .filter((name) => name !== "scroll-fade-e" && name !== "scroll-fade-none")
+    .join(" ");
+
   return (
     <div
       className={cn(
-        "flex min-w-0 snap-x snap-mandatory scroll-px-1 scrollbar-none gap-3 overflow-x-auto overscroll-x-contain py-1 *:data-[slot=attachment]:flex-none *:data-[slot=attachment]:snap-start",
-        className
+        "flex min-w-0 snap-x snap-mandatory scroll-px-1 [scrollbar-width:none] gap-3 overflow-x-auto overscroll-x-contain py-1 *:data-[slot=attachment]:flex-none *:data-[slot=attachment]:snap-start [&::-webkit-scrollbar]:hidden",
+        fadeClassName,
+        customClassName
       )}
       data-slot="attachment-group"
       {...props}

@@ -38,7 +38,7 @@ Never write `FraKment`, `FRAKment`, or `frakmenT`.
 - Describe only what ships and works today. No roadmap, milestones, planned, in development, or coming soon.
 - No internal detail: no build tooling, dev paths, temp files, or local server notes.
 - English only. One sentence per paragraph.
-- Component pages follow: frontmatter, short intro, `## Installation` with `<Steps>`, `## Usage` with `<ComponentPreview>`, `## API`. Reference: `apps/content/docs/components/web/button.mdx`.
+- Component pages follow: frontmatter, short intro, `## Installation` with `<Steps>`, `## Usage` with `<ComponentPreview>`, `## API`. Reference: `apps/content/docs/components/button.mdx`.
 
 ### Changelog
 

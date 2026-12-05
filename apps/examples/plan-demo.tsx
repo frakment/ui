@@ -338,7 +338,7 @@ const transcript: ChatMessage[] = [
       },
       {
         state: "done",
-        text: "Migrated Dialog and AlertDialog. The type checker passes.",
+        text: "Migrated dialog components. The type checker passes.",
         type: "text",
       },
     ],

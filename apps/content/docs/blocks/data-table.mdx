@@ -1,0 +1,306 @@
+---
+title: Data Table
+description: A data table block for filtering, multi-column sorting, selection, column visibility, and pagination.
+---
+
+import { DataTableDemo } from "@/examples/data-table-demo";
+
+<ComponentPreview name="data-table" title="components/blocks/data-table.tsx" src="examples/data-table.tsx">
+  <DataTableDemo />
+</ComponentPreview>
+
+Data Table helps users explore structured records with sorting, filtering, column visibility, row selection, and pagination.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cli">
+
+```bash
+npx frakment add button checkbox dropdown-menu input table
+```
+
+This installs the primitives used by the Data Table block. Copy the block source from the Manual tab and update its import paths.
+
+  </TabsContent>
+
+  <TabsContent value="manual">
+    <Steps className="mb-0 pt-2">
+      <Step>Install the following dependency:</Step>
+
+      ```bash
+      npm install lucide-react
+      ```
+
+      <Step>Copy the Button, Checkbox, Dropdown Menu, Input, and Table components into your project.</Step>
+
+      <ComponentSource name="button" title="components/ui/button.tsx" />
+      <ComponentSource name="checkbox" title="components/ui/checkbox.tsx" />
+      <ComponentSource name="dropdown-menu" title="components/ui/dropdown-menu.tsx" />
+      <ComponentSource name="input" title="components/ui/input.tsx" />
+      <ComponentSource name="table" title="components/ui/table.tsx" />
+
+      <Step>Copy the Data Table block source into your project.</Step>
+      <ComponentSource src="examples/data-table.tsx" title="components/blocks/data-table.tsx" />
+
+      <Step>Update the import paths to match your project setup.</Step>
+    </Steps>
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx title="data-table.tsx"
+import * as React from "react";
+import {
+  DataTable,
+  type DataTableColumn,
+} from "@/components/blocks/data-table";
+
+type Payment = {
+  amount: number;
+  email: string;
+  id: string;
+  status: "failed" | "pending" | "processing" | "success";
+};
+
+const payments: Payment[] = [
+  {
+    id: "pay-1042",
+    status: "success",
+    email: "ava@example.com",
+    amount: 316,
+  },
+  {
+    id: "pay-1043",
+    status: "processing",
+    email: "noah@example.com",
+    amount: 242,
+  },
+];
+
+const currency = new Intl.NumberFormat("en-US", {
+  currency: "USD",
+  style: "currency",
+});
+
+const columns: DataTableColumn<Payment>[] = [
+  {
+    id: "status",
+    header: "Status",
+    accessor: (payment) => payment.status,
+    searchable: true,
+    sortable: false,
+    cell: (payment) => (
+      <div className="capitalize">{payment.status}</div>
+    ),
+  },
+  {
+    id: "email",
+    header: "Email",
+    accessor: (payment) => payment.email,
+    searchable: true,
+  },
+  {
+    id: "amount",
+    header: <div className="text-right">Amount</div>,
+    accessor: (payment) => payment.amount,
+    align: "right",
+    sortable: false,
+    cell: (payment) => (
+      <span className="font-medium">{currency.format(payment.amount)}</span>
+    ),
+  },
+];
+
+export function PaymentsTable() {
+  return (
+    <DataTable
+      ariaLabel="Recent payments"
+      columns={columns}
+      data={payments}
+      filterColumn="email"
+      getRowId={(payment) => payment.id}
+      searchPlaceholder="Filter emails..."
+      selectable
+    />
+  );
+}
+```
+
+## Behavior
+
+Data Table fills the available width and scrolls horizontally only when its content cannot fit.
+
+Sortable columns cycle through ascending, descending, and unsorted order.
+
+Shift-click adds a column to the multi-sort, and equal values retain their original row order.
+
+Columns with an accessor are sortable by default, while setting `sortable` to `false` leaves the header as plain content.
+
+The default comparator handles dates, numbers, booleans, and case-insensitive strings with numeric ordering, and places nullish values last.
+
+The global filter searches case-insensitively across only columns marked `searchable`, while `filterColumn` binds the toolbar field to one column.
+
+Accessor columns are filterable by default, and `filterFn` can replace the default case-insensitive text match for a column filter.
+
+Sorting and filtering reset the page index to zero, and clearing a column filter removes that column's filter state.
+
+Columns are hideable by default, and the visibility menu prevents hiding the last visible column.
+
+Row selection is opt-in through `selectable`, is keyed by row ID, and persists across page navigation.
+
+The selected-row announcement counts filtered selected rows, while `onSelectionChange` receives selected rows from the currently supplied data.
+
+Local pagination defaults to five rows per page and exposes Previous and Next controls without rendering a page number.
+
+## API Reference
+
+### DataTable
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `columns` | `DataTableColumn<TData>[]` | required | Defines the header, row accessor, formatting, sorting, search, and visibility for each column. |
+| `data` | `TData[]` | required | The in-memory rows rendered by the table. |
+| `getRowId` | `(row: TData, index: number) => string` | index | Returns a stable unique ID used for row selection. |
+| `filterColumn` | `string` | — | Binds the toolbar field to the named filterable column; an invalid column ID throws an error. |
+| `selectable` | `boolean` | `false` | Adds checkboxes for selecting rows on the current page. |
+| `onSelectionChange` | `(rows: TData[]) => void` | — | Receives selected rows from the supplied data whenever selection changes. |
+| `initialPageSize` | `number` | `5` | Sets the initial number of rows per page. |
+| `searchPlaceholder` | `string` | `"Filter rows..."` | Placeholder shown in the toolbar filter field. |
+| `emptyMessage` | `ReactNode` | `"No results."` | Content shown when the current row model is empty. |
+| `ariaLabel` | `string` | `"Data table"` | Accessible name for the table. |
+| `className` | `string` | — | Additional classes applied to the root element. |
+| `initialState` | `Partial<DataTableState>` | — | Sets initial filter, sort, visibility, selection, and pagination values for uncontrolled state. |
+| `state` | `DataTableState` | — | Supplies the full controlled state and must be paired with `onStateChange`. |
+| `onStateChange` | `(state: DataTableState) => void` | — | Receives the complete next state after any Data Table update. |
+| `manualFiltering` | `boolean` | `false` | Skips local filtering so the caller can request and supply filtered data. |
+| `manualSorting` | `boolean` | `false` | Skips local sorting so the caller can request and supply sorted data. |
+| `manualPagination` | `boolean` | `false` | Skips local slicing so the caller can supply one page of rows. |
+| `pageCount` | `number` | — | Required page count for manual pagination and must be a non-negative integer. |
+
+### DataTableColumn
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `id` | `string` | required | Unique stable column ID. |
+| `header` | `ReactNode` | required | Header content and default visible label. |
+| `label` | `string` | `id` | Accessible label used by the sort button and the visibility menu. |
+| `accessor` | `(row: TData) => unknown` | — | Supplies the value used by sorting, filtering, and default cell rendering. |
+| `cell` | `(row: TData) => ReactNode` | accessor value | Renders custom content instead of the stringified accessor value. |
+| `sortable` | `boolean` | `true` when `accessor` exists | Enables sorting for the column. |
+| `searchable` | `boolean` | `false` | Includes the accessor value in the search field. |
+| `filterable` | `boolean` | `true` when `accessor` exists | Adds a per-column text filter. |
+| `filterFn` | `(value: unknown, filter: string, row: TData) => boolean` | case-insensitive text match | Implements custom per-column filter behavior. |
+| `sortFn` | `(left: unknown, right: unknown) => number` | type-aware comparison | Implements the column comparator and should return a negative, zero, or positive number. |
+| `hideable` | `boolean` | `true` | Includes the column in the Columns visibility menu. |
+| `align` | `"left" \| "center" \| "right"` | `"left"` | Aligns the header and cell content. |
+| `headerClassName` | `string` | — | Additional classes for the header cell. |
+
+### DataTableState
+
+| Property | Type | Description |
+|---|---|---|
+| `globalFilter` | `string` | Current global search value. |
+| `columnFilters` | `Record<string, string>` | Filter values keyed by column ID. |
+| `sorting` | `DataTableSort[]` | Ordered sort rules, where earlier entries have higher priority. |
+| `columnVisibility` | `Record<string, boolean>` | Visibility values keyed by column ID; omitted values are visible. |
+| `rowSelection` | `Record<string, boolean>` | Selected row IDs; omitted values are unselected. |
+| `pageIndex` | `number` | Zero-based current page index. |
+| `pageSize` | `number` | Positive integer page size. |
+
+`initialState` accepts a partial state object, while the controlled `state` prop must include every property.
+
+### DataTableSort
+
+Each sort rule has an `id` matching a sortable column and a `direction` of `"asc"` or `"desc"`.
+
+### Controlled state
+
+Use controlled state when the application needs to persist or synchronize every filter, sort, selection, visibility, or pagination update.
+
+```tsx
+import * as React from "react";
+import {
+  DataTable,
+  type DataTableState,
+} from "@/components/blocks/data-table";
+
+const initialState: DataTableState = {
+  columnFilters: {},
+  columnVisibility: {},
+  globalFilter: "",
+  pageIndex: 0,
+  pageSize: 5,
+  rowSelection: {},
+  sorting: [],
+};
+
+function ControlledPaymentsTable() {
+  const [state, setState] = React.useState(initialState);
+
+  return (
+    <DataTable
+      columns={columns}
+      data={payments}
+      onStateChange={setState}
+      state={state}
+    />
+  );
+}
+```
+
+### Server-side processing
+
+Set the relevant manual flags when the server owns filtering, sorting, or pagination, and use `onStateChange` to request the next result set.
+
+```tsx
+<DataTable
+  columns={columns}
+  data={pageRows}
+  manualFiltering
+  manualPagination
+  manualSorting
+  onStateChange={handleStateChange}
+  pageCount={totalPages}
+  state={state}
+/>
+```
+
+When `manualPagination` is enabled, `pageRows` should already contain only the current page because Data Table does not slice it.
+
+### `useDataTableEngine`
+
+The hook returns filtered, sorted, and paginated rows with their state and update methods.
+
+| Result | Type | Description |
+|---|---|---|
+| `dataRows` | `DataTableRow<TData>[]` | All supplied rows with their IDs, source indexes, and original records. |
+| `filteredRows` | `DataTableRow<TData>[]` | Rows after local filtering, or all supplied rows when filtering is manual. |
+| `rows` | `DataTableRow<TData>[]` | Current page rows after filtering and sorting. |
+| `pageCount` | `number` | Computed local page count or the supplied manual page count. |
+| `state` | `DataTableState` | Current Data Table state. |
+| `getVisibleColumns()` | `DataTableColumn<TData>[]` | Columns not explicitly hidden. |
+| `getColumnValue(row, columnId)` | `unknown` | Accessor value for a row and column. |
+| `getSelectedRows()` | `DataTableRow<TData>[]` | Selected rows from all supplied data. |
+| `getFilteredSelectedRows()` | `DataTableRow<TData>[]` | Selected rows remaining after filtering. |
+| `getIsAllPageRowsSelected()` | `boolean` | Whether every row on the current page is selected. |
+| `getIsSomePageRowsSelected()` | `boolean` | Whether at least one row on the current page is selected. |
+| `getCanPreviousPage()` / `getCanNextPage()` | `() => boolean` | Whether navigation is available in that direction. |
+| `setGlobalFilter(value)` | `(string) => void` | Sets global search and resets pagination to the first page. |
+| `setColumnFilter(columnId, value)` | `(string, string) => void` | Sets or removes a filter for a filterable column. |
+| `setSorting(sorting)` / `toggleSorting(columnId, multi?)` | state actions | Replaces or cycles sort rules; `multi` appends or updates a sort priority. |
+| `setColumnVisibility(columnId, visible)` | `(string, boolean) => void` | Changes visibility while keeping at least one column visible. |
+| `setRowSelected(rowId, selected)` / `toggleAllPageRowsSelected(selected)` | state actions | Updates one row or all current-page rows and notifies `onSelectionChange`. |
+| `setPageIndex(index)` / `setPageSize(size)` | state actions | Changes pagination; page size must be a positive integer. |
+
+Column IDs and row IDs must be unique and non-empty, and columns referenced in filter, sort, and visibility state must exist and support that operation.
+
+## Accessibility
+
+Data Table uses semantic table markup, named controls, keyboard-operable buttons, and announces the selected-row count.

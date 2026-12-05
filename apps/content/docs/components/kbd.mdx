@@ -1,0 +1,115 @@
+---
+title: Kbd
+description: Displays keyboard keys and key combinations.
+---
+
+import { InputGroupKbd } from "@/examples/input-group-kbd";
+import { KbdButton } from "@/examples/kbd-button";
+import { KbdDemo } from "@/examples/kbd-demo";
+import { KbdGroupExample } from "@/examples/kbd-group";
+import { KbdTooltip } from "@/examples/kbd-tooltip";
+
+<ComponentPreview name="kbd" title="kbd.tsx">
+  <KbdDemo />
+</ComponentPreview>
+
+Kbd renders keyboard keys, while KbdGroup composes keys into a shortcut.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cli">
+
+```bash
+npx frakment add kbd
+```
+
+  </TabsContent>
+
+  <TabsContent value="manual">
+    <Steps className="mb-0 pt-2">
+      <Step>This component has no external dependencies.</Step>
+
+      <Step>Copy and paste the following code into your project.</Step>
+
+      <ComponentSource name="kbd" title="components/ui/kbd.tsx" />
+
+      <Step>Update the import paths to match your project setup.</Step>
+    </Steps>
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx title="kbd.tsx"
+import { Kbd, KbdGroup } from "@/components/ui/kbd";
+```
+
+```tsx title="kbd.tsx"
+<KbdGroup>
+  <Kbd>Ctrl</Kbd>
+  <Kbd>K</Kbd>
+</KbdGroup>
+```
+
+## Examples
+
+### Keyboard keys
+
+<ComponentPreview name="kbd-demo" title="kbd-demo.tsx" src="examples/kbd-demo.tsx">
+  <KbdDemo />
+</ComponentPreview>
+
+### Shortcut in text
+
+<ComponentPreview name="kbd-group" title="kbd-group.tsx" src="examples/kbd-group.tsx">
+  <KbdGroupExample />
+</ComponentPreview>
+
+### Button hint
+
+<ComponentPreview name="kbd-button" title="kbd-button.tsx" src="examples/kbd-button.tsx">
+  <KbdButton />
+</ComponentPreview>
+
+### Tooltip hint
+
+<ComponentPreview name="kbd-tooltip" title="kbd-tooltip.tsx" src="examples/kbd-tooltip.tsx">
+  <KbdTooltip />
+</ComponentPreview>
+
+### Input group hint
+
+<ComponentPreview name="input-group-kbd" title="input-group-kbd.tsx" src="examples/input-group-kbd.tsx">
+  <InputGroupKbd />
+</ComponentPreview>
+
+## Agent skill
+
+<ComponentAgentSkill name="kbd" />
+
+## API
+
+### Kbd
+
+`Kbd` renders a semantic `<kbd>` element and accepts native keyboard element props.
+
+### KbdGroup
+
+`KbdGroup` renders a semantic `<kbd>` container with inline spacing and accepts native keyboard element props.
+
+## Accessibility
+
+- Use text or symbols that clearly identify each key.
+- Kbd components are presentational and do not handle keyboard input.
+
+## Related Components
+
+- [Button](/docs/components/button) — displays an action
+- [Input Group](/docs/components/input-group) — composes controls with inline addons
+- [Tooltip](/docs/components/tooltip) — provides short contextual hints

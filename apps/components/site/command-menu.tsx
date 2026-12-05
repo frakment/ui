@@ -2,7 +2,9 @@
 
 import type { Root as PageTreeRoot } from "fumadocs-core/page-tree";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Kbd } from "@/components/site/kbd";
+import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -10,9 +12,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/components/site/command";
-import { Kbd } from "@/components/site/kbd";
-import { Button } from "@/components/ui/button";
+} from "@/components/ui/command";
 import {
   Dialog,
   DialogContent,
@@ -25,7 +25,6 @@ import { Separator } from "@/components/ui/separator";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { useFeedback } from "@/hooks/use-feedback";
 import { useIsMac } from "@/hooks/use-is-mac";
-import { useMutationObserver } from "@/hooks/use-mutation-observer";
 import { usePackageManager } from "@/hooks/use-package-manager";
 import { buildNavGroups } from "@/lib/docs";
 import { trackEvent } from "@/lib/events";
@@ -45,7 +44,7 @@ type DocUrlKind =
   | { kind: "page" };
 
 const groupHeadingCls =
-  "!p-0 [&_[cmdk-group-heading]]:scroll-mt-16 [&_[cmdk-group-heading]]:!p-3 [&_[cmdk-group-heading]]:!pb-1";
+  "!p-0 [&_[data-slot=command-group-heading]]:scroll-mt-16 [&_[data-slot=command-group-heading]]:!p-3 [&_[data-slot=command-group-heading]]:!pb-1";
 
 const parseDocPageUrl = (url: string): DocUrlKind => {
   const parts = url.split("/").filter(Boolean);
@@ -92,42 +91,17 @@ const DocPageLeadingIcon = ({ parsed }: { parsed: DocUrlKind }) => {
 };
 
 const CommandMenuItem = ({
-  children,
   className,
-  onHighlight,
   ...props
-}: React.ComponentProps<typeof CommandItem> & {
-  onHighlight?: () => void;
-  "data-selected"?: string;
-  "aria-selected"?: string;
-}) => {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useMutationObserver(ref, (mutations) => {
-    for (const mutation of mutations) {
-      if (
-        mutation.type === "attributes" &&
-        mutation.attributeName === "aria-selected" &&
-        ref.current?.getAttribute("aria-selected") === "true"
-      ) {
-        onHighlight?.();
-      }
-    }
-  });
-
-  return (
-    <CommandItem
-      className={cn(
-        "data-[selected=true]:border-input data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground h-9 rounded-md border border-transparent px-3! font-medium",
-        className
-      )}
-      ref={ref}
-      {...props}
-    >
-      {children}
-    </CommandItem>
-  );
-};
+}: React.ComponentProps<typeof CommandItem>) => (
+  <CommandItem
+    className={cn(
+      "data-[selected=true]:border-input data-[selected=true]:bg-muted data-[selected=true]:text-foreground h-9 rounded-md border border-transparent px-3! font-medium",
+      className
+    )}
+    {...props}
+  />
+);
 
 export const CommandMenu = ({
   blocks,
@@ -310,7 +284,7 @@ export const CommandMenu = ({
             ))}
             {blocks?.length ? (
               <CommandGroup
-                className="p-0! **:[[cmdk-group-heading]]:p-3!"
+                className="p-0! **:[data-slot=command-group-heading]:p-3!"
                 heading="Blocks"
               >
                 {blocks.map((block) => (

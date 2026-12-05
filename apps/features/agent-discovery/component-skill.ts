@@ -1,4 +1,4 @@
-import { SITE } from "@/config/site";
+import { publicSiteOrigin } from "@/config/site";
 
 const componentNamePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 
@@ -24,7 +24,7 @@ description: ${JSON.stringify(description)}
 
 Use this skill when working with the \`${name}\` component.
 
-Read the component documentation at ${SITE.URL}/docs/components/web/${name}.
+Read the component documentation at ${publicSiteOrigin}/docs/components/${name}.
 
 Inspect the source with the MCP \`view_component\` tool before proposing code, and keep examples and variants consistent with the documented API.
 

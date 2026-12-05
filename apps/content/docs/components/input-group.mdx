@@ -1,0 +1,309 @@
+---
+title: Input Group
+description: A composable input wrapper with inline addons, buttons, and text groups.
+---
+
+import { InputGroupDemo } from "@/examples/input-group-demo";
+import { InputGroupSearch } from "@/examples/input-group-search";
+import { InputGroupBlockEnd } from "@/examples/input-group-block-end";
+import { InputGroupBlockStart } from "@/examples/input-group-block-start";
+import { InputGroupTextareaDemo } from "@/examples/input-group-textarea";
+import { InputGroupKbd } from "@/examples/input-group-kbd";
+import { InputGroupDisabled } from "@/examples/input-group-disabled";
+import { InputGroupInvalid } from "@/examples/input-group-invalid";
+import { SearchIcon } from "lucide-react";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+
+
+<ComponentPreview name="input-group" title="input-group.tsx">
+  <InputGroupDemo />
+</ComponentPreview>
+
+Input Group wraps a single input or textarea and lets you compose inline addons — icons, text prefixes, and buttons — in a single bordered surface.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cli">
+
+```bash
+npx frakment add input-group
+```
+
+The CLI also installs the registry dependencies: `button`, `input`, and `textarea`.
+
+  </TabsContent>
+
+  <TabsContent value="manual">
+    <Steps className="mb-0 pt-2">
+      <Step>Install the following dependencies:</Step>
+
+      ```bash
+      npm install class-variance-authority
+      ```
+
+      <Step>Copy and paste the following code into your project.</Step>
+
+      <ComponentSource name="input-group" title="components/ui/input-group.tsx" />
+
+      <Step>Update the import paths to match your project setup.</Step>
+    </Steps>
+
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx title="input-group.tsx"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+} from "@/components/ui/input-group";
+```
+
+```tsx title="input-group.tsx"
+<InputGroup>
+  <InputGroupAddon>
+    <Search />
+  </InputGroupAddon>
+  <InputGroupInput placeholder="Search..." />
+</InputGroup>
+```
+
+## Composition
+
+```text
+InputGroup
+├── InputGroupInput
+├── InputGroupTextarea
+├── InputGroupAddon
+├── InputGroupButton
+└── InputGroupText
+```
+
+## Examples
+
+### Block end
+
+`align="block-end"` stacks content below the control and lets the group grow taller automatically.
+
+<ComponentPreview name="input-group-block-end" src="examples/input-group-block-end.tsx" title="input-group-block-end.tsx" previewClassName="h-auto py-8">
+  <InputGroupBlockEnd />
+</ComponentPreview>
+
+```tsx
+<InputGroup>
+  <InputGroupTextarea placeholder="Type a message" rows={2} />
+  <InputGroupAddon align="block-end" className="justify-end">
+    <InputGroupButton size="icon-sm" variant="default">
+      <ArrowUpIcon />
+    </InputGroupButton>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+### Block start
+
+`align="block-start"` stacks content above the control — useful for a compact inline label.
+
+<ComponentPreview name="input-group-block-start" src="examples/input-group-block-start.tsx" title="input-group-block-start.tsx" previewClassName="h-auto py-8">
+  <InputGroupBlockStart />
+</ComponentPreview>
+
+```tsx
+<InputGroup>
+  <InputGroupAddon align="block-start">
+    <InputGroupText>Subject</InputGroupText>
+  </InputGroupAddon>
+  <InputGroupInput placeholder="Enter a subject" />
+</InputGroup>
+```
+
+### Textarea
+
+Swap `InputGroupInput` for `InputGroupTextarea` to keep the same shell around a multi-line control.
+
+<ComponentPreview name="input-group-textarea" src="examples/input-group-textarea.tsx" title="input-group-textarea.tsx" previewClassName="h-auto py-8">
+  <InputGroupTextareaDemo />
+</ComponentPreview>
+
+```tsx
+<InputGroup>
+  <InputGroupAddon align="block-start">
+    <InputGroupText>Message</InputGroupText>
+  </InputGroupAddon>
+  <InputGroupTextarea placeholder="Write a reply..." rows={3} />
+</InputGroup>
+```
+
+### Keyboard hint
+
+Any element inside `InputGroupAddon` works, including the Frakment `Kbd` keycap component.
+
+<ComponentPreview name="input-group-kbd" src="examples/input-group-kbd.tsx" title="input-group-kbd.tsx">
+  <InputGroupKbd />
+</ComponentPreview>
+
+Install the `kbd` component separately to use the keyboard shortcut shown here.
+
+```tsx
+import { Kbd } from "@/components/ui/kbd";
+
+<InputGroup>
+  <InputGroupAddon>
+    <Search />
+  </InputGroupAddon>
+  <InputGroupInput placeholder="Search..." />
+  <InputGroupAddon align="inline-end">
+    <Kbd>⌘</Kbd>
+    <Kbd>K</Kbd>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+### Disabled
+
+Set `data-disabled="true"` on the group, or `disabled` on the control, to fade the inline text and make the controls non-interactive.
+
+<ComponentPreview name="input-group-disabled" src="examples/input-group-disabled.tsx" title="input-group-disabled.tsx">
+  <InputGroupDisabled />
+</ComponentPreview>
+
+```tsx
+<InputGroup data-disabled="true">
+  <InputGroupAddon>
+    <Search />
+  </InputGroupAddon>
+  <InputGroupInput placeholder="Disabled" disabled />
+</InputGroup>
+```
+
+### Invalid
+
+Set `aria-invalid` on the control to trigger the destructive border and ring on the group.
+
+<ComponentPreview name="input-group-invalid" src="examples/input-group-invalid.tsx" title="input-group-invalid.tsx">
+  <InputGroupInvalid />
+</ComponentPreview>
+
+```tsx
+<InputGroup>
+  <InputGroupAddon>
+    <Search />
+  </InputGroupAddon>
+  <InputGroupInput
+    placeholder="Invalid"
+    aria-invalid
+    defaultValue="Not found"
+  />
+</InputGroup>
+```
+
+## In Context
+
+### Search with icon
+
+<ComponentPreview name="input-group-search" src="examples/input-group-search.tsx" title="input-group-search.tsx">
+  <InputGroupSearch />
+</ComponentPreview>
+
+## Agent skill
+
+<ComponentAgentSkill name="input-group" />
+
+## API Reference
+
+### InputGroup
+
+Extends `React.ComponentProps<"div">`. Wraps a single input or textarea with the shared border, ring, and background shell.
+
+### InputGroupText
+
+Extends `React.ComponentProps<"span">`. Static text inside an addon.
+
+### InputGroupAddon
+
+<PropsTable
+  rows={[
+    {
+      name: "align",
+      type: '"inline-start" | "inline-end" | "block-start" | "block-end"',
+      defaultValue: '"inline-start"',
+      description: "Position of the addon inside the group.",
+    },
+  ]}
+/>
+
+### InputGroupButton
+
+Extends Frakment `Button`. Accepts all button props (`variant`, `size`, `disabled`, `href`, …). Additional compact sizes:
+
+<PropsTable
+  rows={[
+    {
+      name: "size xs",
+      type: '"xs"',
+      defaultValue: "",
+      description: "6×24px — default for InputGroupButton.",
+    },
+    {
+      name: "size icon-xs",
+      type: '"icon-xs"',
+      defaultValue: "",
+      description: "6×6px icon-only.",
+    },
+    {
+      name: "size icon-sm",
+      type: '"icon-sm"',
+      defaultValue: "",
+      description: "8×8px icon-only.",
+    },
+  ]}
+/>
+
+### InputGroupInput / InputGroupTextarea
+
+Extend standard `input` / `textarea` props. Borders, ring, and background are stripped so the group provides the visual shell.
+
+## CSS Variables
+
+| Variable | Default | Purpose |
+| :-- | :-- | :-- |
+| `--radius` | theme default | Corner radius of the wrapper |
+
+## Data Attributes
+
+| Attribute | Values |
+| :-- | :-- |
+| `data-slot` | `input-group`, `input-group-addon`, `input-group-button`, `input-group-text` |
+| `data-align` | `inline-start` \| `inline-end` \| `block-start` \| `block-end` |
+| `data-disabled` | `true` |
+
+## Accessibility
+
+- `InputGroup` wraps a single input or textarea. Do not nest multiple controls.
+- Addons are decorative; use `aria-label` on icon-only addons.
+- The focus ring applies to the group, not the inner input.
+
+## Best Practices
+
+- **One input per group.** Multiple inputs need multiple groups.
+- **Addons align end or start.** Never both around the input.
+- **Label the input inside.** Addons are not labels.
+- **Keep addons visual.** A button inside an addon is a full Button.
+
+## Related Components
+
+- [Input](/docs/components/input) — plain input
+- [Field](/docs/components/field) — label + description
+- [Button Group](/docs/components/button-group) — grouped buttons
+

@@ -1,0 +1,187 @@
+---
+title: Tabs
+description: A set of layered sections of content displayed one at a time.
+---
+
+import { TabsDemo } from "@/examples/tabs-demo";
+import { TabsVertical } from "@/examples/tabs-vertical";
+import { TabsDisabled } from "@/examples/tabs-disabled";
+import { TabsIcons } from "@/examples/tabs-icons";
+import { TabsDocs } from "@/examples/tabs-docs";
+
+
+<ComponentPreview name="tabs" title="tabs.tsx">
+  <TabsDemo />
+</ComponentPreview>
+
+Tabs organize related content into panels that switch in place. Only one panel is visible at a time, keeping dense interfaces compact.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+~~~bash
+npx frakment add tabs
+~~~
+
+</TabsContent>
+
+  <TabsContent value="manual">
+    <Steps className="mb-0 pt-2">
+      <Step>Copy and paste the following code into your project.</Step>
+
+      <ComponentSource name="tabs" title="components/ui/tabs.tsx" />
+
+      <Step>Update the import paths to match your project setup.</Step>
+    </Steps>
+
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+~~~tsx title="tabs.tsx"
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs";
+~~~
+
+~~~tsx title="tabs.tsx"
+<Tabs defaultValue="account">
+  <TabsList>
+    <TabsTrigger value="account">Account</TabsTrigger>
+    <TabsTrigger value="password">Password</TabsTrigger>
+  </TabsList>
+  <TabsContent value="account">Account settings.</TabsContent>
+  <TabsContent value="password">Password settings.</TabsContent>
+</Tabs>
+~~~
+
+## Composition
+
+```text
+Tabs
+├── TabsList
+│   └── TabsTrigger
+└── TabsContent
+```
+
+## Examples
+
+### Vertical
+
+Set `orientation="vertical"` to stack triggers beside the panel.
+
+<ComponentPreview name="tabs-vertical" title="tabs-vertical.tsx" src="examples/tabs-vertical.tsx">
+  <TabsVertical />
+</ComponentPreview>
+
+### Disabled
+
+Set `disabled` on a trigger to prevent selection.
+
+<ComponentPreview name="tabs-disabled" title="tabs-disabled.tsx" src="examples/tabs-disabled.tsx">
+  <TabsDisabled />
+</ComponentPreview>
+
+### With icons
+
+Triggers accept icons before the label. Icons size themselves via `[&_svg]:size-4`.
+
+<ComponentPreview name="tabs-icons" title="tabs-icons.tsx" src="examples/tabs-icons.tsx">
+  <TabsIcons />
+</ComponentPreview>
+
+## In Context
+
+### Docs tabs
+
+<ComponentPreview name="tabs-docs" title="tabs-docs.tsx" src="examples/tabs-docs.tsx">
+  <TabsDocs />
+</ComponentPreview>
+
+## Agent skill
+
+<ComponentAgentSkill name="tabs" />
+
+## API Reference
+
+### Tabs
+
+<PropsTable
+  rows={[
+    { name: "defaultValue", type: "string", description: "Value of the tab open on first render." },
+    { name: "value", type: "string", description: "Controlled value of the open tab." },
+    { name: "onValueChange", type: "function", description: "Called when the active tab changes." },
+    { name: "orientation", type: "horizontal | vertical", default: "horizontal", description: "Layout axis of the tab list." },
+  ]}
+/>
+
+### TabsList
+
+Accepts standard `div` props and forwards them to the tab list. The active trigger is marked with `aria-selected` and `data-state="active"`.
+
+### TabsTrigger
+
+<PropsTable
+  rows={[
+    { name: "value", type: "string", description: "Identifier matching the associated TabsContent." },
+    { name: "disabled", type: "boolean", default: "false", description: "Prevent the trigger from being selected." },
+  ]}
+/>
+
+## As Prop
+
+`TabsContent` accepts `as` to render a custom element. `TabsTrigger` renders a HTML `<button>` by default.
+
+## Controlled
+
+```tsx
+const [value, setValue] = React.useState("tab-1")
+<Tabs value={value} onValueChange={setValue}>{/* ... */}</Tabs>
+```
+
+## Keyboard
+
+| Key | Action |
+| :-- | :-- |
+| `←` / `→` | Move between triggers (horizontal) |
+| `↑` / `↓` | Move between triggers (vertical) |
+| `Home` / `End` | First / last trigger |
+| `Enter` / `Space` | Activate focused trigger |
+
+## Data Attributes
+
+| Attribute | Values |
+| :-- | :-- |
+| `data-slot` | `tabs`, `tabs-list`, `tabs-trigger`, `tabs-content` |
+| `data-state` | `active` \| `inactive` |
+| `data-orientation` | `horizontal` \| `vertical` |
+
+## Accessibility
+
+- Follows the WAI-ARIA tabs pattern.
+- Triggers expose `role="tab"` and `aria-selected`.
+- Keyboard: `ArrowLeft` and `ArrowRight` move between triggers.
+
+## Best Practices
+
+- **Keep tabs to three or four.** More tabs become a nav, not a tab list.
+- **Pick a default.** Empty tab groups confuse users about the current state.
+- **Do not nest tabs.** Nested tabs lose context; use a segmented control instead.
+- **Do not lazy-load the first tab.** The default tab should not flash.
+## Related Components
+
+- [Accordion](/docs/components/accordion) — stacked collapsible sections
+- [Breadcrumb](/docs/components/breadcrumb) — navigate between pages
+
+

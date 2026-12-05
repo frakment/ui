@@ -43,12 +43,9 @@ const createFixture = (rows: string) => {
       "}",
     ].join("\n")
   );
-  const docPath = path.join(
-    root,
-    "apps/content/docs/components/web/button.mdx"
-  );
+  const docPath = path.join(root, "apps/content/docs/components/button.mdx");
   write(
-    "apps/content/docs/components/web/button.mdx",
+    "apps/content/docs/components/button.mdx",
     `<PropsTable rows={${rows}} />`
   );
   return { docPath, root };

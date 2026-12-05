@@ -1,4 +1,5 @@
 export const fallbackSiteOrigin = "https://www.arrafi.dev/frakment" as const;
+export const publicSiteOrigin = process.env.SITE_URL || fallbackSiteOrigin;
 
 const getBaseUrl = () => {
   if (process.env.NODE_ENV !== "production") {
@@ -27,8 +28,8 @@ export const SITE = {
     TWITTER: "@arrafipd",
   },
   DESCRIPTION: {
-    LONG: "Composable and accessible UI primitives for React with motion built in, customizable styling and AI-ready tooling.",
-    SHORT: "Accessible UI components for React",
+    LONG: "Composable, accessible and customizable UI primitives with built-in motion.",
+    SHORT: "Composable UI primitives with motion",
   },
   KEYWORDS: [
     "Frakment",

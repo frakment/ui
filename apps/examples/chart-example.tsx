@@ -1,0 +1,29 @@
+"use client";
+
+import type { ChartConfig } from "@/components/ui/chart";
+import { Bar, BarChart, ChartContainer } from "@/components/ui/chart";
+
+const chartData = [
+  { desktop: 186, mobile: 80, month: "January" },
+  { desktop: 305, mobile: 200, month: "February" },
+  { desktop: 237, mobile: 120, month: "March" },
+  { desktop: 73, mobile: 190, month: "April" },
+  { desktop: 209, mobile: 130, month: "May" },
+  { desktop: 214, mobile: 140, month: "June" },
+];
+
+const chartConfig = {
+  desktop: { label: "Desktop", color: "#2563eb" },
+  mobile: { label: "Mobile", color: "#60a5fa" },
+} satisfies ChartConfig;
+
+export function ChartExample() {
+  return (
+    <ChartContainer className="min-h-50 w-full" config={chartConfig}>
+      <BarChart data={chartData}>
+        <Bar dataKey="desktop" fill="var(--color-desktop)" />
+        <Bar dataKey="mobile" fill="var(--color-mobile)" />
+      </BarChart>
+    </ChartContainer>
+  );
+}

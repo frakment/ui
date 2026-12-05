@@ -1,0 +1,180 @@
+---
+title: Drawer
+description: A swipeable panel that slides in from the edge of the screen.
+---
+
+import { DrawerDemo } from "@/examples/drawer-demo";
+import { DrawerDialogDemo } from "@/examples/drawer-dialog-demo";
+import { DrawerScrollableContent } from "@/examples/drawer-scrollable-content";
+import { DrawerWithSides } from "@/examples/drawer-with-sides";
+
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHandle,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
+
+<ComponentPreview name="drawer" title="drawer.tsx">
+  <DrawerDemo />
+</ComponentPreview>
+
+Drawer is a swipeable modal panel that supports four directions, scrollable content, and responsive layouts.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cli">
+
+~~~bash
+npx frakment add drawer
+~~~
+
+  </TabsContent>
+
+  <TabsContent value="manual">
+    <Steps className="mb-0 pt-2">
+      <Step>This component has no external dependencies.</Step>
+
+      <Step>Copy and paste the following code into your project.</Step>
+
+      <ComponentSource name="drawer" title="components/ui/drawer.tsx" />
+
+      <Step>Update the import paths to match your project setup.</Step>
+    </Steps>
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+~~~tsx title="drawer.tsx"
+import {
+  Drawer, DrawerClose, DrawerContent, DrawerDescription,
+  DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger,
+} from "@/components/ui/drawer";
+~~~
+
+~~~tsx
+<Drawer motion="700ms ease-out">
+  <DrawerTrigger asChild>
+    <Button variant="outline">Open drawer</Button>
+  </DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Move Goal</DrawerTitle>
+      <DrawerDescription>Set your daily activity goal.</DrawerDescription>
+    </DrawerHeader>
+    <DrawerFooter>
+      <Button>Submit</Button>
+      <DrawerClose asChild>
+        <Button variant="outline">Cancel</Button>
+      </DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+~~~
+
+## Composition
+
+`DrawerContent` renders the backdrop and swipe handle automatically.
+
+```text
+Drawer
+├── DrawerTrigger
+└── DrawerContent
+    ├── DrawerHandle
+    ├── DrawerHeader
+    │   ├── DrawerTitle
+    │   └── DrawerDescription
+    ├── Content
+    └── DrawerFooter
+        └── DrawerClose
+```
+
+## Animation
+
+The `motion` prop accepts Frakment Motion duration and CSS easing values, such as `motion="700ms ease-out"`.
+
+The default transition lasts 500 milliseconds, and the same `motion` value controls the panel and backdrop.
+
+Pass `motion="off"` to disable animation, and the user's reduced-motion preference always disables it.
+
+## Examples
+
+### Scrollable content
+
+<ComponentPreview name="drawer-scrollable-content" title="drawer-scrollable-content.tsx" src="examples/drawer-scrollable-content.tsx">
+  <DrawerScrollableContent />
+</ComponentPreview>
+
+### Directions
+
+Choose `top`, `right`, `bottom`, or `left` with the `direction` prop.
+
+<ComponentPreview name="drawer-with-sides" title="drawer-with-sides.tsx" src="examples/drawer-with-sides.tsx">
+  <DrawerWithSides />
+</ComponentPreview>
+
+### Responsive dialog
+
+Use the drawer on small screens and a dialog on larger screens.
+
+<ComponentPreview name="drawer-dialog-demo" title="drawer-dialog-demo.tsx" src="examples/drawer-dialog-demo.tsx">
+  <DrawerDialogDemo />
+</ComponentPreview>
+
+## Agent skill
+
+<ComponentAgentSkill name="drawer" />
+
+## API Reference
+
+### Drawer
+
+`Drawer` accepts `direction`, `open`, `defaultOpen`, `onOpenChange`, and `motion` props.
+
+| Prop | Type | Default | Description |
+| :-- | :-- | :-- | :-- |
+| `direction` | `"top" \| "right" \| "bottom" \| "left"` | `"bottom"` | Sets the edge from which the panel enters. |
+| `open` | `boolean` | — | Controls whether the drawer is open. |
+| `defaultOpen` | `boolean` | `false` | Sets the initial open state for an uncontrolled drawer. |
+| `onOpenChange` | `(open: boolean) => void` | — | Runs when the drawer requests an open-state change. |
+| `motion` | `string` | `"500ms"` | Sets the Frakment Motion duration and easing; pass `"off"` to disable transitions. |
+
+### DrawerContent
+
+`DrawerContent` accepts native div props and an optional `direction` that overrides the direction set on `Drawer`.
+
+The built-in swipe handle closes the panel when swiped toward its edge.
+
+### Drawer parts
+
+`DrawerTrigger` and `DrawerClose` accept native button props plus `as`, `asChild`, and `ref`.
+
+`DrawerOverlay` accepts native div props and is rendered automatically by `DrawerContent`.
+
+`DrawerHandle`, `DrawerHeader`, and `DrawerFooter` accept native div props, while `DrawerTitle` and `DrawerDescription` accept native heading and paragraph props.
+
+`DrawerPortal` renders its children in place; `DrawerContent` creates the portal for the drawer panel.
+
+## Accessibility
+
+- The drawer uses dialog semantics and associates its title and description with the dialog.
+- Focus stays within the drawer while it is open, and Escape dismisses it.
+- Clicking the backdrop closes the drawer.
+- Provide a `DrawerTitle` and use `DrawerClose` for clear dismissal controls.
+
+## Related Components
+
+- [Dialog](/docs/components/dialog) — centered modal window
+- [Sheet](/docs/components/sheet) — modal panel without swipe gestures

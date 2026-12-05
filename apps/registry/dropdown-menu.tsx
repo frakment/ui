@@ -797,7 +797,7 @@ function DropdownMenuContent({
         tabIndex={-1}
         {...props}
         className={cn(
-          "bg-popover text-popover-foreground z-50 min-w-[8rem] overflow-y-auto rounded-md border p-1 shadow-md outline-none",
+          "bg-popover text-popover-foreground z-50 min-w-32 overflow-y-auto rounded-md border p-1 shadow-md outline-none",
           className
         )}
         onKeyDown={handleContentKeyDown}
@@ -910,7 +910,7 @@ function DropdownMenuItem({
       tabIndex={disabled ? -1 : 0}
       {...props}
       className={cn(
-        "focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive relative flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4",
+        "focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive relative flex cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-inset:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=size-])]:size-4",
         className
       )}
       onBlur={() => setFocused(false)}
@@ -1113,7 +1113,7 @@ function DropdownMenuSubTrigger({
       aria-expanded={sub.open}
       aria-haspopup="menu"
       className={cn(
-        "focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground flex cursor-pointer items-center rounded-sm px-2 py-1.5 text-sm outline-none select-none data-[inset]:pl-8",
+        "focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground flex cursor-pointer items-center rounded-sm px-2 py-1.5 text-sm outline-none select-none data-inset:pl-8",
         className
       )}
       data-disabled={disabled ? "" : undefined}
@@ -1228,7 +1228,7 @@ function DropdownMenuSubContent({
       <div
         aria-labelledby={sub.triggerId}
         className={cn(
-          "bg-popover text-popover-foreground z-50 min-w-[8rem] overflow-hidden rounded-md border p-1 shadow-lg outline-none",
+          "bg-popover text-popover-foreground z-50 min-w-32 overflow-hidden rounded-md border p-1 shadow-lg outline-none",
           className
         )}
         data-slot="dropdown-menu-sub-content"
@@ -1258,8 +1258,9 @@ function DropdownMenuSubContent({
 }
 
 export interface DropdownMenuCheckboxItemProps
-  extends Omit<DropdownMenuItemProps, "variant"> {
+  extends Omit<DropdownMenuItemProps, "className" | "variant"> {
   checked?: boolean | "indeterminate";
+  className?: string;
   onCheckedChange?: (checked: boolean) => void;
 }
 
@@ -1274,6 +1275,7 @@ function DropdownMenuCheckboxItem({
     <DropdownMenuItem
       {...props}
       aria-checked={isIndeterminate ? "mixed" : checked}
+      className={cn("pl-8", props.className)}
       data-state={
         isIndeterminate ? "indeterminate" : checked ? "checked" : "unchecked"
       }
@@ -1287,7 +1289,18 @@ function DropdownMenuCheckboxItem({
     >
       <span className="pointer-events-none absolute left-2 flex size-3.5 items-center justify-center">
         {checked === true && (
-          <span className="bg-foreground block size-2 rounded-sm" />
+          <svg
+            aria-hidden="true"
+            className="size-3.5"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+            viewBox="0 0 24 24"
+          >
+            <path d="m5 12 4 4L19 6" />
+          </svg>
         )}
         {isIndeterminate && (
           <span className="bg-foreground block h-0.5 w-2 rounded-sm" />

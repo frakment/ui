@@ -69,8 +69,8 @@ export const docsContentRoute = `${ROUTES.llmsMd}${ROUTES.DOCS}`;
 export const docsImageRoute = `${ROUTES.OG}${ROUTES.DOCS}`;
 
 export const pagesNew: ReadonlySet<string> = new Set([
-  "/docs/composites/login-form",
-  "/docs/composites/signup-form",
+  "/docs/blocks/login-form",
+  "/docs/blocks/signup-form",
 ]);
 
 export interface NavItem {
@@ -96,12 +96,9 @@ export function buildNavGroups(tree: PageTreeRoot): NavGroup[] {
     }
     const pages = (
       isComponentsFolder(item)
-        ? getAllPagesFromFolder(item)
-            .filter((p) => p.url !== ROUTES.docsComponents)
-            .map((p) => ({
-              ...p,
-              url: p.url.replace("/docs/components/web/", "/docs/components/"),
-            }))
+        ? getAllPagesFromFolder(item).filter(
+            (p) => p.url !== ROUTES.docsComponents
+          )
         : getPagesFromFolder(item)
     )
       .map((p) => ({

@@ -6,6 +6,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
+import { Kbd } from "@/components/ui/kbd";
 
 export function InputGroupKbd() {
   return (
@@ -16,7 +17,8 @@ export function InputGroupKbd() {
         </InputGroupAddon>
         <InputGroupInput placeholder="Search..." />
         <InputGroupAddon align="inline-end">
-          <kbd>Ctrl K</kbd>
+          <Kbd>⌘</Kbd>
+          <Kbd>K</Kbd>
         </InputGroupAddon>
       </InputGroup>
     </div>

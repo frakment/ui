@@ -2,7 +2,7 @@
 
 # Frakment
 
-Composable and accessible UI primitives for React with motion built in, customizable styling and AI-ready tooling.
+Composable, accessible and customizable UI primitives for React with motion built in.
 
 </div>
 
@@ -13,7 +13,7 @@ npx frakment@latest init
 npx frakment@latest add button
 ```
 
-- **43 registry entries** across primitives, AI elements, composites, and utilities
+- **46 registry entries** across primitives, AI elements, blocks, and utilities
 - **Accessibility checks** — selected web components have axe tests and focused keyboard/ARIA interaction tests
 - **Configurable web transitions** — supported components expose CSS motion controls
 

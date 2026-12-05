@@ -1,0 +1,170 @@
+---
+title: "Hover Card"
+description: "Displays rich content in a portal when hovering over a trigger."
+---
+
+import { HoverCardDemo } from "@/examples/hover-card-demo";
+import { HoverCardSides } from "@/examples/hover-card-sides";
+import { HoverCardAvatar } from "@/examples/hover-card-avatar";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
+
+<ComponentPreview name="hover-card" title="hover-card-demo.tsx">
+  <HoverCardDemo />
+</ComponentPreview>
+
+Hover Card shows rich content when the user hovers over a trigger. It opens after a short delay, stays open while the pointer is over the card, and closes on mouse leave. Hovering also works on keyboard focus.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx frakment add hover-card
+```
+
+</TabsContent>
+
+  <TabsContent value="manual">
+    <Steps className="mb-0 pt-2">
+      <Step>Copy and paste the following code into your project.</Step>
+
+      <ComponentSource name="hover-card" title="components/ui/hover-card.tsx" />
+
+      <Step>Update the import paths to match your project setup.</Step>
+    </Steps>
+
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx title="hover-card.tsx"
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/components/ui/hover-card";
+
+<HoverCard>
+  <HoverCardTrigger as={Button} variant="link">Hover Here</HoverCardTrigger>
+  <HoverCardContent>
+    Rich content goes here.
+  </HoverCardContent>
+</HoverCard>
+```
+
+## Sides
+
+Set `side` on `HoverCardContent` to control placement.
+
+<ComponentPreview name="hover-card-sides" title="hover-card-sides.tsx" src="examples/hover-card-sides.tsx">
+  <HoverCardSides />
+</ComponentPreview>
+
+## Delay
+
+Pass `openDelay` and `closeDelay` to `HoverCard` to tune the timing. Defaults are 700ms open, 300ms close.
+
+```tsx
+<HoverCard openDelay={100} closeDelay={100}>
+  <HoverCardTrigger as={Button}>Trigger</HoverCardTrigger>
+  <HoverCardContent>...</HoverCardContent>
+</HoverCard>
+```
+
+## In Context
+
+### Avatar preview
+
+<ComponentPreview name="hover-card-avatar" title="hover-card-avatar.tsx" src="examples/hover-card-avatar.tsx">
+  <HoverCardAvatar />
+</ComponentPreview>
+
+## Agent skill
+
+<ComponentAgentSkill name="hover-card" />
+
+## API Reference
+
+### HoverCard
+
+Controls the open state and the delays before opening and closing.
+
+<PropsTable
+  rows={[
+    { name: "open", type: "boolean", description: "Controlled open state." },
+    { name: "defaultOpen", type: "boolean", default: "false", description: "Uncontrolled initial state." },
+    { name: "onOpenChange", type: "(open: boolean) => void", description: "Fires when the card opens or closes." },
+    { name: "openDelay", type: "number", default: "700", description: "Milliseconds before opening on hover." },
+    { name: "closeDelay", type: "number", default: "300", description: "Milliseconds before closing." },
+  ]}
+/>
+
+### HoverCardTrigger
+
+Opens the card on hover or focus. Use `as` to render a Button, Link, or another focusable element.
+
+### HoverCardContent
+
+Renders the card content in a portal and positions it relative to the trigger.
+
+<PropsTable
+  rows={[
+    { name: "side", type: '"top" | "right" | "bottom" | "left"', default: '"bottom"', description: "Placement relative to the trigger." },
+    { name: "align", type: '"start" | "center" | "end"', default: '"center"', description: "Alignment along the chosen side." },
+    { name: "sideOffset", type: "number", default: "4", description: "Gap in pixels between trigger and card." },
+  ]}
+/>
+
+## Controlled
+
+```tsx
+const [open, setOpen] = React.useState(false)
+<HoverCard open={open} onOpenChange={setOpen}>{/* ... */}</HoverCard>
+```
+
+## Data Attributes
+
+| Attribute | Values |
+| :-- | :-- |
+| `data-slot` | `hover-card-trigger`, `hover-card-content` |
+| `data-state` | `open` \| `closed` |
+| `data-side` | `top` \| `right` \| `bottom` \| `left` |
+| `data-align` | `start` \| `center` \| `end` |
+
+## Accessibility
+
+- When open, the trigger references the content with `aria-describedby`, and the content has `role="tooltip"`.
+- Hover Card is pointer-driven. Do not put interactive content inside it, use Dialog, Popover, or Dropdown Menu for that.
+- Hover Card also opens on keyboard focus. Make sure the trigger is a focusable element such as `<button>` or `<a>`.
+- Provide a visible text label on the trigger so keyboard and screen reader users understand what it does.
+
+## Motion
+
+The content fades and scales over 100ms. The transition is disabled when `prefers-reduced-motion: reduce` is enabled.
+
+## Composition
+
+```text
+HoverCard
+├── HoverCardTrigger
+└── HoverCardContent
+```
+
+## Best Practices
+
+- **Keep content short.** Two or three lines.
+- **Do not put interactive content inside.** Hover Card is pointer-driven.
+- **Use for preview, not action.** Show metadata, not forms.
+- **Add a visible trigger label.** Screen readers rely on trigger text.
+## Related Components
+
+- [Tooltip](/docs/components/tooltip) — short text hint
+- [Popover](/docs/components/hover-card) — click-triggered
+

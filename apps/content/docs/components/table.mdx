@@ -1,0 +1,155 @@
+---
+title: Table
+description: Semantic table primitives for responsive data, summaries, and row actions.
+---
+
+import { TableActionsDemo } from "@/examples/table-actions-demo";
+import { TableDemo } from "@/examples/table-demo";
+import { TableFooterDemo } from "@/examples/table-footer-demo";
+
+<ComponentPreview name="table-demo" title="table-demo.tsx" src="examples/table-demo.tsx">
+  <TableDemo />
+</ComponentPreview>
+
+Table provides native table elements with consistent Frakment styling and a horizontally scrollable container for narrow layouts.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cli">
+
+```bash
+npx frakment add table
+```
+
+  </TabsContent>
+
+  <TabsContent value="manual">
+    <Steps className="mb-0 pt-2">
+      <Step>Copy and paste the following code into your project.</Step>
+
+      <ComponentSource name="table" title="components/ui/table.tsx" />
+
+      <Step>Update the import paths to match your project setup.</Step>
+    </Steps>
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx title="table.tsx"
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+```
+
+```tsx
+<Table>
+  <TableCaption>Recent invoices</TableCaption>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Invoice</TableHead>
+      <TableHead className="text-right">Amount</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>INV-1001</TableCell>
+      <TableCell className="text-right">$250.00</TableCell>
+    </TableRow>
+  </TableBody>
+  <TableFooter>
+    <TableRow>
+      <TableCell>Total</TableCell>
+      <TableCell className="text-right">$250.00</TableCell>
+    </TableRow>
+  </TableFooter>
+</Table>
+```
+
+## Examples
+
+### Footer
+
+<ComponentPreview name="table-footer-demo" title="table-footer-demo.tsx" src="examples/table-footer-demo.tsx">
+  <TableFooterDemo />
+</ComponentPreview>
+
+TableFooter groups summary rows after the body, and the example calculates the total for the three displayed invoices.
+
+### Row actions
+
+<ComponentPreview name="table-actions-demo" title="table-actions-demo.tsx" src="examples/table-actions-demo.tsx">
+  <TableActionsDemo />
+</ComponentPreview>
+
+Dropdown menus can be composed inside a table cell for row-level actions.
+
+The row-actions example also uses Button and Dropdown Menu, which can be installed separately with `npx frakment add button` and `npx frakment add dropdown-menu`.
+
+## Agent skill
+
+<ComponentAgentSkill name="table" />
+
+## API Reference
+
+| Component | Element | Default styling and behavior |
+|---|---|---|
+| `Table` | `table` | Adds full-width table typography inside a horizontally scrollable wrapper. |
+| `TableHeader` | `thead` | Adds a bottom border to each header row. |
+| `TableBody` | `tbody` | Removes the bottom border from the final body row. |
+| `TableFooter` | `tfoot` | Adds a muted background, top border, and medium-weight text. |
+| `TableRow` | `tr` | Adds a bottom border, hover background, and selected-state background for `data-state="selected"`. |
+| `TableHead` | `th` | Adds header typography, left alignment, and non-wrapping text by default. |
+| `TableCell` | `td` | Adds cell padding, vertical alignment, and non-wrapping text. |
+| `TableCaption` | `caption` | Adds muted text and spacing, with bottom caption placement by default. |
+
+Every part forwards the native HTML attributes for its element, including `id`, `aria-*`, `data-*`, `scope`, and `className`.
+
+The `Table` component applies `className` to the native `<table>` element, while its scroll wrapper uses the `table-container` data slot.
+
+`TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, and `TableCaption` apply `className` to their corresponding native elements.
+
+Use `text-right` or `text-center` on a header or cell to align numeric or centered content.
+
+`TableRow` can receive `data-state="selected"` to apply its selected background without adding a custom prop.
+
+## Composition
+
+Use `TableHeader` for column headings, `TableBody` for data rows, and `TableFooter` for summary rows.
+
+Place `TableCaption` directly inside `Table` before the table sections, and it remains a native `<caption>` element.
+
+## Styling hooks
+
+| Element | `data-slot` |
+|---|---|
+| Scroll wrapper | `table-container` |
+| `table` | `table` |
+| `thead` | `table-header` |
+| `tbody` | `table-body` |
+| `tfoot` | `table-footer` |
+| `tr` | `table-row` |
+| `th` | `table-head` |
+| `td` | `table-cell` |
+| `caption` | `table-caption` |
+
+## Accessibility
+
+Table preserves native table sections and header cells rather than replacing them with generic elements.
+
+Add a `TableCaption` to provide a visible description and accessible name, or pass `aria-label` to the native table when a visible caption is not appropriate.
+
+Use `scope="col"` or `scope="row"` on `TableHead` when the header relationship needs to be explicit.

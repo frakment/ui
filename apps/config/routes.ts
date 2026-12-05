@@ -13,7 +13,7 @@ export const ROUTES = {
   docsChangelog: "/docs/changelog",
   docsComponents: "/docs/components",
   docsComponentsJson: "/docs/getting-started/components-json",
-  docsComposites: "/docs/composites",
+  docsBlocks: "/docs/blocks",
   docsDarkMode: "/docs/guides/dark-mode",
   docsFaq: "/docs/resources/faq",
   docsGettingStarted: "/docs/getting-started",

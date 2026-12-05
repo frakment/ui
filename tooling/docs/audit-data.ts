@@ -105,7 +105,9 @@ const collectDocRoutes = (docsRoot: string): Set<string> => {
 
 const normalizeDocLink = (url: string): string => {
   const pathname = url.split(/[?#]/u, 1)[0] || "/docs";
-  return pathname.length > 1 ? pathname.replace(/\/+$/u, "") : pathname;
+  const normalized =
+    pathname.length > 1 ? pathname.replace(/\/+$/u, "") : pathname;
+  return normalized.replace(/^\/docs\/components\/web\//u, "/docs/components/");
 };
 
 const findDocLinkTargets = (content: string): string[] => {
@@ -126,7 +128,7 @@ const checkRegistryDocs = (
   registryNames: Set<string>,
   issues: AuditIssue[]
 ) => {
-  const docsDirectory = path.join(docsRoot, "components", "web");
+  const docsDirectory = path.join(docsRoot, "components");
   for (const name of registryNames) {
     const pagePath = path.join(docsDirectory, `${name}.mdx`);
     const utilityPage = fs.existsSync(
@@ -136,7 +138,7 @@ const checkRegistryDocs = (
       issues.push({
         code: "missing-component-doc",
         file: relativeFile(repoRootPath, pagePath),
-        message: `Registry component "${name}" has no web docs page.`,
+        message: `Registry component "${name}" has no component docs page.`,
       });
     }
   }

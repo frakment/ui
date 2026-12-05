@@ -1,0 +1,90 @@
+---
+title: Aspect Ratio
+description: Maintains a fixed width-to-height ratio for its content.
+---
+
+import { AspectRatioDemo } from "@/examples/aspect-ratio-demo";
+import { AspectRatioPortrait } from "@/examples/aspect-ratio-portrait";
+import { AspectRatioSquare } from "@/examples/aspect-ratio-square";
+
+<ComponentPreview name="aspect-ratio" title="aspect-ratio.tsx">
+  <AspectRatioDemo />
+</ComponentPreview>
+
+AspectRatio maintains a CSS width-to-height ratio as its container resizes and accepts standard `div` attributes.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cli">
+
+```bash
+npx frakment add aspect-ratio
+```
+
+  </TabsContent>
+
+  <TabsContent value="manual">
+    <Steps className="mb-0 pt-2">
+      <Step>Copy and paste the following code into your project.</Step>
+
+      <ComponentSource name="aspect-ratio" title="components/ui/aspect-ratio.tsx" />
+
+      <Step>Update the import paths to match your project setup.</Step>
+    </Steps>
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx title="aspect-ratio.tsx"
+import { AspectRatio } from "@/components/ui/aspect-ratio";
+```
+
+```tsx title="aspect-ratio.tsx"
+<AspectRatio className="rounded-lg bg-muted" ratio="16 / 9">
+  <div className="grid size-full place-items-center">16:9 content</div>
+</AspectRatio>
+```
+
+The wrapper determines its height from its rendered width and the `ratio` value, and media children can use `size-full object-cover` when they should fill and crop to the wrapper.
+
+## Square
+
+<ComponentPreview name="aspect-ratio-square" title="aspect-ratio-square.tsx" src="examples/aspect-ratio-square.tsx">
+  <AspectRatioSquare />
+</ComponentPreview>
+
+Set `ratio="1 / 1"` to keep the content square, or omit `ratio` because square is the default.
+
+## Portrait
+
+<ComponentPreview name="aspect-ratio-portrait" title="aspect-ratio-portrait.tsx" src="examples/aspect-ratio-portrait.tsx">
+  <AspectRatioPortrait />
+</ComponentPreview>
+
+Use any valid CSS `aspect-ratio` value, such as `ratio="9 / 16"` for portrait content.
+
+## Agent skill
+
+<ComponentAgentSkill name="aspect-ratio" />
+
+## API Reference
+
+### AspectRatio
+
+<PropsTable
+  rows={[
+    { name: "ratio", type: "string", default: "1 / 1", description: "Valid CSS aspect-ratio value that determines the container's width-to-height ratio." },
+    { name: "className", type: "string", description: "Additional classes for the ratio container." },
+    { name: "style", type: "React.CSSProperties", description: "Additional inline styles; `ratio` takes precedence over `style.aspectRatio`." },
+    { name: "children", type: "React.ReactNode", description: "Content rendered inside the ratio container." },
+  ]}
+/>
+
+`AspectRatio` also accepts all standard `div` attributes, including accessibility attributes, event handlers, and `data-*` attributes.

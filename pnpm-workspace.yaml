@@ -9,5 +9,6 @@ allowBuilds:
 overrides:
   deepmerge: "npm:@stackline/deepmerge@^1.1.0"
   esbuild: "^0.28.1"
+  fumadocs-core: "16.19.4"
   minimatch: "^11.0.1"
   "textlint>glob": "14.0.6"

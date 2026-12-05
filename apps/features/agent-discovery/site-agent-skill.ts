@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 
 import { ROUTES } from "@/config/routes";
-import { SITE } from "@/config/site";
+import { publicSiteOrigin, SITE } from "@/config/site";
 
 export const siteAgentSkillMd = `# ${SITE.NAME}
 
@@ -15,10 +15,10 @@ Frakment provides editable component source for React 19 and Tailwind CSS v4 pro
 
 ## Registry
 
-- Base URL: ${SITE.URL}
-- Web component index: ${SITE.URL}/r/index.json
-- Web component JSON: ${SITE.URL}/r/{name}.json
-- Docs: ${SITE.URL}${ROUTES.DOCS}
+- Base URL: ${publicSiteOrigin}
+- Web component index: ${publicSiteOrigin}/r/index.json
+- Web component JSON: ${publicSiteOrigin}/r/{name}.json
+- Docs: ${publicSiteOrigin}${ROUTES.DOCS}
 
 The CLI requires Node.js 22.22.2 or newer.
 
@@ -49,8 +49,8 @@ Available tools: \`list_components\`, \`view_component\`, \`search_components\`,
 
 ## Skills
 
-- Site skill: ${SITE.URL}/.well-known/agent-skills/site-skill.md
-- \`frakment-usage\`: ${SITE.URL}/skills/frakment-usage/SKILL.md
+- Site skill: ${publicSiteOrigin}/.well-known/agent-skills/site-skill.md
+- \`frakment-usage\`: ${publicSiteOrigin}/skills/frakment-usage/SKILL.md
 `;
 
 export const siteAgentSkillDigest = (): string => {

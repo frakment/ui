@@ -1,0 +1,288 @@
+---
+title: Toggle Group
+description: A set of grouped toggle buttons.
+---
+
+import { ToggleGroupDemo } from "@/examples/toggle-group-demo";
+import { ToggleGroupOutline } from "@/examples/toggle-group-outline";
+import { ToggleGroupSizes } from "@/examples/toggle-group-sizes";
+import { ToggleGroupSpacing } from "@/examples/toggle-group-spacing";
+import { ToggleGroupVertical } from "@/examples/toggle-group-vertical";
+import { ToggleGroupDisabled } from "@/examples/toggle-group-disabled";
+import { ToggleGroupFontWeightSelector } from "@/examples/toggle-group-font-weight";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { ToggleGroupFormatting } from "@/examples/toggle-group-formatting";
+
+<ComponentPreview name="toggle-group" title="toggle-group.tsx">
+  <ToggleGroupDemo />
+</ComponentPreview>
+
+Toggle Group is a set of two-state toggle buttons rendered as HTML `<button>` elements. It supports `outline` and `default` variants, multiple selection, `sm` / `default` / `lg` sizes, `spacing`, and both horizontal and vertical orientation.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cli">
+
+```bash
+npx frakment add toggle-group
+```
+
+The CLI also installs the registry dependency: `toggle`.
+
+  </TabsContent>
+
+  <TabsContent value="manual">
+    <Steps className="mb-0 pt-2">
+      <Step>Install the following dependencies:</Step>
+
+      ```bash
+      npm install class-variance-authority
+      ```
+
+      <Step>Copy and paste the following code into your project.</Step>
+
+      <ComponentSource name="toggle-group" title="components/ui/toggle-group.tsx" />
+
+      <Step>Update the import paths to match your project setup.</Step>
+    </Steps>
+
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx title="toggle-group.tsx"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+```
+
+```tsx
+<ToggleGroup type="multiple" variant="outline">
+  <ToggleGroupItem value="bold" aria-label="Toggle bold">
+    <Bold />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="italic" aria-label="Toggle italic">
+    <Italic />
+  </ToggleGroupItem>
+</ToggleGroup>
+```
+
+## Composition
+
+```text
+ToggleGroup
+└── ToggleGroupItem
+```
+
+## Examples
+
+### Outline
+
+`variant="outline"` for bordered items with a shared rounded container.
+
+<ComponentPreview name="toggle-group-outline" title="toggle-group-outline.tsx" src="examples/toggle-group-outline.tsx">
+  <ToggleGroupOutline />
+</ComponentPreview>
+
+```tsx
+<ToggleGroup variant="outline" defaultValue={["all"]}>
+  <ToggleGroupItem value="all">All</ToggleGroupItem>
+  <ToggleGroupItem value="missed">Missed</ToggleGroupItem>
+</ToggleGroup>
+```
+
+### Sizes
+
+`size` accepts `sm`, `default`, and `lg`.
+
+<ComponentPreview name="toggle-group-sizes" title="toggle-group-sizes.tsx" src="examples/toggle-group-sizes.tsx">
+  <ToggleGroupSizes />
+</ComponentPreview>
+
+```tsx
+<ToggleGroup size="sm" variant="outline">...</ToggleGroup>
+<ToggleGroup variant="outline">...</ToggleGroup>
+```
+
+### Spacing
+
+`spacing` accepts a Tailwind spacing scale value (e.g. `2`) to separate items instead of merging them.
+
+<ComponentPreview name="toggle-group-spacing" title="toggle-group-spacing.tsx" src="examples/toggle-group-spacing.tsx">
+  <ToggleGroupSpacing />
+</ComponentPreview>
+
+```tsx
+<ToggleGroup size="sm" variant="outline" spacing={2}>
+  ...
+</ToggleGroup>
+```
+
+### Vertical
+
+`orientation="vertical"` stacks items in a column — useful for toolbar-like selectors.
+
+<ComponentPreview name="toggle-group-vertical" title="toggle-group-vertical.tsx" src="examples/toggle-group-vertical.tsx">
+  <ToggleGroupVertical />
+</ComponentPreview>
+
+```tsx
+<ToggleGroup type="multiple" orientation="vertical" spacing={1}>
+  ...
+</ToggleGroup>
+```
+
+### Disabled
+
+Pass `disabled` on the group to lock every item.
+
+<ComponentPreview name="toggle-group-disabled" title="toggle-group-disabled.tsx" src="examples/toggle-group-disabled.tsx">
+  <ToggleGroupDisabled />
+</ComponentPreview>
+
+```tsx
+<ToggleGroup disabled>...</ToggleGroup>
+```
+
+### Font weight selector
+
+Compose `ToggleGroup` with `Field` for a labeled, controlled selector — `value` / `onValueChange` accept a string array.
+
+<ComponentPreview name="toggle-group-font-weight" title="toggle-group-font-weight.tsx" src="examples/toggle-group-font-weight.tsx" previewClassName="h-auto py-8">
+  <ToggleGroupFontWeightSelector />
+</ComponentPreview>
+
+```tsx
+<Field>
+  <FieldLabel>Font Weight</FieldLabel>
+  <ToggleGroup value={[fontWeight]} onValueChange={(v) => setFontWeight(v[0])}>
+    ...
+  </ToggleGroup>
+  <FieldDescription>Use font-{fontWeight} to set the weight.</FieldDescription>
+</Field>
+```
+
+## In Context
+
+### Text formatting
+
+<ComponentPreview name="toggle-group-formatting" title="toggle-group-formatting.tsx" src="examples/toggle-group-formatting.tsx">
+  <ToggleGroupFormatting />
+</ComponentPreview>
+
+## Agent skill
+
+<ComponentAgentSkill name="toggle-group" />
+
+## API Reference
+
+All parts extend `React.ComponentProps<"div">` / `React.ComponentProps<"button">`.
+
+### ToggleGroup
+
+<PropsTable
+  rows={[
+    {
+      name: "variant",
+      type: '"default" | "outline"',
+      defaultValue: '"default"',
+      description: "Visual style.",
+    },
+    {
+      name: "size",
+      type: '"sm" | "default" | "lg"',
+      defaultValue: '"default"',
+      description: "Item size.",
+    },
+    {
+      name: "spacing",
+      type: "number",
+      defaultValue: "0",
+      description: "Gap between items (Tailwind spacing scale).",
+    },
+    {
+      name: "orientation",
+      type: '"horizontal" | "vertical"',
+      defaultValue: '"horizontal"',
+      description: "Layout direction.",
+    },
+    {
+      name: "type",
+      type: '"single" | "multiple"',
+      defaultValue: '"single"',
+      description: "Single-selection or multi-selection mode.",
+    },
+    {
+      name: "value",
+      type: "string | string[]",
+      description: "Controlled selection. String in single mode, array in multiple mode.",
+    },
+    {
+      name: "defaultValue",
+      type: "string | string[]",
+      description: "Initial selection when uncontrolled.",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string | string[]) => void",
+      description: "Called when the selection changes.",
+    },
+  ]}
+/>
+
+### ToggleGroupItem
+
+Requires `value` and an accessible `aria-label`.
+
+## Controlled
+
+```tsx
+const [value, setValue] = React.useState(["bold"])
+<ToggleGroup type="multiple" value={value} onValueChange={setValue}>{/* ... */}</ToggleGroup>
+```
+
+## Keyboard
+
+| Key | Action |
+| :-- | :-- |
+| `Tab` | Move focus to the group |
+| `Space` / `Enter` | Toggle focused item |
+
+## Data Attributes
+
+| Attribute | Values |
+| :-- | :-- |
+| `data-slot` | `toggle-group`, `toggle-group-item` |
+| `data-state` | `on` \| `off` |
+| `data-orientation` | `horizontal` \| `vertical` |
+| `data-disabled` | `true` |
+
+## Variants
+
+| Variant | Use case |
+| :-- | :-- |
+| `default` | Solid pressed state |
+| `outline` | Bordered |
+
+## Accessibility
+
+- Each item renders a button with `aria-pressed`.
+- `type="single"` (default) allows one active item, `type="multiple"` allows many.
+- Provide `aria-label` when icon-only.
+
+## Best Practices
+
+- **Group related toggles only.** Bold/Italic/Underline belong together; Save does not.
+- **Use single type for exclusive choices.** Font family, alignment.
+- **Use multiple type for independent toggles.** Formatting.
+- **Cap at five items.** More become a toolbar with labels.
+## Related Components
+
+- [Toggle](/docs/components/toggle) — single toggle
+- [Radio Group](/docs/components/radio-group) — mutually exclusive selection
+

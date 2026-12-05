@@ -24,12 +24,14 @@ describe("config/site", () => {
   describe("descriptions", () => {
     it("uses the current brand description", () => {
       expect(SITE.DESCRIPTION.LONG).toBe(
-        "Composable and accessible UI primitives for React with motion built in, customizable styling and AI-ready tooling."
+        "Composable, accessible and customizable UI primitives with built-in motion."
       );
     });
 
     it("uses the current short description", () => {
-      expect(SITE.DESCRIPTION.SHORT).toBe("Accessible UI components for React");
+      expect(SITE.DESCRIPTION.SHORT).toBe(
+        "Composable UI primitives with motion"
+      );
     });
   });
 

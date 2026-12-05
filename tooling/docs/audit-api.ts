@@ -383,7 +383,7 @@ export const auditComponentApiTables = async (
     const docsRelativePath = path
       .relative(path.join(repoRoot, "apps/content/docs"), docPath)
       .replace(/\\/gu, "/");
-    const page = docsRelativePath.match(/^components\/web\/([^/]+)\.mdx$/u);
+    const page = docsRelativePath.match(/^components\/([^/]+)\.mdx$/u);
     if (!(page && fs.readFileSync(docPath, "utf8").includes("<PropsTable"))) {
       continue;
     }

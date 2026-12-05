@@ -1,5 +1,11 @@
 # frakment
 
+## 5.0.1
+
+### Patch Changes
+
+- 6661bd2: Harden custom registry downloads with HTTPS enforcement, Sigstore verification, explicit opt-in for unsigned registries, and bounded response sizes.
+
 ## 5.0.0
 
 ### Major Changes

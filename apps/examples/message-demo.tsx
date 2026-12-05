@@ -12,6 +12,7 @@ import {
   MessageContent,
   MessageFooter,
 } from "@/components/ui/message";
+import { Shimmer } from "@/components/ui/shimmer";
 
 export function MessageDemo() {
   return (
@@ -78,8 +79,10 @@ export function MessageDemo() {
         </MessageContent>
       </Message>
       <Marker role="status">
-        <MarkerContent className="shimmer">
-          <span className="font-medium">Oliver</span> is typing...
+        <MarkerContent>
+          <Shimmer>
+            <span className="font-medium">Oliver</span> is typing...
+          </Shimmer>
         </MarkerContent>
       </Marker>
     </div>

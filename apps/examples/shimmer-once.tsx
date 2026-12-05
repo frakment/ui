@@ -3,18 +3,19 @@
 import * as React from "react";
 
 import { Button } from "@/components/ui/button";
+import { Shimmer } from "@/components/ui/shimmer";
 
 export function ShimmerOnce() {
   const [key, setKey] = React.useState(0);
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <p
-        className="shimmer text-muted-foreground shimmer-once text-sm"
+      <Shimmer
+        className="text-muted-foreground text-sm [animation-iteration-count:1]"
         key={key}
       >
         Generating response&hellip;
-      </p>
+      </Shimmer>
       <Button
         onClick={() => setKey((value) => value + 1)}
         size="sm"

@@ -1,7 +1,9 @@
+import { Shimmer } from "@/components/ui/shimmer";
+
 export function ShimmerDemo() {
   return (
-    <p className="shimmer text-muted-foreground text-sm">
+    <Shimmer className="text-muted-foreground text-sm">
       Generating response&hellip;
-    </p>
+    </Shimmer>
   );
 }

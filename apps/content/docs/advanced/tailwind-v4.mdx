@@ -68,7 +68,7 @@ In your CSS entry file:
 @tailwind utilities;
 
 /* v4 */
-@import "tailwindcss";
+@import "tailwindcss" important;
 ```
 
 <Step>Reinstall Frakment components</Step>
@@ -81,19 +81,15 @@ v4 registry files use `@theme`, `@utility`, and `@custom-variant`.
 
 </Steps>
 
-## Theme block placement
+## Frakment stylesheet
 
-The Frakment theme block must come **after** `@import "tailwindcss";` and **after** any other imports. If it comes first, token resolution fails:
+`frakment init` replaces the entire CSS entry file with the Tailwind entry point and Frakment design system. Back up any existing styles before running it.
 
 ```css
-@import "tailwindcss";
-
-/* ==== FRAKMENT THEME START ==== */
-/* ... tokens, @theme, @utility ... */
-/* ==== FRAKMENT THEME END ==== */
+@import "tailwindcss" important;
 ```
 
-`npx frakment init` handles this automatically.
+Tailwind's `important` flag ensures generated Frakment utilities take precedence over normal global CSS declarations.
 
 ## Common errors
 
@@ -112,7 +108,7 @@ Tailwind v3 is installed. Upgrade: `npm install tailwindcss@latest`.
 <AccordionTrigger>Cannot find @import tailwindcss</AccordionTrigger>
 <AccordionContent>
 
-Your CSS entry file is missing the import. Add `@import "tailwindcss";` at the top, before the Frakment theme block.
+Your CSS entry file is missing the import. Add `@import "tailwindcss";` at the top before running `frakment init`.
 
 </AccordionContent>
 </AccordionItem>
@@ -121,7 +117,7 @@ Your CSS entry file is missing the import. Add `@import "tailwindcss";` at the t
 <AccordionTrigger>Tokens not applied</AccordionTrigger>
 <AccordionContent>
 
-The theme block is placed before `@import "tailwindcss";`. Move it after all imports. Tailwind cannot resolve tokens declared before the import.
+Run `frakment init` to regenerate the CSS entry point with the Tailwind import and Frakment tokens.
 
 </AccordionContent>
 </AccordionItem>

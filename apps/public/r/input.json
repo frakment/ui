@@ -4,7 +4,7 @@
   "description": "A single-line text input.",
   "files": [
     {
-      "content": "import { cn } from \"@/lib/utils\";\n\nconst Input = ({\n  className,\n  type,\n  ...props\n}: React.ComponentProps<\"input\">) => (\n  <input\n    className={cn(\n      \"file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm\",\n      \"focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]\",\n      \"aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive\",\n      className\n    )}\n    data-slot=\"input\"\n    type={type}\n    {...props}\n  />\n);\n\nexport { Input };\n",
+      "content": "import { cn } from \"@/lib/utils\";\n\nconst Input = ({\n  className,\n  type,\n  ...props\n}: React.ComponentProps<\"input\">) => (\n  <input\n    className={cn(\n      \"file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground [.dark_&]:bg-input/30 border-input flex h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm\",\n      \"focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]\",\n      \"aria-invalid:ring-destructive/20 [.dark_&]:aria-invalid:ring-destructive/40 aria-invalid:border-destructive\",\n      className\n    )}\n    data-slot=\"input\"\n    type={type}\n    {...props}\n  />\n);\n\nexport { Input };\n",
       "path": "components/ui/input.tsx"
     }
   ],
@@ -12,5 +12,5 @@
   "registryDependencies": [],
   "title": "Input",
   "version": "0.0.0",
-  "integrity": "sha256:6fc6ab1112e63978a78f955accec383d240708b25c4f1251b4a9f8f7e75923d2"
+  "integrity": "sha256:399b41033851b3d9f1469b842e9241a51d9526f9013bd5a9038dc7f7f6e60ce6"
 }

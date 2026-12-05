@@ -1,5 +1,6 @@
 import { GitBranchIcon, SearchIcon } from "lucide-react";
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker";
+import { Shimmer } from "@/components/ui/shimmer";
 import { Spinner } from "@/components/ui/spinner";
 
 export function MarkerDemo() {
@@ -15,7 +16,9 @@ export function MarkerDemo() {
         <MarkerIcon>
           <Spinner />
         </MarkerIcon>
-        <MarkerContent className="shimmer">Thinking...</MarkerContent>
+        <MarkerContent>
+          <Shimmer>Thinking...</Shimmer>
+        </MarkerContent>
       </Marker>
       <Marker variant="separator">
         <MarkerContent>Conversation compacted</MarkerContent>

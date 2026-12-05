@@ -98,7 +98,7 @@ Place `MarkerIcon` as the first child. The icon is sized to 16px.
 
 ### Status
 
-Set `role="status"` when the marker announces a live change. Pair with a spinner and `shimmer` for a streaming effect.
+Set `role="status"` when the marker announces a live change. Pair it with a spinner and the **Shimmer** component for a streaming effect.
 
 <ComponentPreview name="marker-status" title="marker-status.tsx" src="examples/marker-status.tsx" previewClassName="h-auto py-8">
   <MarkerStatus />
@@ -106,7 +106,7 @@ Set `role="status"` when the marker announces a live change. Pair with a spinner
 
 ### Shimmer
 
-Apply `shimmer` to `MarkerContent` for a gentle highlight animation. Combine with `font-medium` on a name to mimic a chat presence line.
+Wrap `MarkerContent` text with the **Shimmer** component for a gentle highlight animation. Combine it with `font-medium` on a name to mimic a chat presence line.
 
 <ComponentPreview name="marker-shimmer" title="marker-shimmer.tsx" src="examples/marker-shimmer.tsx" previewClassName="h-auto py-8">
   <MarkerShimmer />
@@ -173,7 +173,7 @@ Extends `React.ComponentProps<"span">`. Renders `aria-hidden`. Sizes child SVG t
 
 ### MarkerContent
 
-Extends `React.ComponentProps<"span">`. Wraps inline links with underline and hover color. Add `className="shimmer"` for animated streaming text.
+Extends `React.ComponentProps<"span">`. Wraps inline links with underline and hover color. Use the **Shimmer** component for animated streaming text.
 
 ## Data Attributes
 

@@ -1,5 +1,11 @@
 # frakment
 
+## 5.0.3
+
+### Patch Changes
+
+- a1eedc7: Roll back component files when dependency installation fails and limit registry dependency graph depth, file count, and duration.
+
 ## 5.0.2
 
 ### Patch Changes

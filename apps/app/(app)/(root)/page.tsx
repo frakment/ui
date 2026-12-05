@@ -13,9 +13,6 @@ import { withBasePath } from "@/config/base-path";
 import { ROUTES } from "@/config/routes";
 import { BreadcrumbJsonLd } from "@/features/seo/json-ld";
 
-export const dynamic = "force-static";
-export const revalidate = false;
-
 export default function IndexPage() {
   return (
     <>

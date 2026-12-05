@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { readFile } from "node:fs/promises";
+import { readFile, rm } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 
@@ -41,6 +41,9 @@ const maxRegistryManifestBytes = 1024 * 1024;
 const maxTotalRegistryPayloadBytes = 50 * 1024 * 1024;
 const maxTotalInstallBytes = 50 * 1024 * 1024;
 const maxRegistryComponents = 512;
+const maxRegistryGraphDepth = 64;
+const maxRegistryFiles = 4096;
+const maxRegistryGraphDurationMs = 5 * 60 * 1000;
 const defaultWebRegistry = "https://www.arrafi.dev/frakment/r";
 const cliPackage: unknown = createRequire(import.meta.url)(
   "../../package.json"
@@ -135,6 +138,38 @@ interface Spinner {
 
 interface RegistryDownloadBudget {
   bytes: number;
+}
+
+export interface RegistryGraphProgress {
+  componentCount: number;
+  depth: number;
+  durationMs: number;
+  fileCount: number;
+}
+
+interface WrittenFile {
+  path: string;
+  previousContent: Buffer | null;
+}
+
+export function getRegistryGraphLimitError({
+  componentCount,
+  depth,
+  durationMs,
+  fileCount,
+}: RegistryGraphProgress): string | undefined {
+  if (componentCount > maxRegistryComponents) {
+    return `Registry dependency graph exceeds ${maxRegistryComponents} components`;
+  }
+  if (depth > maxRegistryGraphDepth) {
+    return `Registry dependency graph exceeds depth ${maxRegistryGraphDepth}`;
+  }
+  if (fileCount > maxRegistryFiles) {
+    return `Registry dependency graph exceeds ${maxRegistryFiles} files`;
+  }
+  if (durationMs >= maxRegistryGraphDurationMs) {
+    return `Registry dependency graph exceeded ${maxRegistryGraphDurationMs} ms`;
+  }
 }
 
 const normalizeAliases = (input: unknown): ResolvedAliases => {
@@ -453,7 +488,8 @@ async function fetchComponent(
   registryUrl: string,
   spinner: Spinner,
   manifest: SignedRegistryManifest | undefined,
-  downloadBudget: RegistryDownloadBudget
+  downloadBudget: RegistryDownloadBudget,
+  graphSignal: AbortSignal
 ): Promise<RegistryPayload> {
   try {
     const url = `${registryUrl}/${name}.json`;
@@ -464,7 +500,10 @@ async function fetchComponent(
     if (maxBytes <= 0) {
       throw new Error("Total registry download size exceeds the allowed limit");
     }
-    const res = await fetchRegistryResponse(url, AbortSignal.timeout(30_000));
+    const res = await fetchRegistryResponse(
+      url,
+      AbortSignal.any([graphSignal, AbortSignal.timeout(30_000)])
+    );
     if (!res.ok) {
       await res.body?.cancel();
       throw new Error(`HTTP ${res.status}`);
@@ -482,7 +521,9 @@ async function fetchComponent(
     return payload;
   } catch (error) {
     spinner.fail(
-      `Registry fetch failed for ${name}: ${error instanceof Error ? error.message : "unknown error"}`
+      graphSignal.aborted
+        ? `Registry dependency graph exceeded ${maxRegistryGraphDurationMs} ms`
+        : `Registry fetch failed for ${name}: ${error instanceof Error ? error.message : "unknown error"}`
     );
     process.exit(1);
   }
@@ -493,7 +534,7 @@ async function writeFileSafely(
   cwd: string,
   options: AddOptions,
   aliases: unknown
-): Promise<string | null> {
+): Promise<WrittenFile | null> {
   const targetPath = await assertSafePath(cwd, file.path);
   let overwrite = options.overwrite === true;
   if (existsSync(targetPath) && !overwrite) {
@@ -509,12 +550,40 @@ async function writeFileSafely(
     }
     overwrite = true;
   }
+  const previousContent = existsSync(targetPath)
+    ? await readFile(targetPath)
+    : null;
   const output =
     file.encoding === "base64"
       ? Buffer.from(file.content, "base64")
       : rewriteImports(file.content, aliases).replaceAll("\r\n", "\n");
   await writeFileWithinProject(cwd, file.path, output, overwrite);
-  return file.path;
+  return { path: file.path, previousContent };
+}
+
+export async function rollbackWrittenFiles(
+  cwd: string,
+  originals: Map<string, Buffer | null>
+): Promise<void> {
+  const failures: string[] = [];
+  for (const [filePath, previousContent] of [...originals].reverse()) {
+    try {
+      if (previousContent === null) {
+        await rm(await assertSafePath(cwd, filePath), { force: true });
+      } else {
+        await writeFileWithinProject(cwd, filePath, previousContent, true);
+      }
+    } catch (error) {
+      failures.push(
+        `${filePath}: ${error instanceof Error ? error.message : "unknown error"}`
+      );
+    }
+  }
+  if (failures.length > 0) {
+    throw new Error(
+      `Could not fully roll back component files: ${failures.join("; ")}`
+    );
+  }
 }
 
 export async function add(
@@ -630,11 +699,21 @@ export async function add(
   const roots = new Set(componentNames);
   const queue = [...roots];
   const queued = new Set(queue);
+  const depths = new Map(queue.map((name) => [name, 0]));
   const fetched = new Map<string, RegistryPayload>();
   const dependencySources: RegistryDependencySource[] = [];
   const downloadBudget: RegistryDownloadBudget = { bytes: 0 };
+  const graphSignal = AbortSignal.timeout(maxRegistryGraphDurationMs);
+  const graphStartedAt = Date.now();
+  let totalFiles = 0;
 
   while (queue.length) {
+    if (graphSignal.aborted) {
+      registrySpinner.fail(
+        `Registry dependency graph exceeded ${maxRegistryGraphDurationMs} ms`
+      );
+      process.exit(1);
+    }
     const name = queue.shift();
     if (!name) {
       continue;
@@ -642,10 +721,15 @@ export async function add(
     if (fetched.has(name)) {
       continue;
     }
-    if (fetched.size >= maxRegistryComponents) {
-      registrySpinner.fail(
-        `Registry dependency graph exceeds ${maxRegistryComponents} components`
-      );
+    const depth = depths.get(name) ?? 0;
+    const graphLimitError = getRegistryGraphLimitError({
+      componentCount: fetched.size + 1,
+      depth,
+      durationMs: Date.now() - graphStartedAt,
+      fileCount: totalFiles,
+    });
+    if (graphLimitError) {
+      registrySpinner.fail(graphLimitError);
       process.exit(1);
     }
     const payload = await fetchComponent(
@@ -653,8 +737,20 @@ export async function add(
       registryUrl,
       registrySpinner,
       signedManifest,
-      downloadBudget
+      downloadBudget,
+      graphSignal
     );
+    const payloadLimitError = getRegistryGraphLimitError({
+      componentCount: fetched.size + 1,
+      depth,
+      durationMs: Date.now() - graphStartedAt,
+      fileCount: totalFiles + payload.files.length,
+    });
+    if (payloadLimitError) {
+      registrySpinner.fail(payloadLimitError);
+      process.exit(1);
+    }
+    totalFiles += payload.files.length;
     fetched.set(name, payload);
     for (const d of payload.dependencies ?? []) {
       dependencySources.push({ component: name, specification: d });
@@ -663,6 +759,7 @@ export async function add(
       if (!queued.has(d)) {
         queue.push(d);
         queued.add(d);
+        depths.set(d, depth + 1);
       }
     }
   }
@@ -717,7 +814,7 @@ export async function add(
 
   const order = [...fetched.keys()].filter((n) => !roots.has(n));
   order.push(...roots);
-  const written: string[] = [];
+  const writtenFiles = new Map<string, Buffer | null>();
 
   if (options.dryRun) {
     for (const name of order) {
@@ -748,17 +845,17 @@ export async function add(
     for (const file of fetched.get(name)?.files ?? []) {
       const targetFile = { ...file, path: resolveTargetPath(file.path) };
       const result = await writeFileSafely(targetFile, cwd, options, aliases);
-      if (result) {
-        written.push(result);
+      if (result && !writtenFiles.has(result.path)) {
+        writtenFiles.set(result.path, result.previousContent);
       }
     }
   }
 
-  if (written.length > 0) {
+  if (writtenFiles.size > 0) {
     logger.success(
-      `Created ${written.length} file${written.length === 1 ? "" : "s"}:`
+      `Created ${writtenFiles.size} file${writtenFiles.size === 1 ? "" : "s"}:`
     );
-    for (const p of written) {
+    for (const p of writtenFiles.keys()) {
       logger.log(`  - ${p}`);
     }
   }
@@ -785,6 +882,18 @@ export async function add(
     } catch (error) {
       s.fail("Failed to install dependencies.");
       logger.warn(error instanceof Error ? error.message : "Unknown error");
+      try {
+        await rollbackWrittenFiles(cwd, writtenFiles);
+        logger.info(
+          `Rolled back ${writtenFiles.size} component file${writtenFiles.size === 1 ? "" : "s"}.`
+        );
+      } catch (rollbackError) {
+        logger.error(
+          rollbackError instanceof Error
+            ? rollbackError.message
+            : "Could not fully roll back component files."
+        );
+      }
       process.exitCode = 1;
     }
   }

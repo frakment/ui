@@ -3,16 +3,7 @@ import type { NextConfig } from "next";
 import { BASE_PATH, withBasePath } from "./config/base-path";
 import { ROUTES } from "./config/routes";
 
-const isDev = process.env.NODE_ENV !== "production";
-const scriptSrc = isDev
-  ? "'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com"
-  : "'self' 'unsafe-inline' https://va.vercel-scripts.com";
-
 const securityHeaders = [
-  {
-    key: "Content-Security-Policy",
-    value: `default-src 'self'; base-uri 'self'; connect-src 'self' https://vitals.vercel-insights.com; font-src 'self' data:; form-action 'self'; frame-ancestors 'none'; img-src 'self' https: data: blob:; object-src 'none'; script-src ${scriptSrc}; style-src 'self' 'unsafe-inline'`,
-  },
   {
     key: "Permissions-Policy",
     value: "camera=(), geolocation=(), microphone=(), payment=(), usb=()",

@@ -2,6 +2,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
+import ts from "typescript";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -39,6 +40,20 @@ function assertRelativePath(value, label) {
 function assertComponentName(value, label) {
   if (typeof value !== "string" || !componentNamePattern.test(value)) {
     throw new Error(`${label} must be a valid component slug`);
+  }
+}
+
+export function assertUniqueComponentNames(components) {
+  const indexes = new Map();
+  for (const [index, component] of components.entries()) {
+    assertComponentName(component.name, `Component at manifest index ${index}`);
+    const previousIndex = indexes.get(component.name);
+    if (previousIndex !== undefined) {
+      throw new Error(
+        `Duplicate component name "${component.name}" at manifest index ${index} (first declared at index ${previousIndex})`
+      );
+    }
+    indexes.set(component.name, index);
   }
 }
 
@@ -117,47 +132,62 @@ function createIntegrity(payload) {
     .digest("hex")}`;
 }
 
-function detectImports(src) {
+export function detectImports(src) {
   const external = new Set();
   const registry = new Set();
 
-  const patterns = [
-    /from\s+["']([^"']+)["']/gu,
-    /import\s*\(\s*["']([^"']+)["']\s*\)/gu,
-  ];
-
-  for (const re of patterns) {
-    let m;
-    while ((m = re.exec(src))) {
-      const spec = m[1];
-
-      if (spec.startsWith("@/components/ui/")) {
-        const name = spec.slice("@/components/ui/".length).split("/")[0];
-        if (name) {
-          registry.add(name);
-        }
-        continue;
+  const addSpecifier = (specifier) => {
+    if (specifier.startsWith("@/components/ui/")) {
+      const name = specifier.slice("@/components/ui/".length).split("/")[0];
+      if (name) {
+        registry.add(name);
       }
-      if (spec.startsWith("@/")) {
-        continue;
-      }
-      if (spec.startsWith(".")) {
-        continue;
-      }
-      if (spec.startsWith("node:")) {
-        continue;
-      }
-      if (spec.startsWith("next/")) {
-        continue;
-      }
-
-      const root = normalizePackage(spec);
-      if (skipPackages.has(root)) {
-        continue;
-      }
+      return;
+    }
+    if (
+      specifier.startsWith("@/") ||
+      specifier.startsWith(".") ||
+      specifier.startsWith("node:") ||
+      specifier.startsWith("next/")
+    ) {
+      return;
+    }
+    const root = normalizePackage(specifier);
+    if (!skipPackages.has(root)) {
       external.add(root);
     }
-  }
+  };
+
+  const sourceFile = ts.createSourceFile(
+    "registry-component.tsx",
+    src,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX
+  );
+  const visit = (node) => {
+    if (
+      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+      node.moduleSpecifier &&
+      ts.isStringLiteralLike(node.moduleSpecifier)
+    ) {
+      addSpecifier(node.moduleSpecifier.text);
+    } else if (ts.isCallExpression(node)) {
+      const isDynamicImport = node.expression.kind === ts.SyntaxKind.ImportKeyword;
+      const isRequire =
+        ts.isIdentifier(node.expression) && node.expression.text === "require";
+      const argument = node.arguments[0];
+      if (
+        (isDynamicImport || isRequire) &&
+        argument &&
+        ts.isStringLiteralLike(argument)
+      ) {
+        addSpecifier(argument.text);
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sourceFile);
 
   return { external: [...external].sort(), registry: [...registry].sort() };
 }
@@ -186,10 +216,10 @@ async function main() {
   if (!Array.isArray(manifest.components)) {
     throw new Error("Manifest components must be an array");
   }
+  assertUniqueComponentNames(manifest.components);
   const safeOutputDir = await ensureOutputDirectory(outputDir);
 
   for (const component of manifest.components) {
-    assertComponentName(component.name, "Component name");
     const files = [];
     const autoExternal = new Set();
     const autoRegistry = new Set();
@@ -269,6 +299,7 @@ async function main() {
         });
         const detected = detectImports(content);
         detected.external.forEach((x) => autoExternal.add(x));
+        detected.registry.forEach((x) => autoRegistry.add(x));
       }
     }
 
@@ -389,7 +420,12 @@ async function main() {
   );
 }
 
-main().catch((err) => {
-  console.error("❌ Build failed:", err);
-  process.exit(1);
-});
+if (
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  main().catch((err) => {
+    console.error("❌ Build failed:", err);
+    process.exit(1);
+  });
+}

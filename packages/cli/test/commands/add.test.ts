@@ -1,6 +1,8 @@
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -12,10 +14,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   assertSafePath,
+  getRegistryGraphLimitError,
   getTotalInstalledBytes,
   resolveRegistryTrustPolicy,
   resolveRegistryUrl,
   rewriteImports,
+  rollbackWrittenFiles,
   validateRegistryPayload,
 } from "../../src/commands/add.ts";
 import { isRegistryIndex } from "../../src/commands/list.ts";
@@ -131,6 +135,63 @@ describe("registry target paths", () => {
     } finally {
       rmSync(projectRoot, { force: true, recursive: true });
       rmSync(outsideRoot, { force: true, recursive: true });
+    }
+  });
+});
+
+describe("registry graph limits", () => {
+  it.each([
+    [
+      { componentCount: 513, depth: 0, durationMs: 0, fileCount: 1 },
+      "Registry dependency graph exceeds 512 components",
+    ],
+    [
+      { componentCount: 1, depth: 65, durationMs: 0, fileCount: 1 },
+      "Registry dependency graph exceeds depth 64",
+    ],
+    [
+      { componentCount: 1, depth: 0, durationMs: 0, fileCount: 4097 },
+      "Registry dependency graph exceeds 4096 files",
+    ],
+    [
+      { componentCount: 1, depth: 0, durationMs: 300_000, fileCount: 1 },
+      "Registry dependency graph exceeded 300000 ms",
+    ],
+    [
+      { componentCount: 512, depth: 64, durationMs: 299_999, fileCount: 4096 },
+      undefined,
+    ],
+  ])("enforces graph resource bounds", (progress, expected) => {
+    expect(getRegistryGraphLimitError(progress)).toBe(expected);
+  });
+});
+
+describe("file rollback", () => {
+  it("restores overwritten files and removes newly created files", async () => {
+    const projectRoot = mkdtempSync(
+      path.join(os.tmpdir(), "frakment-rollback-")
+    );
+    const existingPath = "components/ui/existing.tsx";
+    const createdPath = "components/ui/created.tsx";
+    const existingFile = path.join(projectRoot, existingPath);
+    const createdFile = path.join(projectRoot, createdPath);
+
+    try {
+      mkdirSync(path.dirname(existingFile), { recursive: true });
+      writeFileSync(existingFile, "updated content");
+      writeFileSync(createdFile, "new content");
+      await rollbackWrittenFiles(
+        projectRoot,
+        new Map([
+          [existingPath, Buffer.from("original content")],
+          [createdPath, null],
+        ])
+      );
+
+      expect(readFileSync(existingFile, "utf8")).toBe("original content");
+      expect(existsSync(createdFile)).toBe(false);
+    } finally {
+      rmSync(projectRoot, { force: true, recursive: true });
     }
   });
 });

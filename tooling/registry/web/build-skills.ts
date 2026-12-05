@@ -104,6 +104,18 @@ async function walkFiles(directory: string, baseDirectory: string) {
   return files;
 }
 
+export async function removeStaleSkillFiles(
+  outputDirectory: string,
+  expectedPaths: ReadonlySet<string>
+) {
+  const outputFiles = await walkFiles(outputDirectory, outputDirectory);
+  for (const file of outputFiles) {
+    if (!expectedPaths.has(file.relativePath)) {
+      await fs.unlink(file.absolutePath);
+    }
+  }
+}
+
 async function main() {
   await fs.mkdir(outputRoot, { recursive: true });
   const entries = await fs.readdir(sourceRoot, { withFileTypes: true });
@@ -118,6 +130,7 @@ async function main() {
   const manifestSkills = [];
   const indexSkills = [];
   const knownSkills = new Set<string>();
+  const expectedResourcePaths = new Map<string, Set<string>>();
 
   for (const directory of skillDirectories) {
     if (!skillNamePattern.test(directory.name)) {
@@ -126,6 +139,8 @@ async function main() {
 
     const sourceDirectory = path.join(sourceRoot, directory.name);
     const files = await walkFiles(sourceDirectory, sourceDirectory);
+    const expectedPaths = new Set(files.map((file) => file.relativePath));
+    expectedResourcePaths.set(directory.name, expectedPaths);
     const skillMarkdown = files.find((file) => file.relativePath === "SKILL.md");
     if (!skillMarkdown) {
       throw new Error(`${sourceDirectory} must contain a root SKILL.md`);
@@ -216,6 +231,13 @@ async function main() {
     );
   }
 
+  for (const skillName of knownSkills) {
+    await removeStaleSkillFiles(
+      path.join(outputRoot, skillName),
+      expectedResourcePaths.get(skillName) ?? new Set<string>()
+    );
+  }
+
   await fs.writeFile(
     path.join(outputRoot, "index.json"),
     `${JSON.stringify({ skills: indexSkills }, null, 2)}\n`,
@@ -228,7 +250,12 @@ async function main() {
   );
 }
 
-main().catch((error: unknown) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+if (
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  main().catch((error: unknown) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}

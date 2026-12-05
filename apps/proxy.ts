@@ -3,6 +3,7 @@ import { isMarkdownPreferred, rewritePath } from "fumadocs-core/negotiation";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 
+import { withBasePath } from "@/config/base-path";
 import { ROUTES } from "@/config/routes";
 import { docsContentRoute, homeContentRoute } from "@/lib/docs";
 
@@ -53,14 +54,7 @@ export function proxy(request: NextRequest) {
     return response;
   };
 
-  const rewriteWithCsp = (url: URL) =>
-    withCsp(
-      NextResponse.rewrite(url, {
-        request: {
-          headers: requestHeaders,
-        },
-      })
-    );
+  const rewriteWithCsp = (url: URL) => withCsp(NextResponse.rewrite(url));
 
   if (
     request.nextUrl.pathname === ROUTES.HOME &&
@@ -75,14 +69,14 @@ export function proxy(request: NextRequest) {
 
   const result = rewriteSuffix(request.nextUrl.pathname);
   if (result) {
-    return rewriteWithCsp(new URL(result, request.nextUrl));
+    return rewriteWithCsp(new URL(withBasePath(result), request.nextUrl));
   }
 
   if (isMarkdownPreferred(request)) {
     const result2 = rewriteDocs(request.nextUrl.pathname);
 
     if (result2) {
-      return rewriteWithCsp(new URL(result2, request.nextUrl));
+      return rewriteWithCsp(new URL(withBasePath(result2), request.nextUrl));
     }
   }
 

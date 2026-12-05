@@ -2,17 +2,23 @@ import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   assertSafePath,
   getDependencyName,
+  getTotalInstalledBytes,
+  resolveRegistryTrustPolicy,
   resolveRegistryUrl,
   rewriteImports,
   validateRegistryPayload,
 } from "../../src/commands/add.ts";
 import { isRegistryIndex } from "../../src/commands/list.ts";
 import { detectPackageManager } from "../../src/utils/detect.ts";
+import {
+  fetchRegistryResponse,
+  readLimitedResponse,
+} from "../../src/utils/registry-http.ts";
 
 const unsignedPayload = {
   dependencies: ["@frakment/react@^0.0.3", "motion@^14.10.0"],
@@ -221,4 +227,134 @@ describe("registry selection", () => {
 
     expect(resolveRegistryUrl(config, { registry: custom })).toBe(custom);
   });
+
+  it("allows HTTP only for localhost and literal loopback addresses", () => {
+    expect(resolveRegistryUrl({ registry: "http://localhost:3000/r" })).toBe(
+      "http://localhost:3000/r"
+    );
+    expect(resolveRegistryUrl({ registry: "http://127.0.0.1:3000/r" })).toBe(
+      "http://127.0.0.1:3000/r"
+    );
+    expect(resolveRegistryUrl({ registry: "http://[::1]:3000/r" })).toBe(
+      "http://[::1]:3000/r"
+    );
+    expect(() =>
+      resolveRegistryUrl({ registry: "http://registry.example/r" })
+    ).toThrow("must use HTTPS");
+  });
+
+  it("validates exact Sigstore identities for custom registries", () => {
+    expect(
+      resolveRegistryTrustPolicy({
+        certificateIdentityURI: "https://github.com/acme/sign.yml",
+        certificateIssuer: "https://token.actions.githubusercontent.com",
+      })
+    ).toEqual({
+      certificateIdentityURI: "https://github.com/acme/sign.yml",
+      certificateIssuer: "https://token.actions.githubusercontent.com",
+    });
+    expect(() =>
+      resolveRegistryTrustPolicy({
+        certificateIdentityURI: "http://github.com/acme/sign.yml",
+        certificateIssuer: "https://token.actions.githubusercontent.com",
+      })
+    ).toThrow("must be HTTPS URLs");
+  });
+
+  it("validates the final URL and rejects HTTPS downgrade redirects", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(
+        Response.redirect("http://registry.example/payload.json")
+      );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(
+      fetchRegistryResponse(
+        "https://registry.example/index.json",
+        AbortSignal.timeout(1000)
+      )
+    ).rejects.toThrow("must not downgrade");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("rejects a response whose final URL differs by downgrading to HTTP", async () => {
+    const response = new Response("index");
+    Object.defineProperty(response, "url", {
+      configurable: true,
+      value: "http://registry.example/index.json",
+    });
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response));
+
+    await expect(
+      fetchRegistryResponse(
+        "https://registry.example/index.json",
+        AbortSignal.timeout(1000)
+      )
+    ).rejects.toThrow("must not downgrade");
+  });
+
+  it("follows secure redirects manually", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        Response.redirect("https://cdn.example/index.json")
+      )
+      .mockResolvedValueOnce(new Response("index"));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const response = await fetchRegistryResponse(
+      "https://registry.example/index.json",
+      AbortSignal.timeout(1000)
+    );
+
+    await expect(response.text()).resolves.toBe("index");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[0][1].redirect).toBe("manual");
+  });
+
+  it.each([undefined, "1"])(
+    "cancels a response that exceeds its streaming byte limit with Content-Length %s",
+    async (contentLength) => {
+      let canceled = false;
+      const body = new ReadableStream<Uint8Array>({
+        start(controller) {
+          controller.enqueue(new Uint8Array(4));
+          controller.enqueue(new Uint8Array(4));
+        },
+        cancel() {
+          canceled = true;
+        },
+      });
+      const headers = contentLength
+        ? { "content-length": contentLength }
+        : undefined;
+      const response = new Response(body, { headers });
+
+      await expect(
+        readLimitedResponse(response, 6, "https://registry.example/index.json")
+      ).rejects.toThrow("is too large");
+      expect(canceled).toBe(true);
+    }
+  );
+
+  it("limits the decoded size of all files before installation", () => {
+    const payloads = [
+      {
+        files: [
+          { content: "aGVsbG8=", encoding: "base64" as const, path: "asset" },
+          { content: "é", path: "source.ts" },
+        ],
+      },
+    ];
+
+    expect(getTotalInstalledBytes(payloads, 7)).toBe(7);
+    expect(() => getTotalInstalledBytes(payloads, 6)).toThrow(
+      "Total installed file size exceeds 6 bytes"
+    );
+  });
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
 });

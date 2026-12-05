@@ -13,6 +13,11 @@ import type { Bundle } from "sigstore";
 import { detectPackageManager, findProjectRoot } from "../utils/detect.ts";
 import { logger } from "../utils/logger.ts";
 import {
+  assertSecureRegistryUrl,
+  fetchRegistryResponse,
+  readLimitedResponse,
+} from "../utils/registry-http.ts";
+import {
   resolveSafePath as assertSafePath,
   writeFileWithinProject,
 } from "../utils/safe-path.ts";
@@ -24,6 +29,9 @@ const dependencyPattern =
   /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*(?:@[0-9A-Za-z*~^<>=|.+_-]+)?$/u;
 const maxRegistryPayloadBytes = 10 * 1024 * 1024;
 const maxRegistryManifestBytes = 1024 * 1024;
+const maxTotalRegistryPayloadBytes = 50 * 1024 * 1024;
+const maxTotalInstallBytes = 50 * 1024 * 1024;
+const maxRegistryComponents = 512;
 const defaultWebRegistry = "https://www.arrafi.dev/frakment/r";
 const cliPackage: unknown = createRequire(import.meta.url)(
   "../../package.json"
@@ -86,12 +94,24 @@ interface RegistryConfig {
     web?: string;
   };
   registry?: string;
+  registryTrust?: RegistryTrustPolicy;
   tailwind?: {
     css?: string;
   };
 }
 
+export interface RegistryTrustPolicy {
+  certificateIdentityURI: string;
+  certificateIssuer: string;
+}
+
+interface RegistryManifestSource extends RegistryTrustPolicy {
+  manifestUrl: string;
+  signatureUrl: string;
+}
+
 interface AddOptions {
+  allowUntrustedRegistry?: boolean;
   dryRun?: boolean;
   overwrite?: boolean;
   registry?: string;
@@ -102,6 +122,10 @@ interface Spinner {
   fail: (message: string) => void;
   succeed: (message: string) => void;
   text: string;
+}
+
+interface RegistryDownloadBudget {
+  bytes: number;
 }
 
 const normalizeAliases = (input: unknown): ResolvedAliases => {
@@ -146,37 +170,45 @@ const createIntegrity = (payload: unknown): string =>
     .update(canonicalize(payload), "utf8")
     .digest("hex")}`;
 
-async function fetchRegistryText(
+async function fetchRegistryBytes(
   url: string,
   maxBytes: number
-): Promise<string> {
-  const response = await fetch(url, { signal: AbortSignal.timeout(10_000) });
+): Promise<Buffer> {
+  const response = await fetchRegistryResponse(
+    url,
+    AbortSignal.timeout(10_000)
+  );
   if (!response.ok) {
+    await response.body?.cancel();
     throw new Error(`HTTP ${response.status} from ${url}`);
   }
-  const contentLength = Number(response.headers.get("content-length"));
-  if (Number.isFinite(contentLength) && contentLength > maxBytes) {
-    throw new Error(`Response from ${url} is too large`);
-  }
-  const raw = await response.text();
-  if (Buffer.byteLength(raw, "utf8") > maxBytes) {
-    throw new Error(`Response from ${url} is too large`);
-  }
-  return raw;
+  return readLimitedResponse(response, maxBytes, url);
 }
 
-export async function fetchSignedRegistryManifest(): Promise<SignedRegistryManifest> {
-  const [manifestRaw, signatureRaw] = await Promise.all([
-    fetchRegistryText(registryManifestUrl, maxRegistryManifestBytes),
-    fetchRegistryText(registrySignatureUrl, maxRegistryManifestBytes),
+const officialRegistryManifestSource: RegistryManifestSource = {
+  certificateIdentityURI: registrySignerIdentity,
+  certificateIssuer: sigstoreIssuer,
+  manifestUrl: registryManifestUrl,
+  signatureUrl: registrySignatureUrl,
+};
+
+const escapeRegex = (value: string) =>
+  value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+
+export async function fetchSignedRegistryManifest(
+  source: RegistryManifestSource = officialRegistryManifestSource
+): Promise<SignedRegistryManifest> {
+  const [manifestBytes, signatureBytes] = await Promise.all([
+    fetchRegistryBytes(source.manifestUrl, maxRegistryManifestBytes),
+    fetchRegistryBytes(source.signatureUrl, maxRegistryManifestBytes),
   ]);
-  const manifest: unknown = JSON.parse(manifestRaw);
-  const signature = JSON.parse(signatureRaw) as Bundle;
+  const manifest: unknown = JSON.parse(manifestBytes.toString("utf8"));
+  const signature = JSON.parse(signatureBytes.toString("utf8")) as Bundle;
   const sigstore = await import("sigstore");
 
-  await sigstore.verify(signature, Buffer.from(manifestRaw, "utf8"), {
-    certificateIdentityURI: registrySignerIdentity,
-    certificateIssuer: sigstoreIssuer,
+  await sigstore.verify(signature, manifestBytes, {
+    certificateIdentityURI: source.certificateIdentityURI,
+    certificateIssuer: source.certificateIssuer,
   });
 
   if (
@@ -204,12 +236,12 @@ export async function fetchSignedRegistryManifest(): Promise<SignedRegistryManif
 
 export function verifySignedRegistryFile(
   name: string,
-  raw: string,
+  raw: string | Uint8Array,
   manifest: SignedRegistryManifest
 ): void {
   const expectedDigest = manifest.files[name];
   const actualDigest = `sha256:${createHash("sha256")
-    .update(raw, "utf8")
+    .update(typeof raw === "string" ? Buffer.from(raw, "utf8") : raw)
     .digest("hex")}`;
   if (!expectedDigest || expectedDigest !== actualDigest) {
     throw new Error(`Registry file ${name} does not match the signed manifest`);
@@ -218,6 +250,57 @@ export function verifySignedRegistryFile(
 
 export const isOfficialRegistryUrl = (url: string): boolean =>
   url === defaultWebRegistry;
+
+export function resolveRegistryTrustPolicy(
+  value: unknown
+): RegistryTrustPolicy | undefined {
+  if (value === undefined) {
+    return undefined;
+  }
+  if (!isRecord(value)) {
+    throw new Error(
+      "registryTrust must specify a Sigstore identity and issuer"
+    );
+  }
+
+  const certificateIdentityURI = value.certificateIdentityURI;
+  const certificateIssuer = value.certificateIssuer;
+  if (
+    typeof certificateIdentityURI !== "string" ||
+    typeof certificateIssuer !== "string"
+  ) {
+    throw new Error(
+      "registryTrust must specify a Sigstore identity and issuer"
+    );
+  }
+
+  for (const trustedUrl of [certificateIdentityURI, certificateIssuer]) {
+    const url = new URL(trustedUrl);
+    if (
+      url.protocol !== "https:" ||
+      url.username ||
+      url.password ||
+      url.search ||
+      url.hash
+    ) {
+      throw new Error("registryTrust identity and issuer must be HTTPS URLs");
+    }
+  }
+
+  return { certificateIdentityURI, certificateIssuer };
+}
+
+export function customRegistryManifestSource(
+  registryUrl: string,
+  trust: RegistryTrustPolicy
+): RegistryManifestSource {
+  return {
+    certificateIdentityURI: `^${escapeRegex(trust.certificateIdentityURI)}$`,
+    certificateIssuer: trust.certificateIssuer,
+    manifestUrl: `${registryUrl}/manifest.json`,
+    signatureUrl: `${registryUrl}/manifest.sigstore.json`,
+  };
+}
 
 function assertComponentName(name: unknown): asserts name is string {
   if (typeof name !== "string" || !componentNamePattern.test(name)) {
@@ -300,6 +383,12 @@ export const validateRegistryPayload = (
   const registryDependencies = Array.isArray(payload.registryDependencies)
     ? payload.registryDependencies
     : [];
+  if (
+    dependencies.length > maxRegistryComponents ||
+    registryDependencies.length > maxRegistryComponents
+  ) {
+    throw new Error("Registry payload has too many dependencies");
+  }
   for (const dependency of dependencies) {
     assertDependency(dependency);
   }
@@ -315,11 +404,28 @@ export const validateRegistryPayload = (
   return payload as unknown as RegistryPayload;
 };
 
-const getRegistryUrl = (value: string): string => {
-  const url = new URL(value);
-  if (url.protocol !== "http:" && url.protocol !== "https:") {
-    throw new Error("Registry URL must use HTTP or HTTPS");
+export function getTotalInstalledBytes(
+  payloads: Iterable<{ files: RegistryFile[] }>,
+  maxBytes = maxTotalInstallBytes
+): number {
+  let totalBytes = 0;
+  for (const payload of payloads) {
+    for (const file of payload.files) {
+      const fileBytes =
+        file.encoding === "base64"
+          ? Buffer.from(file.content, "base64").byteLength
+          : Buffer.byteLength(file.content, "utf8");
+      if (fileBytes > maxBytes - totalBytes) {
+        throw new Error(`Total installed file size exceeds ${maxBytes} bytes`);
+      }
+      totalBytes += fileBytes;
+    }
   }
+  return totalBytes;
+}
+
+const getRegistryUrl = (value: string): string => {
+  const url = assertSecureRegistryUrl(value);
   if (url.username || url.password || url.search || url.hash) {
     throw new Error(
       "Registry URL must not include credentials, a query, or a fragment"
@@ -350,27 +456,32 @@ async function fetchComponent(
   name: string,
   registryUrl: string,
   spinner: Spinner,
-  manifest?: SignedRegistryManifest
+  manifest: SignedRegistryManifest | undefined,
+  downloadBudget: RegistryDownloadBudget
 ): Promise<RegistryPayload> {
   try {
-    const res = await fetch(`${registryUrl}/${name}.json`, {
-      signal: AbortSignal.timeout(30_000),
-    });
+    const url = `${registryUrl}/${name}.json`;
+    const maxBytes = Math.min(
+      maxRegistryPayloadBytes,
+      maxTotalRegistryPayloadBytes - downloadBudget.bytes
+    );
+    if (maxBytes <= 0) {
+      throw new Error("Total registry download size exceeds the allowed limit");
+    }
+    const res = await fetchRegistryResponse(url, AbortSignal.timeout(30_000));
     if (!res.ok) {
+      await res.body?.cancel();
       throw new Error(`HTTP ${res.status}`);
     }
-    const contentLength = Number(res.headers.get("content-length"));
-    if (contentLength > maxRegistryPayloadBytes) {
-      throw new Error("Registry response is too large");
-    }
-    const raw = await res.text();
-    if (Buffer.byteLength(raw, "utf8") > maxRegistryPayloadBytes) {
-      throw new Error("Registry response is too large");
-    }
+    const raw = await readLimitedResponse(res, maxBytes, url);
+    downloadBudget.bytes += raw.byteLength;
     if (manifest) {
       verifySignedRegistryFile(`${name}.json`, raw, manifest);
     }
-    const payload = validateRegistryPayload(JSON.parse(raw), name);
+    const payload = validateRegistryPayload(
+      JSON.parse(raw.toString("utf8")),
+      name
+    );
     spinner.text = `Fetching ${name}...`;
     return payload;
   } catch (error) {
@@ -423,6 +534,12 @@ export async function add(
     );
     process.exit(1);
   }
+  if (componentNames.length > maxRegistryComponents) {
+    logger.error(
+      `${chalk.red("Error:")} At most ${maxRegistryComponents} components can be installed at once.`
+    );
+    process.exit(1);
+  }
   let cwd: string;
   const preflight = ora("Preflight checks").start();
   try {
@@ -441,6 +558,7 @@ export async function add(
 
   let config: RegistryConfig;
   let registryUrl: string;
+  let registryTrust: RegistryTrustPolicy | undefined;
   try {
     for (const name of componentNames) {
       assertComponentName(name);
@@ -448,6 +566,10 @@ export async function add(
     const configRaw = await readFile(configPath, "utf-8");
     config = JSON.parse(configRaw.replace(/^\uFEFF/u, "")) as RegistryConfig;
     registryUrl = resolveRegistryUrl(config, options);
+    registryTrust = resolveRegistryTrustPolicy(config.registryTrust);
+    if (registryTrust && isOfficialRegistryUrl(registryUrl)) {
+      throw new Error("registryTrust is only supported for custom registries");
+    }
   } catch (error) {
     logger.error(
       error instanceof Error ? error.message : "Invalid configuration."
@@ -455,26 +577,66 @@ export async function add(
     process.exit(1);
   }
 
+  const registryHostname = new URL(registryUrl).host;
+  const isOfficialRegistry = isOfficialRegistryUrl(registryUrl);
+  if (
+    !(
+      isOfficialRegistry ||
+      registryTrust ||
+      options.allowUntrustedRegistry ||
+      options.dryRun
+    )
+  ) {
+    logger.error(
+      `Registry ${registryHostname} has no configured signature trust. Add registryTrust to components.json or pass --allow-untrusted-registry to accept unsigned source.`
+    );
+    process.exit(1);
+  }
+
   const registrySpinner = ora("Checking registry").start();
   let signedManifest: SignedRegistryManifest | undefined;
-  if (registryUrl === defaultWebRegistry) {
+  if (isOfficialRegistry) {
     try {
       signedManifest = await fetchSignedRegistryManifest();
+      logger.info(
+        `Registry ${registryHostname}: Frakment Sigstore signature verified.`
+      );
     } catch (error) {
       registrySpinner.fail(
         `Registry signature verification failed: ${error instanceof Error ? error.message : "unknown error"}`
       );
       process.exit(1);
     }
+  } else if (registryTrust) {
+    try {
+      signedManifest = await fetchSignedRegistryManifest(
+        customRegistryManifestSource(registryUrl, registryTrust)
+      );
+      logger.info(
+        `Registry ${registryHostname}: Sigstore signature verified for ${registryTrust.certificateIdentityURI}.`
+      );
+    } catch (error) {
+      registrySpinner.fail(
+        `Custom registry signature verification failed: ${error instanceof Error ? error.message : "unknown error"}`
+      );
+      process.exit(1);
+    }
   } else {
     logger.warn(
-      "Custom registry is not covered by Frakment's Sigstore signature."
+      `Registry ${registryHostname}: signature not verified; downloaded source is untrusted.`
     );
+    if (options.allowUntrustedRegistry) {
+      logger.warn(
+        "The untrusted registry was explicitly allowed; its files may be written to this project."
+      );
+    }
   }
   const roots = new Set(componentNames);
   const queue = [...roots];
+  const queued = new Set(queue);
   const fetched = new Map<string, RegistryPayload>();
   const npmDeps = new Map<string, string>();
+  const downloadBudget: RegistryDownloadBudget = { bytes: 0 };
 
   while (queue.length) {
     const name = queue.shift();
@@ -484,11 +646,18 @@ export async function add(
     if (fetched.has(name)) {
       continue;
     }
+    if (fetched.size >= maxRegistryComponents) {
+      registrySpinner.fail(
+        `Registry dependency graph exceeds ${maxRegistryComponents} components`
+      );
+      process.exit(1);
+    }
     const payload = await fetchComponent(
       name,
       registryUrl,
       registrySpinner,
-      signedManifest
+      signedManifest,
+      downloadBudget
     );
     fetched.set(name, payload);
     for (const d of payload.dependencies ?? []) {
@@ -502,11 +671,22 @@ export async function add(
       }
     }
     for (const d of payload.registryDependencies ?? []) {
-      if (!fetched.has(d)) {
+      if (!queued.has(d)) {
         queue.push(d);
+        queued.add(d);
       }
     }
   }
+
+  try {
+    getTotalInstalledBytes(fetched.values());
+  } catch (error) {
+    registrySpinner.fail(
+      error instanceof Error ? error.message : "Invalid total install size"
+    );
+    process.exit(1);
+  }
+
   registrySpinner.succeed("Checking registry.");
   const aliases = normalizeAliases(config.aliases);
   const isSrcLayout = config.tailwind?.css?.startsWith("src/") ?? false;

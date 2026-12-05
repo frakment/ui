@@ -29,6 +29,28 @@ Base URL the CLI fetches components from. Defaults to `https://www.arrafi.dev/fr
 
 Override the registry for one command with `--registry <url>`.
 
+Remote registries must use HTTPS; HTTP is accepted only for `localhost`, `127.0.0.1`, or `::1`.
+
+### `registryTrust`
+
+Optional Sigstore trust policy for a custom registry.
+
+The registry must publish `manifest.json` and `manifest.sigstore.json` at its root, with the manifest listing SHA-256 digests for `index.json` and component JSON files.
+
+`certificateIdentityURI` and `certificateIssuer` are exact HTTPS identities used to verify the registry operator's Sigstore bundle.
+
+```json title="components.json"
+{
+  "registry": "https://registry.example.com/r",
+  "registryTrust": {
+    "certificateIdentityURI": "https://github.com/acme/registry/.github/workflows/sign.yml@refs/heads/main",
+    "certificateIssuer": "https://token.actions.githubusercontent.com"
+  }
+}
+```
+
+When a custom registry has no trust policy, `frakment add` refuses to write files unless you explicitly pass `--allow-untrusted-registry`.
+
 ### `aliases`
 
 Import path prefixes rewritten in the installed component source. When the CLI writes a file, it replaces `@/components/ui/`, `@/components/`, and `@/lib/utils` with the values here. Match them to your `tsconfig.json` `paths` entries.

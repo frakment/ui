@@ -247,7 +247,11 @@ No. Frakment web components require React 19.
 <AccordionTrigger>Can I self-host the registry?</AccordionTrigger>
 <AccordionContent>
 
-Yes. components.json accepts any registry URL. Point it at https://your-domain.com/r and the CLI will fetch from there.
+Yes. Configure an HTTPS registry URL in `components.json` and add a `registryTrust` Sigstore policy to verify its manifest.
+
+HTTP registries are allowed only on `localhost`, `127.0.0.1`, or `::1`.
+
+For an unsigned custom registry, `frakment add` requires the explicit `--allow-untrusted-registry` flag before it writes downloaded files.
 
 </AccordionContent>
 </AccordionItem>

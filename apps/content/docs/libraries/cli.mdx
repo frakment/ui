@@ -32,6 +32,12 @@ The CLI requires Node.js 22.22.2 or newer.
       description: "Override the registry URL for this run.",
     },
     {
+      name: "--allow-untrusted-registry",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Allow writing files from a custom registry without a configured Sigstore trust policy.",
+    },
+    {
       name: "--skip-dependencies",
       type: "boolean",
       defaultValue: "false",
@@ -53,7 +59,9 @@ The CLI requires Node.js 22.22.2 or newer.
 
 ### `frakment list`
 
-No flags. Reads `registry` from `components.json` and prints every available component name with a one-line description.
+Reads `registry` from `components.json` and prints every available component name with a one-line description; `--registry <url>` overrides the configured registry.
+
+The CLI requires HTTPS for remote registries and verifies custom registry manifests when `registryTrust` is configured.
 
 ## Registry resolution
 

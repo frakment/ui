@@ -3,7 +3,12 @@ import { createRequire } from "node:module";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { verifySignedRegistryFile } from "../../src/commands/add.ts";
+import {
+  customRegistryManifestSource,
+  fetchSignedRegistryManifest,
+  resolveRegistryTrustPolicy,
+  verifySignedRegistryFile,
+} from "../../src/commands/add.ts";
 
 const cliPackage: unknown = createRequire(import.meta.url)(
   "../../package.json"
@@ -119,5 +124,53 @@ describe("official registry signature verification", () => {
     expect(() =>
       verifySignedRegistryFile("index.json", `${raw} `, manifest)
     ).toThrow("does not match the signed manifest");
+  });
+
+  it("verifies custom registry manifests against an exact configured identity", async () => {
+    const trust = resolveRegistryTrustPolicy({
+      certificateIdentityURI:
+        "https://github.com/acme/registry/.github/workflows/sign.yml@refs/heads/main",
+      certificateIssuer: "https://token.actions.githubusercontent.com",
+    });
+    if (!trust) {
+      throw new Error("Expected a custom registry trust policy");
+    }
+
+    const source = customRegistryManifestSource(
+      "https://registry.example/r",
+      trust
+    );
+    const manifestRaw = JSON.stringify({
+      files: { "index.json": `sha256:${"b".repeat(64)}` },
+      version: 1,
+    });
+    const signature = { verificationMaterial: {}, content: {} };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url === source.manifestUrl) {
+          return new Response(manifestRaw);
+        }
+        if (url === source.signatureUrl) {
+          return Response.json(signature);
+        }
+        throw new Error(`Unexpected registry URL: ${url}`);
+      })
+    );
+
+    await expect(fetchSignedRegistryManifest(source)).resolves.toEqual(
+      JSON.parse(manifestRaw)
+    );
+    const sigstore = await import("sigstore");
+    expect(sigstore.verify).toHaveBeenCalledWith(
+      signature,
+      Buffer.from(manifestRaw, "utf8"),
+      {
+        certificateIdentityURI:
+          "^https://github\\.com/acme/registry/\\.github/workflows/sign\\.yml@refs/heads/main$",
+        certificateIssuer: "https://token.actions.githubusercontent.com",
+      }
+    );
   });
 });

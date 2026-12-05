@@ -43,6 +43,10 @@ program
     "Show planned file and dependency changes without writing"
   )
   .option("--registry <url>", "Custom registry URL")
+  .option(
+    "--allow-untrusted-registry",
+    "Allow installing unsigned files from a custom registry"
+  )
   .option("--skip-dependencies", "Do not install missing npm dependencies")
   .option("--overwrite", "Overwrite existing files", false)
   .action(add);

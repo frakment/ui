@@ -8,11 +8,20 @@ import ora from "ora";
 import { findProjectRoot } from "../utils/detect.ts";
 import { logger } from "../utils/logger.ts";
 import {
+  fetchRegistryResponse,
+  readLimitedResponse,
+} from "../utils/registry-http.ts";
+import type { RegistryTrustPolicy } from "./add.ts";
+import {
+  customRegistryManifestSource,
   fetchSignedRegistryManifest,
   isOfficialRegistryUrl,
+  resolveRegistryTrustPolicy,
   resolveRegistryUrl,
   verifySignedRegistryFile,
 } from "./add.ts";
+
+const maxRegistryIndexBytes = 10 * 1024 * 1024;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -50,10 +59,15 @@ export async function list(options: { registry?: string }) {
   }
 
   let registryUrl: string;
+  let registryTrust: RegistryTrustPolicy | undefined;
   try {
     const configRaw = await readFile(configPath, "utf-8");
     const config = JSON.parse(configRaw.replace(/^\uFEFF/u, ""));
     registryUrl = resolveRegistryUrl(config, options);
+    registryTrust = resolveRegistryTrustPolicy(config.registryTrust);
+    if (registryTrust && isOfficialRegistryUrl(registryUrl)) {
+      throw new Error("registryTrust is only supported for custom registries");
+    }
   } catch (error) {
     logger.error(
       error instanceof Error ? error.message : "Invalid components.json."
@@ -66,28 +80,36 @@ export async function list(options: { registry?: string }) {
     components: Array<{ name: string; description?: string }>;
   };
   try {
-    const manifest = isOfficialRegistryUrl(registryUrl)
+    const registryHostname = new URL(registryUrl).host;
+    const isOfficialRegistry = isOfficialRegistryUrl(registryUrl);
+    const manifest = isOfficialRegistry
       ? await fetchSignedRegistryManifest()
-      : undefined;
-    if (!manifest) {
-      logger.warn(
-        "Custom registry is not covered by Frakment's Sigstore signature."
+      : registryTrust
+        ? await fetchSignedRegistryManifest(
+            customRegistryManifestSource(registryUrl, registryTrust)
+          )
+        : undefined;
+    if (manifest) {
+      logger.info(
+        `Registry ${registryHostname}: ${isOfficialRegistry ? "Frakment" : registryTrust?.certificateIdentityURI} Sigstore signature verified.`
       );
+    } else {
+      logger.warn(`Registry ${registryHostname}: signature not verified.`);
     }
-    const res = await fetch(`${registryUrl}/index.json`, {
-      signal: AbortSignal.timeout(30_000),
-    });
+    const indexUrl = `${registryUrl}/index.json`;
+    const res = await fetchRegistryResponse(
+      indexUrl,
+      AbortSignal.timeout(30_000)
+    );
     if (!res.ok) {
+      await res.body?.cancel();
       throw new Error(`HTTP ${res.status}`);
     }
-    const raw = await res.text();
-    if (Buffer.byteLength(raw, "utf8") > 10 * 1024 * 1024) {
-      throw new Error("Registry index response is too large");
-    }
+    const raw = await readLimitedResponse(res, maxRegistryIndexBytes, indexUrl);
     if (manifest) {
       verifySignedRegistryFile("index.json", raw, manifest);
     }
-    const response: unknown = JSON.parse(raw);
+    const response: unknown = JSON.parse(raw.toString("utf8"));
     if (!isRegistryIndex(response)) {
       throw new Error("Registry index has an invalid shape");
     }

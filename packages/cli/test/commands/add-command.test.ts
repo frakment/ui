@@ -60,27 +60,45 @@ describe("frakment add", () => {
       const pathKey =
         Object.keys(process.env).find((key) => key.toLowerCase() === "path") ??
         "PATH";
-      const child = spawn(process.execPath, [cliPath, "add", "button"], {
-        cwd: projectRoot,
-        env: {
-          ...process.env,
-          [pathKey]: [binPath, process.env[pathKey] ?? ""].join(path.delimiter),
-        },
-      });
-      const output: string[] = [];
-      child.stdout?.on("data", (chunk: Buffer) =>
-        output.push(chunk.toString())
-      );
-      child.stderr?.on("data", (chunk: Buffer) =>
-        output.push(chunk.toString())
-      );
-      const status = await new Promise<number | null>((resolve, reject) => {
-        child.once("error", reject);
-        child.once("close", resolve);
-      });
+      const runAdd = async (args: string[]) => {
+        const child = spawn(
+          process.execPath,
+          [cliPath, "add", "button", ...args],
+          {
+            cwd: projectRoot,
+            env: {
+              ...process.env,
+              [pathKey]: [binPath, process.env[pathKey] ?? ""].join(
+                path.delimiter
+              ),
+            },
+          }
+        );
+        const output: string[] = [];
+        child.stdout?.on("data", (chunk: Buffer) =>
+          output.push(chunk.toString())
+        );
+        child.stderr?.on("data", (chunk: Buffer) =>
+          output.push(chunk.toString())
+        );
+        const status = await new Promise<number | null>((resolve, reject) => {
+          child.once("error", reject);
+          child.once("close", resolve);
+        });
+        return { output: output.join(""), status };
+      };
 
-      expect(status).toBe(1);
-      expect(output.join("")).toContain("Failed to install dependencies.");
+      const untrustedRun = await runAdd([]);
+      expect(untrustedRun.status).toBe(1);
+      expect(untrustedRun.output).toContain(`127.0.0.1:${address.port}`);
+      expect(untrustedRun.output).toContain("signature trust");
+      expect(
+        existsSync(path.join(projectRoot, "components/ui/button.tsx"))
+      ).toBe(false);
+
+      const allowedRun = await runAdd(["--allow-untrusted-registry"]);
+      expect(allowedRun.status).toBe(1);
+      expect(allowedRun.output).toContain("Failed to install dependencies.");
       expect(
         existsSync(path.join(projectRoot, "components/ui/button.tsx"))
       ).toBe(true);

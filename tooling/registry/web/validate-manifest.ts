@@ -2,17 +2,16 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import Ajv from "ajv/dist/2020.js";
-import addFormats from "ajv-formats";
 
 const rootDir = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../../../apps"
 );
 
-const { validRange } = createRequire(path.join(rootDir, "package.json"))(
-  "semver"
-);
+const require = createRequire(path.join(rootDir, "package.json"));
+const Ajv = require("ajv/dist/2020.js");
+const addFormats = require("ajv-formats");
+const { validRange } = require("semver");
 
 export function validateManifest(schema, manifest) {
   const errors = [];

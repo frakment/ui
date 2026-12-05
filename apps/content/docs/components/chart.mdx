@@ -1,0 +1,368 @@
+---
+title: Chart
+description: Responsive charts for comparing values, trends, distributions, and flows.
+---
+
+import { ChartArea } from "@/examples/chart-area";
+import { ChartAreaAxes } from "@/examples/chart-area-axes";
+import { ChartAreaExpand } from "@/examples/chart-area-expand";
+import { ChartAreaGradient } from "@/examples/chart-area-gradient";
+import { ChartAreaIcons } from "@/examples/chart-area-icons";
+import { ChartAreaLegend } from "@/examples/chart-area-legend";
+import { ChartAreaStacked } from "@/examples/chart-area-stacked";
+import { ChartBarAxis } from "@/examples/chart-bar-axis";
+import { ChartBarGrid } from "@/examples/chart-bar-grid";
+import { ChartBarLegend } from "@/examples/chart-bar-legend";
+import { ChartBarTooltip } from "@/examples/chart-bar-tooltip";
+import { ChartExample } from "@/examples/chart-example";
+import { ChartInteractive } from "@/examples/chart-interactive";
+import { ChartLine } from "@/examples/chart-line";
+import { ChartPie } from "@/examples/chart-pie";
+import { ChartRadar } from "@/examples/chart-radar";
+import { ChartRadial } from "@/examples/chart-radial";
+import { ChartContainer } from "@/components/ui/chart";
+
+<ComponentPreview
+  className="border-0 rounded-none"
+  hideCode
+  name="chart-interactive"
+  previewClassName="h-auto min-h-0 p-0 sm:p-0"
+>
+  <ChartInteractive />
+</ComponentPreview>
+
+Charts display data as interactive SVG graphics with configurable scales, series, labels, and responsive sizing.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx frakment add chart
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+  <Steps className="mb-0 pt-2">
+    <Step>Copy the chart source into your project.</Step>
+
+    <ComponentSource name="chart" title="components/ui/chart.tsx" />
+
+    <Step>Update import paths to match your project setup.</Step>
+  </Steps>
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+Define a configuration for each data series and render a chart inside `ChartContainer`.
+
+```tsx title="chart.tsx"
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ChartContainer,
+  XAxis,
+  type ChartConfig,
+} from "@/components/ui/chart";
+
+const config = {
+  desktop: { label: "Desktop", color: "var(--chart-1)" },
+  mobile: { label: "Mobile", color: "var(--chart-2)" },
+} satisfies ChartConfig;
+
+const data = [
+  { month: "January", desktop: 186, mobile: 80 },
+  { month: "February", desktop: 305, mobile: 200 },
+  { month: "March", desktop: 237, mobile: 120 },
+];
+
+export function UsageChart() {
+  return (
+    <ChartContainer className="h-[240px] w-full" config={config}>
+      <BarChart data={data}>
+        <CartesianGrid vertical={false} />
+        <XAxis dataKey="month" />
+        <Bar dataKey="desktop" fill="var(--color-desktop)" />
+        <Bar dataKey="mobile" fill="var(--color-mobile)" />
+      </BarChart>
+    </ChartContainer>
+  );
+}
+```
+
+Set a height on the chart or its container so responsive sizing has space to render.
+
+## Bar chart examples
+
+### Axes
+
+<ComponentPreview name="chart-bar-axis" title="chart-bar-axis.tsx" src="examples/chart-bar-axis.tsx">
+  <ChartBarAxis />
+</ComponentPreview>
+
+### Grid
+
+<ComponentPreview name="chart-bar-grid" title="chart-bar-grid.tsx" src="examples/chart-bar-grid.tsx">
+  <ChartBarGrid />
+</ComponentPreview>
+
+### Legend
+
+<ComponentPreview name="chart-bar-legend" title="chart-bar-legend.tsx" src="examples/chart-bar-legend.tsx">
+  <ChartBarLegend />
+</ComponentPreview>
+
+### Tooltip
+
+<ComponentPreview name="chart-bar-tooltip" title="chart-bar-tooltip.tsx" src="examples/chart-bar-tooltip.tsx">
+  <ChartBarTooltip />
+</ComponentPreview>
+
+### Multiple series
+
+<ComponentPreview name="chart-example" title="chart-example.tsx" src="examples/chart-example.tsx">
+  <ChartExample />
+</ComponentPreview>
+
+## Area, line, and polar examples
+
+### Area
+
+<ComponentPreview name="chart-area" title="chart-area.tsx" src="examples/chart-area.tsx">
+  <ChartArea />
+</ComponentPreview>
+
+### Area with legend
+
+<ComponentPreview name="chart-area-legend" title="chart-area-legend.tsx" src="examples/chart-area-legend.tsx">
+  <ChartAreaLegend />
+</ComponentPreview>
+
+### Stacked area
+
+<ComponentPreview name="chart-area-stacked" title="chart-area-stacked.tsx" src="examples/chart-area-stacked.tsx">
+  <ChartAreaStacked />
+</ComponentPreview>
+
+### Expanded stacked area
+
+<ComponentPreview name="chart-area-expand" title="chart-area-expand.tsx" src="examples/chart-area-expand.tsx">
+  <ChartAreaExpand />
+</ComponentPreview>
+
+### Area with icon legend
+
+<ComponentPreview name="chart-area-icons" title="chart-area-icons.tsx" src="examples/chart-area-icons.tsx">
+  <ChartAreaIcons />
+</ComponentPreview>
+
+### Area with gradient
+
+<ComponentPreview name="chart-area-gradient" title="chart-area-gradient.tsx" src="examples/chart-area-gradient.tsx">
+  <ChartAreaGradient />
+</ComponentPreview>
+
+### Customized axes
+
+<ComponentPreview name="chart-area-axes" title="chart-area-axes.tsx" src="examples/chart-area-axes.tsx">
+  <ChartAreaAxes />
+</ComponentPreview>
+
+### Line
+
+<ComponentPreview name="chart-line" title="chart-line.tsx" src="examples/chart-line.tsx">
+  <ChartLine />
+</ComponentPreview>
+
+### Pie
+
+<ComponentPreview name="chart-pie" title="chart-pie.tsx" src="examples/chart-pie.tsx">
+  <ChartPie />
+</ComponentPreview>
+
+### Radar
+
+<ComponentPreview name="chart-radar" title="chart-radar.tsx" src="examples/chart-radar.tsx">
+  <ChartRadar />
+</ComponentPreview>
+
+### Radial bar
+
+<ComponentPreview name="chart-radial" title="chart-radial.tsx" src="examples/chart-radial.tsx">
+  <ChartRadial />
+</ComponentPreview>
+
+## Chart families
+
+Use the chart root that matches the data layout, then compose it with the relevant series and axis components.
+
+| Family | Root | Series |
+| :-- | :-- | :-- |
+| Cartesian | `BarChart`, `LineChart`, `AreaChart`, `ComposedChart`, `ScatterChart` | `Bar`, `Line`, `Area`, `Scatter` |
+| Polar | `PieChart`, `RadarChart`, `RadialBarChart` | `Pie`, `Radar`, `RadialBar` |
+| Funnel | `FunnelChart` | `Funnel` |
+| Hierarchical | `Treemap`, `SunburstChart` | Data is supplied to the root |
+| Flow | `Sankey` | Nodes and links are supplied to the root |
+
+## Tooltips and legends
+
+`ChartTooltip` displays the active data point and accepts custom content through its `content` prop.
+
+`ChartTooltipContent` formats tooltip labels and values using the series configuration.
+
+`ChartLegend` renders configured series labels, and its default content toggles series visibility when selected.
+
+```tsx
+<ChartTooltip content={<ChartTooltipContent />} />
+<ChartLegend content={<ChartLegendContent />} />
+```
+
+## Interaction and accessibility
+
+Use `Brush` to select a visible data range and pass the same `syncId` to charts that should share an active index.
+
+Charts with `accessibilityLayer` enabled support arrow-key navigation and expose a chart role and description.
+
+Series marks support pointer interaction, keyboard focus, and accessible labels.
+
+Series animate from zero on initial render, while tooltips follow active marks smoothly; users who prefer reduced motion see the final values immediately.
+
+Hovered bars transition smoothly to the accent background color, and the tooltip cursor guide is hidden by default.
+
+Set the tooltip's `cursor` prop to show a solid vertical guide.
+
+## Animation
+
+Chart roots accept Frakment's `motion` prop to set the initial animation duration and easing for the chart.
+
+```tsx
+<BarChart data={data} motion="800ms ease-out">
+  <Bar dataKey="desktop" />
+</BarChart>
+```
+
+The value uses a duration followed by an optional CSS easing, and `motion="off"` disables animation.
+
+The user's reduced-motion preference always disables chart animation.
+
+The root `motion` value takes precedence over the root `animationDuration` prop, while series-level `animationDuration` and `animationEasing` props override the timing for that series.
+
+Set `isAnimationActive={false}` on a series to disable its animation, or set it on the chart root to disable all series animations.
+
+## Agent skill
+
+<ComponentAgentSkill name="chart" />
+
+## API
+
+### ChartContainer
+
+<PropsTable
+  rows={[
+    { name: "config", type: "ChartConfig", required: true, description: "Labels, colors, and icons keyed by series data key." },
+    { name: "accessibilityLayer", type: "boolean", default: "true", description: "Adds a group role to the chart container." },
+    { name: "className", type: "string", description: "Classes applied to the chart container." },
+    { name: "id", type: "string", description: "Sets the chart container identifier." },
+  ]}
+/>
+
+### Chart roots
+
+`BarChart`, `LineChart`, `AreaChart`, `ComposedChart`, `ScatterChart`, `PieChart`, `RadarChart`, `RadialBarChart`, `FunnelChart`, `Treemap`, `Sankey`, and `SunburstChart` accept the following shared props.
+
+All chart roots also accept standard `<div>` props, while the `data` shape and family-specific options vary by chart.
+
+<PropsTable
+  rows={[
+    { name: "data", type: "Chart-family-specific data", description: "Supplies the data rows or data object for the selected chart family." },
+    { name: "width", type: "number | string", default: "100%", description: "Chart width." },
+    { name: "height", type: "number | string", default: "100%", description: "Chart height." },
+    { name: "margin", type: "{ top, right, bottom, left }", description: "Space between the plot and chart edges." },
+    { name: "barCategoryGap", type: "number | string", description: "Sets the gap between bar categories." },
+    { name: "barGap", type: "number | string", description: "Sets the gap between bars in a category." },
+    { name: "barSize", type: "number | string", description: "Sets the bar width." },
+    { name: "maxBarSize", type: "number", description: "Caps the bar width." },
+    { name: "type", type: '"linear" | "monotone" | "step" | "stepAfter" | "stepBefore"', description: "Sets line or area interpolation." },
+    { name: "motion", type: "string", description: "Frakment Motion duration and CSS easing for the initial animation; pass off to disable." },
+    { name: "responsive", type: "boolean", default: "true", description: "Measures the chart container when its size changes." },
+    { name: "isAnimationActive", type: "boolean", default: "true", description: "Animates data marks from zero on initial render unless reduced motion is preferred." },
+    { name: "animationDuration", type: "number", default: "1200", description: "Sets the duration of the initial chart animation in milliseconds." },
+    { name: "stackOffset", type: '"expand" | "none"', default: '"none"', description: "Normalizes stacked values to a 100% scale when set to expand." },
+    { name: "accessibilityLayer", type: "boolean", default: "true", description: "Enables chart keyboard navigation." },
+    { name: "syncId", type: "string", description: "Synchronizes active data indices across charts with the same identifier." },
+    { name: "desc", type: "string", description: "Provides an accessible description for the chart." },
+  ]}
+/>
+
+### Cartesian axes and grid
+
+`XAxis` and `YAxis` support `dataKey`, `type`, `domain`, `ticks`, `tickCount`, `tickFormatter`, `tick`, `tickLine`, `axisLine`, `tickMargin`, `tickSize`, `minTickGap`, `angle`, `orientation`, `hide`, and `label`.
+
+`ZAxis` configures bubble size with `dataKey` and `range`.
+
+`CartesianGrid` accepts `horizontal`, `vertical`, `horizontalPoints`, `verticalPoints`, `stroke`, and `strokeDasharray`.
+
+### Series
+
+`Bar`, `Line`, `Area`, `Scatter`, `Pie`, `Radar`, `RadialBar`, and `Funnel` accept `dataKey`, `data`, `name`, `fill`, `fillOpacity`, `stroke`, `strokeWidth`, `strokeDasharray`, `unit`, `label`, `shape`, `animationDuration`, `animationEasing`, and `isAnimationActive`.
+
+`Bar` also accepts `barSize`, `barCategoryGap`, `barGap`, `maxBarSize`, `radius`, and `stackId`.
+
+`Line` and `Area` accept `type`, `dot`, `activeDot`, `connectNulls`, and `baseValue`; `Area` also accepts `stackId`.
+
+`Pie` accepts `cx`, `cy`, `innerRadius`, `outerRadius`, `startAngle`, `endAngle`, and `paddingAngle`.
+
+`Radar` accepts `angle`, and `RadialBar` accepts `innerRadius`, `startAngle`, `endAngle`, `barSize`, and `background`.
+
+### Shared components
+
+`ResponsiveContainer` accepts `width`, `height`, `aspect`, `minWidth`, `minHeight`, `maxHeight`, `debounce`, and `onResize`.
+
+`Brush` accepts `dataKey`, `startIndex`, `endIndex`, `height`, `travellerWidth`, and `onChange`.
+
+`ChartTooltip` and `ChartLegend` accept custom `content`; use `ChartTooltipContent` and `ChartLegendContent` for configured defaults.
+
+`ReferenceLine`, `ReferenceArea`, and `ReferenceDot` add values and annotations to Cartesian charts.
+
+`PolarGrid`, `PolarAngleAxis`, and `PolarRadiusAxis` compose polar charts.
+
+`Label`, `LabelList`, `ErrorBar`, `Cell`, and `Customized` add per-mark labels, values, and custom rendering.
+
+### Hierarchical charts
+
+`Treemap` accepts a flat or nested data array with `value` and `name` fields by default, and supports `dataKey`, `nameKey`, `aspectRatio`, `padding`, and custom content.
+
+`SunburstChart` accepts nested data with `name`, `value`, and `children` fields, and supports `innerRadius`, `startAngle`, and `endAngle`.
+
+### Flow charts
+
+`Sankey` accepts `nodes` and `links` in its data object, and supports node width, node padding, alignment, link curvature, and custom node and link renderers.
+
+## Reference
+
+### ChartConfig
+
+`ChartConfig` is a record keyed by series data key.
+
+| Property | Type | Description |
+| :-- | :-- | :-- |
+| `label` | `ReactNode` | Display name used by tooltips and legends. |
+| `color` | `string` | Color exposed as `--color-{dataKey}` inside the chart container. |
+| `icon` | `ComponentType` | Icon used by the default legend content. |
+
+### Hooks
+
+`useChartWidth` and `useChartHeight` return the measured chart dimensions inside a chart.
+
+`useActiveTooltipLabel` returns the active tooltip label.
+
+`useActiveTooltipDataPoints` returns the active tooltip payload.

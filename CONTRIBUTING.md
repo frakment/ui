@@ -248,7 +248,7 @@ import { X } from "@/components/ui/x";
 
 ### Reference
 
-`apps/content/docs/components/web/button.mdx` is the reference implementation. Copy its structure, not its content.
+`apps/content/docs/components/button.mdx` is the reference implementation. Copy its structure, not its content.
 
 ### Rules
 
@@ -423,8 +423,8 @@ Rules:
 
 Create `apps/content/docs/{category}/<name>.mdx`. Template: see [Docs style](#docs-style) above. Reference:
 
-- Simple: `apps/content/docs/components/web/button.mdx`
-- Composed: `apps/content/docs/composites/login-form.mdx`
+- Simple: `apps/content/docs/components/button.mdx`
+- Composed: `apps/content/docs/blocks/login-form.mdx`
 - Utility: `apps/content/docs/utilities/shimmer.mdx`
 
 The `<ComponentPreview>` `src` prop must point at the example file. Without it, the Code tab shows the component source instead of the usage example.

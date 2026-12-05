@@ -12,7 +12,7 @@ const navItems = [
   { href: ROUTES.DOCS, label: "Docs" },
   { href: ROUTES.docsComponents, label: "Components" },
   { href: ROUTES.docsAiElements, label: "AI Elements" },
-  { href: ROUTES.docsComposites, label: "Composites" },
+  { href: ROUTES.docsBlocks, label: "Blocks" },
 ];
 
 export const SiteHeader = () => (

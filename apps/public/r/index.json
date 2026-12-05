@@ -16,6 +16,34 @@
     },
     {
       "deprecated": false,
+      "description": "An inline calendar for browsing months and selecting dates or ranges.",
+      "name": "calendar",
+      "title": "Calendar",
+      "version": "0.0.0"
+    },
+    {
+      "deprecated": false,
+      "description": "A responsive, accessible carousel for navigating grouped content.",
+      "name": "carousel",
+      "title": "Carousel",
+      "version": "0.0.0"
+    },
+    {
+      "deprecated": false,
+      "description": "Responsive SVG charts with Cartesian, polar, and hierarchical visualizations.",
+      "name": "chart",
+      "title": "Chart",
+      "version": "0.0.0"
+    },
+    {
+      "deprecated": false,
+      "description": "Semantic table primitives for structured content and actions.",
+      "name": "table",
+      "title": "Table",
+      "version": "0.0.0"
+    },
+    {
+      "deprecated": false,
       "description": "A popup that displays content anchored to a trigger.",
       "name": "popover",
       "title": "Popover",
@@ -75,6 +103,13 @@
       "description": "A composable input wrapper with inline addons, buttons, and text groups.",
       "name": "input-group",
       "title": "Input Group",
+      "version": "0.0.0"
+    },
+    {
+      "deprecated": false,
+      "description": "Displays keyboard keys and key combinations.",
+      "name": "kbd",
+      "title": "Kbd",
       "version": "0.0.0"
     },
     {
@@ -152,6 +187,13 @@
       "description": "A visual divider between content sections.",
       "name": "separator",
       "title": "Separator",
+      "version": "0.0.0"
+    },
+    {
+      "deprecated": false,
+      "description": "Maintains a fixed width-to-height ratio for its content.",
+      "name": "aspect-ratio",
+      "title": "Aspect Ratio",
       "version": "0.0.0"
     },
     {
@@ -285,6 +327,20 @@
       "description": "A modal dialog with focus management and keyboard dismissal.",
       "name": "dialog",
       "title": "Dialog",
+      "version": "0.0.0"
+    },
+    {
+      "deprecated": false,
+      "description": "A searchable command list with grouped options and keyboard navigation.",
+      "name": "command",
+      "title": "Command",
+      "version": "0.0.0"
+    },
+    {
+      "deprecated": false,
+      "description": "A swipeable modal panel that slides in from the edge of the screen.",
+      "name": "drawer",
+      "title": "Drawer",
       "version": "0.0.0"
     },
     {

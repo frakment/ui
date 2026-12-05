@@ -37,8 +37,8 @@ const items = [
   },
   {
     content:
-      "A primitive is one file with one concern (button, input). A composition wires primitives into a tutorial (chat, terminal, plan). Only primitives install via CLI. Compositions are recipes you follow.",
-    trigger: "What is the difference between a primitive and a composition?",
+      "A primitive is one focused component (button, input). A block combines components into a larger UI pattern (chat, terminal, plan). Only primitives install via the CLI; blocks are examples to adapt.",
+    trigger: "What is the difference between a primitive and a block?",
     value: "fifth",
   },
   {

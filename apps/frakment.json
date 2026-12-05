@@ -24,6 +24,46 @@
       "type": "registry:ui"
     },
     {
+      "name": "calendar",
+      "title": "Calendar",
+      "description": "An inline calendar for browsing months and selecting dates or ranges.",
+      "source": "registry/calendar.tsx",
+      "target": "components/ui/calendar.tsx",
+      "dependencies": [],
+      "registryDependencies": [],
+      "type": "registry:ui"
+    },
+    {
+      "name": "carousel",
+      "title": "Carousel",
+      "description": "A responsive, accessible carousel for navigating grouped content.",
+      "source": "registry/carousel.tsx",
+      "target": "components/ui/carousel.tsx",
+      "dependencies": [],
+      "registryDependencies": [],
+      "type": "registry:ui"
+    },
+    {
+      "name": "chart",
+      "title": "Chart",
+      "description": "Responsive SVG charts with Cartesian, polar, and hierarchical visualizations.",
+      "source": "registry/chart.tsx",
+      "target": "components/ui/chart.tsx",
+      "dependencies": [],
+      "registryDependencies": [],
+      "type": "registry:ui"
+    },
+    {
+      "name": "table",
+      "title": "Table",
+      "description": "Semantic table primitives for structured content and actions.",
+      "source": "registry/table.tsx",
+      "target": "components/ui/table.tsx",
+      "dependencies": [],
+      "registryDependencies": [],
+      "type": "registry:ui"
+    },
+    {
       "name": "popover",
       "title": "Popover",
       "description": "A popup that displays content anchored to a trigger.",
@@ -111,6 +151,16 @@
       "target": "components/ui/input-group.tsx",
       "dependencies": ["class-variance-authority@^0.7.1"],
       "registryDependencies": ["button", "input", "textarea"],
+      "type": "registry:ui"
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "description": "Displays keyboard keys and key combinations.",
+      "source": "registry/kbd.tsx",
+      "target": "components/ui/kbd.tsx",
+      "dependencies": [],
+      "registryDependencies": [],
       "type": "registry:ui"
     },
     {
@@ -252,6 +302,16 @@
       "source": "registry/separator.tsx",
       "target": "components/ui/separator.tsx",
       "dependencies": [],
+      "type": "registry:ui"
+    },
+    {
+      "name": "aspect-ratio",
+      "title": "Aspect Ratio",
+      "description": "Maintains a fixed width-to-height ratio for its content.",
+      "source": "registry/aspect-ratio.tsx",
+      "target": "components/ui/aspect-ratio.tsx",
+      "dependencies": [],
+      "registryDependencies": [],
       "type": "registry:ui"
     },
     {
@@ -443,6 +503,26 @@
       "source": "registry/dialog.tsx",
       "target": "components/ui/dialog.tsx",
       "dependencies": ["lucide-react@^1.69.0"],
+      "registryDependencies": [],
+      "type": "registry:ui"
+    },
+    {
+      "name": "command",
+      "title": "Command",
+      "description": "A searchable command list with grouped options and keyboard navigation.",
+      "source": "registry/command.tsx",
+      "target": "components/ui/command.tsx",
+      "dependencies": [],
+      "registryDependencies": ["dialog"],
+      "type": "registry:ui"
+    },
+    {
+      "name": "drawer",
+      "title": "Drawer",
+      "description": "A swipeable modal panel that slides in from the edge of the screen.",
+      "source": "registry/drawer.tsx",
+      "target": "components/ui/drawer.tsx",
+      "dependencies": [],
       "registryDependencies": [],
       "type": "registry:ui"
     },

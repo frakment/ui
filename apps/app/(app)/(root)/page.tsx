@@ -70,9 +70,9 @@ export default function IndexPage() {
             </h1>
 
             <p className="text-muted-foreground mb-2 max-w-140 text-sm leading-tight text-pretty lg:text-base">
-              Start with ready-to-use components and blocks, then adapt the
-              details to fit your product. Explore practical examples and find a
-              clear path from idea to interface.
+              Composable React UI with built-in, customizable styling and
+              motion—no animation library required. AI agents can discover and
+              compose components through MCP.
             </p>
 
             <HomeCtas />

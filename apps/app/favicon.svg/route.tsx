@@ -1,40 +1,29 @@
-export const GET = (request: Request) => {
-  const prefersDark = request.headers.get("Sec-CH-Prefers-Color-Scheme");
-  const color = prefersDark === "light" ? "#000000" : "#ffffff";
+const frakmentMarkFaviconPaths = [
+  "M31.8974 14.1783C31.9652 14.7762 32 15.384 32 16C32 16.1973 31.9964 16.3937 31.9893 16.5893L16.5893 31.9893C16.3937 31.9964 16.1973 32 16 32C15.384 32 14.7762 31.9652 14.1783 31.8974L31.8974 14.1783Z",
+  "M16 0C23.1679 0 29.2349 4.71347 31.2706 11.21L11.21 31.2706C4.71347 29.2349 0 23.1679 0 16C0 7.16344 7.16344 0 16 0Z",
+  "M31.2176 20.9562C29.639 25.8063 25.8063 29.639 20.9562 31.2176L31.2176 20.9562Z",
+];
 
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2352.5 -1047.5 12570 12570" fill="none">
-      <path
-        d="M2632 500C2632 223.858 2855.86 0 3132 0H7365C7641.14 0 7865 223.858 7865 500V2140C7865 2416.14 7641.14 2640 7365 2640H3132C2855.86 2640 2632 2416.14 2632 2140V500Z"
-        fill="${color}"
-      />
-      <path
-        d="M2616 5721C2616 5444.86 2839.86 5221 3116 5221H4756C5032.14 5221 5256 5444.86 5256 5721V7361C5256 7637.14 5032.14 7861 4756 7861H3116C2839.86 7861 2616 7637.14 2616 7361V5721Z"
-        fill="${color}"
-      />
-      <path
-        d="M0 3113C0 2836.86 223.858 2613 500 2613H2140C2416.14 2613 2640 2836.86 2640 3113V4753C2640 5029.14 2416.14 5253 2140 5253H500C223.858 5253 0 5029.14 0 4753V3113Z"
-        fill="${color}"
-      />
-      <path
-        d="M0 8335C0 8058.86 223.858 7835 500 7835H2140C2416.14 7835 2640 8058.86 2640 8335V9975C2640 10251.1 2416.14 10475 2140 10475H500C223.858 10475 0 10251.1 0 9975V8335Z"
-        fill="${color}"
-      />
-      <path
-        d="M3179.75 7824.76L3141.03 7860.33C3129.3 7859.45 3117.45 7859 3105.5 7859C2849.67 7859 2642.04 8065.38 2640.02 8320.73L2585.48 8370.84L2095 7837.08L2098.25 7834.1C2115.4 7836.01 2132.84 7837 2150.5 7837C2407.59 7837 2616 7628.59 2616 7371.5C2616 7367.15 2615.94 7362.81 2615.82 7358.49L2689.26 7291L3179.75 7824.76Z"
-        fill="${color}"
-      />
-      <path
-        d="M3179.76 2630.76L3168.13 2641.45C3147 2638.52 3125.43 2637 3103.5 2637C2846.41 2637 2638 2845.41 2638 3102.5C2638 3111.04 2638.23 3119.53 2638.69 3127.96L2585.5 3176.84L2095.02 2643.08L2129.34 2611.53C2141.6 2612.5 2153.99 2613 2166.5 2613C2422.87 2613 2630.84 2405.74 2631.99 2149.64L2689.28 2097L3179.76 2630.76Z"
-        fill="${color}"
-      />
-    </svg>
-  `;
+const size = 32;
+const viewBox = "0 0 32 32";
+const padding = 2;
+const markScale = (size - padding * 2) / size;
+const lightModeColor = "#000000";
+const darkModeColor = "#E5E5E5";
+
+export const GET = () => {
+  const paths = frakmentMarkFaviconPaths
+    .map((d) => `<path d="${d}" fill="${lightModeColor}"/>`)
+    .join("");
+
+  const style = `<style>:root{color-scheme:light dark}path{fill:${lightModeColor}}@media (prefers-color-scheme:dark){path{fill:${darkModeColor}}}</style>`;
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="${viewBox}" fill="none">${style}<g transform="translate(${padding} ${padding}) scale(${markScale})">${paths}</g></svg>`;
 
   return new Response(svg, {
     headers: {
-      "Cache-Control": "public, max-age=0, must-revalidate",
       "Content-Type": "image/svg+xml",
+      "Cache-Control": "public, max-age=31536000, immutable",
     },
   });
 };

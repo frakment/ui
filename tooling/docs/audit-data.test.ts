@@ -20,14 +20,15 @@ const createFixture = () => {
     JSON.stringify({ components: [{ name: "button" }] })
   );
   write(
-    "apps/content/docs/components/web/button.mdx",
+    "apps/content/docs/components/button.mdx",
     [
       'import { ButtonDemo } from "@/examples/button-demo";',
       '<ComponentPreview name="button-demo" src="examples/button-demo.tsx">',
       "  <ButtonDemo />",
       "</ComponentPreview>",
       '<ComponentSource name="button" />',
-      "[Button](/docs/components/web/button)",
+      "[Button](/docs/components/button)",
+      "[Legacy button URL](/docs/components/web/button)",
       "```bash",
       "npx frakment add button",
       "```",
@@ -60,17 +61,17 @@ describe("auditDocsData", () => {
   it("reports links, examples, commands, and component pages that drift", async () => {
     const { root, write } = createFixture();
     write(
-      "apps/content/docs/components/web/button.mdx",
+      "apps/content/docs/components/button.mdx",
       [
         'import { MissingDemo } from "@/examples/missing-demo";',
         '<ComponentPreview name="missing" src="examples/missing.tsx" />',
         '<ComponentSource name="missing" />',
-        "[Missing](/docs/components/web/missing)",
+        "[Missing](/docs/components/missing)",
         "npx frakment add missing",
       ].join("\n")
     );
     write(
-      "apps/content/docs/components/web/unknown.mdx",
+      "apps/content/docs/components/unknown.mdx",
       "Unknown component page."
     );
 

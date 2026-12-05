@@ -16,7 +16,7 @@ import { SliderSkeletonDemo } from "@/examples/slider-skeleton";
 import { SwitchSkeletonDemo } from "@/examples/switch-skeleton";
 import { cn } from "@/lib/utils";
 
-type PreviewCategory = "components" | "composites" | "ai-elements";
+type PreviewCategory = "components" | "blocks" | "ai-elements";
 
 interface ShowcaseItem {
   category: PreviewCategory;
@@ -29,10 +29,10 @@ interface ShowcaseItem {
 
 function getDocsUrl(category: PreviewCategory, id: string): string {
   if (category === "components") {
-    return `/docs/components/web/${id}`;
+    return `/docs/components/${id}`;
   }
-  if (category === "composites") {
-    return `/docs/composites/${id.replace("-brand", "")}`;
+  if (category === "blocks") {
+    return `/docs/blocks/${id.replace("-brand", "")}`;
   }
   if (category === "ai-elements") {
     return `/docs/ai-elements/${id.replace("-demo", "")}`;

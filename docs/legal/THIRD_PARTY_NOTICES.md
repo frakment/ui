@@ -21,14 +21,11 @@ This version list is not a complete license-by-license inventory or a grant of r
 - `@phosphor-icons/react` ^2.1.10
 - `@tailwindcss/postcss` ^4.3.5
 - `@vercel/analytics` ^2.0.1
-- `@web-kits/audio` ^0.2.0
 - `class-variance-authority` ^0.7.1
 - `clsx` ^2.1.1
-- `cmdk` ^1.1.1
 - `fumadocs-core` ^16.19.5
 - `fumadocs-mdx` ^15.6.4
 - `fumadocs-ui` ^16.19.5
-- `input-otp` ^1.5.0
 - `jiti` ^2.7.0
 - `jotai` ^3.0.1
 - `lru-cache` ^11.5.3
@@ -48,8 +45,6 @@ This version list is not a complete license-by-license inventory or a grant of r
 - `tailwind-merge` ^3.7.1
 - `ts-morph` ^28.0.0
 - `use-stick-to-bottom` ^1.1.6
-- `vaul` ^1.1.2
-- `web-haptics` ^0.0.6
 - `zod` ^4.6.7
 
 ---

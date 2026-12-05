@@ -1,0 +1,191 @@
+---
+title: Calendar
+description: An inline calendar for browsing months and selecting dates or ranges.
+---
+
+import { CalendarDemo } from "@/examples/calendar-demo";
+import { CalendarBasic } from "@/examples/calendar-basic";
+import { CalendarRange } from "@/examples/calendar-range";
+import { CalendarCaption } from "@/examples/calendar-caption";
+import { CalendarWithPresets } from "@/examples/calendar-with-presets";
+import { CalendarWithTime } from "@/examples/calendar-with-time";
+import { CalendarBookedDates } from "@/examples/calendar-booked-dates";
+import { CalendarCustomDays } from "@/examples/calendar-custom-days";
+import { CalendarWeekNumbers } from "@/examples/calendar-week-numbers";
+
+<ComponentPreview name="calendar" title="calendar.tsx">
+  <CalendarDemo />
+</ComponentPreview>
+
+Select dates and ranges, navigate months, disable dates, and customize day content.
+
+The calendar uses the runtime's default locale for month names, weekday labels, and accessible date labels.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cli">
+
+```bash
+npx frakment add calendar
+```
+
+  </TabsContent>
+
+  <TabsContent value="manual">
+    <Steps className="mb-0 pt-2">
+      <Step>Copy and paste the following code into your project.</Step>
+
+      <ComponentSource name="calendar" title="components/ui/calendar.tsx" />
+
+      <Step>Update the import paths to match your project setup.</Step>
+    </Steps>
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx title="calendar.tsx"
+import { Calendar } from "@/components/ui/calendar";
+```
+
+```tsx title="calendar.tsx"
+<Calendar mode="single" />
+```
+
+The calendar is uncontrolled by default and starts on the selected date's month when a selection is provided, or the current month otherwise.
+
+Pass `selected` with `onSelect` to control a selection from React state.
+
+```tsx
+"use client";
+
+import * as React from "react";
+import { Calendar } from "@/components/ui/calendar";
+
+export function ControlledCalendar() {
+  const [date, setDate] = React.useState<Date>();
+
+  return <Calendar mode="single" onSelect={setDate} selected={date} />;
+}
+```
+
+In range mode, the first enabled date starts a range, the next enabled date completes it, and selecting a date before the start automatically orders the endpoints.
+
+## Examples
+
+### Basic
+
+<ComponentPreview name="calendar-basic" title="calendar-basic.tsx" src="examples/calendar-basic.tsx">
+  <CalendarBasic />
+</ComponentPreview>
+
+### Date range
+
+Set `mode="range"` and provide a controlled `DateRange` to select a start and end date; after a range is complete, the next selection starts a new range.
+
+<ComponentPreview name="calendar-range" title="calendar-range.tsx" src="examples/calendar-range.tsx">
+  <CalendarRange />
+</ComponentPreview>
+
+### Month dropdown
+
+Set `captionLayout="dropdown"` to choose the month and year directly.
+
+<ComponentPreview name="calendar-caption" title="calendar-caption.tsx" src="examples/calendar-caption.tsx">
+  <CalendarCaption />
+</ComponentPreview>
+
+### Presets
+
+Pair the calendar with buttons to select commonly used dates.
+
+<ComponentPreview name="calendar-with-presets" title="calendar-with-presets.tsx" src="examples/calendar-with-presets.tsx">
+  <CalendarWithPresets />
+</ComponentPreview>
+
+### Date and time
+
+Combine the calendar with time inputs when an appointment needs both values.
+
+<ComponentPreview name="calendar-with-time" title="calendar-with-time.tsx" src="examples/calendar-with-time.tsx">
+  <CalendarWithTime />
+</ComponentPreview>
+
+### Booked dates
+
+Pass a date array or matcher function to `disabled` and use a named modifier with `modifiersClassNames` to style matching dates.
+
+<ComponentPreview name="calendar-booked-dates" title="calendar-booked-dates.tsx" src="examples/calendar-booked-dates.tsx">
+  <CalendarBookedDates />
+</ComponentPreview>
+
+### Custom day content
+
+Use the `DayButton` component slot to render additional information inside a day while preserving its supplied button props and accessibility behavior.
+
+<ComponentPreview name="calendar-custom-days" title="calendar-custom-days.tsx" src="examples/calendar-custom-days.tsx">
+  <CalendarCustomDays />
+</ComponentPreview>
+
+### Week numbers
+
+Set `showWeekNumber` to display ISO week numbers beside each week row.
+
+<ComponentPreview name="calendar-week-numbers" title="calendar-week-numbers.tsx" src="examples/calendar-week-numbers.tsx">
+  <CalendarWeekNumbers />
+</ComponentPreview>
+
+## Navigation and customization
+
+Use the previous and next month buttons to move one month at a time, or set `captionLayout="dropdown"` to choose a month and year directly.
+
+The month dropdown's year list spans 20 years before and after the displayed year, and `formatters.formatMonthDropdown` customizes its month labels.
+
+Use the arrow keys to move focus by one day or one week; disabled dates are skipped in the direction of travel, and focus navigation updates the visible months when needed.
+
+`weekStartsOn` controls the first weekday column, while `fixedWeeks` keeps each displayed month at six rows.
+
+`numberOfMonths` displays consecutive months, and `month` with `onMonthChange` controls the first displayed month.
+
+## Agent skill
+
+<ComponentAgentSkill name="calendar" />
+
+## API Reference
+
+### Calendar
+
+`Calendar` accepts `div` attributes alongside the following props.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `mode` | `"single" \| "range"` | `"single"` | Select a date or a date range. |
+| `selected` | `Date \| DateRange \| undefined` | — | Controlled selected date or range; provide `onSelect` to update it. |
+| `defaultSelected` | `Date \| DateRange` | — | Initial selection for uncontrolled mode. |
+| `onSelect` | `(selection: Date \| DateRange \| undefined) => void` | — | Called when an enabled date changes the selection; the exact value depends on `mode`. |
+| `month` | `Date` | Selected date's month or current month | Controlled first visible month. |
+| `defaultMonth` | `Date` | Selected date's month or current month | Initial first visible month in uncontrolled mode. |
+| `onMonthChange` | `(month: Date) => void` | — | Called with the first day of the new first visible month. |
+| `numberOfMonths` | `number` | `1` | Number of consecutive months to display, with a minimum of one. |
+| `captionLayout` | `"label" \| "dropdown"` | `"label"` | Show a month label or month and year selectors. |
+| `formatters.formatMonthDropdown` | `(date: Date) => string` | Runtime locale month name | Format month options in the month dropdown. |
+| `disabled` | `Date \| readonly Date[] \| (date: Date) => boolean` | — | Prevent matching dates from being selected; disabled dates are skipped during arrow-key focus navigation. |
+| `modifiers` | `Record<string, Date \| readonly Date[] \| (date: Date) => boolean>` | — | Add named date matchers and expose their boolean states to custom day buttons. |
+| `modifiersClassNames` | `Record<string, string>` | — | Apply classes to the matching date cell; target its button with a selector such as `[&>button]:line-through`. |
+| `components.DayButton` | `React.ComponentType<CalendarDayButtonProps>` | Built-in button | Customize each date button; the slot receives the date, display month, modifiers, ref, and button props. |
+| `fixedWeeks` | `boolean` | `false` | Render six week rows for each month. |
+| `showWeekNumber` | `boolean` | `false` | Display ISO week numbers. |
+| `weekStartsOn` | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0` | Set the first weekday column, where `0` is Sunday and `6` is Saturday. |
+| `className` | `string` | — | Additional classes for the calendar container. |
+
+`DateRange` contains optional `from` and `to` dates, and `CalendarDay` provides a date and its displayed month to custom day buttons.
+
+`CalendarModifiers` exposes `disabled`, `outside`, `range_end`, `range_middle`, `range_start`, `selected`, `today`, and any named custom modifiers.
+
+`CalendarProps`, `CalendarDay`, `CalendarModifiers`, `CalendarDayButton`, and `CalendarDayButtonProps` are exported for typed integrations, and `Calendar` also accepts standard `div` attributes.

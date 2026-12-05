@@ -85,14 +85,24 @@ const nextConfig = {
         source: `${ROUTES.docsLibraries}/ai`,
       },
       {
-        destination: ROUTES.docsComposites,
+        destination: ROUTES.docsBlocks,
         permanent: true,
         source: `${ROUTES.DOCS}/modules`,
       },
       {
-        destination: `${ROUTES.docsComposites}/:path*`,
+        destination: `${ROUTES.docsBlocks}/:path*`,
         permanent: true,
         source: `${ROUTES.DOCS}/modules/:path*`,
+      },
+      {
+        destination: ROUTES.docsBlocks,
+        permanent: true,
+        source: `${ROUTES.DOCS}/composites`,
+      },
+      {
+        destination: `${ROUTES.docsBlocks}/:path*`,
+        permanent: true,
+        source: `${ROUTES.DOCS}/composites/:path*`,
       },
       {
         destination: `${ROUTES.DOCS}/:path*.md`,
@@ -100,236 +110,30 @@ const nextConfig = {
         source: `${ROUTES.DOCS}/:path*.mdx`,
       },
       {
-        destination: `${ROUTES.DOCS}/components/web/button`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/button`,
+        destination: `${ROUTES.docsComponents}/:path*`,
+        permanent: true,
+        source: `${ROUTES.docsComponents}/web/:path*`,
       },
       {
-        destination: `${ROUTES.DOCS}/components/web/number-flow`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/number-flow`,
+        destination: `${ROUTES.docsComponents}/message`,
+        permanent: true,
+        source: `${ROUTES.docsComponents}/bubble`,
       },
       {
-        destination: `${ROUTES.DOCS}/components/web/separator`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/separator`,
+        destination: `${ROUTES.docsComponents}/message`,
+        permanent: true,
+        source: `${ROUTES.docsComponents}/message-scroller`,
       },
       {
-        destination: `${ROUTES.DOCS}/components/web/spinner`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/spinner`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/card`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/card`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/pagination`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/pagination`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/marker`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/marker`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/attachment`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/attachment`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/switch`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/switch`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/progress`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/progress`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/dialog`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/dialog`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/item`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/item`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/checkbox`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/checkbox`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/empty`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/empty`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/field`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/field`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/code-block`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/code-block`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/hover-card`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/hover-card`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/tabs`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/tabs`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/textarea`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/textarea`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/slider`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/slider`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/tooltip`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/tooltip`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/button-group`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/button-group`,
+        destination: `${ROUTES.docsComponents}/message`,
+        permanent: true,
+        source: `${ROUTES.docsComponents}/message-animated`,
       },
 
-      {
-        destination: `${ROUTES.DOCS}/components/web/popover`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/popover`,
-      },
-
-      {
-        destination: `${ROUTES.DOCS}/components/web/dropdown-menu`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/dropdown-menu`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/select`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/select`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/badge`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/badge`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/avatar`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/avatar`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/accordion`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/accordion`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/breadcrumb`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/breadcrumb`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/input-otp`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/input-otp`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/input-group`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/input-group`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/input`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/input`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/collapsible`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/collapsible`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/label`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/label`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/message`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/message`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/message`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/bubble`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/message`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/message-scroller`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/message`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/message-animated`,
-      },
       {
         destination: `${ROUTES.DOCS}/components/react/button.md`,
         permanent: false,
         source: `${ROUTES.DOCS}/components/button.md`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/radio-group`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/radio-group`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/sheet`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/sheet`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/toggle`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/toggle`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/toggle-group`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/toggle-group`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/trace`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/trace`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/sonner`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/sonner`,
-      },
-      {
-        destination: `${ROUTES.DOCS}/components/web/slot`,
-        permanent: false,
-        source: `${ROUTES.DOCS}/components/slot`,
       },
     ];
   },

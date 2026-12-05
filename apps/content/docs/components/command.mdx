@@ -1,0 +1,272 @@
+---
+title: Command
+description: A searchable command list with grouped options and keyboard navigation.
+---
+
+import { CommandDemo } from "@/examples/command-demo";
+import { CommandBasic } from "@/examples/command-basic";
+import { CommandWithShortcuts } from "@/examples/command-with-shortcuts";
+import { CommandWithGroups } from "@/examples/command-with-groups";
+import { CommandManyItems } from "@/examples/command-many-items";
+
+<ComponentPreview name="command" title="command-demo.tsx" src="examples/command-demo.tsx">
+  <CommandDemo />
+</ComponentPreview>
+
+Command provides a searchable, keyboard-navigable list with optional dialog support.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx frakment add command
+```
+
+The CLI also installs the Frakment Dialog component used by `CommandDialog`.
+
+</TabsContent>
+
+<TabsContent value="manual">
+  <Steps className="mb-0 pt-2">
+    <Step>Install the Frakment Dialog component and its dependencies by following the [Dialog installation instructions](./dialog).</Step>
+
+    <Step>Copy the Command source into your project.</Step>
+
+    <ComponentSource name="command" title="components/ui/command.tsx" />
+
+    <Step>Update the import paths for Dialog and your class-name utility.</Step>
+  </Steps>
+</TabsContent>
+</CodeTabs>
+
+## Usage
+
+Use `Command` for an inline command list and include `CommandInput`, `CommandList`, and `CommandItem` as its children.
+
+```tsx title="command.tsx"
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+
+export function CommandMenu() {
+  return (
+    <Command>
+      <CommandInput placeholder="Type a command or search..." />
+      <CommandList>
+        <CommandEmpty>No results found.</CommandEmpty>
+        <CommandGroup heading="Suggestions">
+          <CommandItem>Calendar</CommandItem>
+          <CommandItem>Search Emoji</CommandItem>
+        </CommandGroup>
+      </CommandList>
+    </Command>
+  );
+}
+```
+
+### Dialog
+
+Wrap the command list with `CommandDialog` to provide a modal command menu with focus management, Escape dismissal, and a close button.
+
+<ComponentPreview name="command-basic" title="command-basic.tsx" src="examples/command-basic.tsx">
+  <CommandBasic />
+</ComponentPreview>
+
+`CommandDialog` supports controlled `open` and `onOpenChange` props as well as an uncontrolled `defaultOpen` prop.
+
+### Shortcuts
+
+Place `CommandShortcut` inside an item to align its keyboard shortcut to the end of the row.
+
+<ComponentPreview name="command-with-shortcuts" title="command-with-shortcuts.tsx" src="examples/command-with-shortcuts.tsx">
+  <CommandWithShortcuts />
+</ComponentPreview>
+
+### Groups
+
+Group related options with `CommandGroup` and separate sections with `CommandSeparator`.
+
+<ComponentPreview name="command-with-groups" title="command-with-groups.tsx" src="examples/command-with-groups.tsx">
+  <CommandWithGroups />
+</ComponentPreview>
+
+### Many items
+
+The list filters options across groups and hides groups that have no matching items.
+
+<ComponentPreview name="command-many-items" title="command-many-items.tsx" src="examples/command-many-items.tsx">
+  <CommandManyItems />
+</ComponentPreview>
+
+## Search behavior
+
+Search is case-insensitive and ignores leading or trailing whitespace.
+
+An item searches its `value`, visible text, and optional `keywords` by default.
+
+When `value` is omitted, the component derives it from the item's text content; items without text receive an automatically generated value, so set explicit values for icon-only items.
+
+Use unique values when labels repeat or when the value passed to selection callbacks should differ from the label.
+
+Set `disabled` on an item to keep it visible while excluding it from keyboard navigation and selection.
+
+Use `onHighlight` to respond when an enabled item becomes active through keyboard navigation or pointer movement.
+
+When the active value is missing, disabled, or filtered out, the first matching enabled item becomes active.
+
+Items may be rendered through wrapper components, provided those wrappers render `CommandItem` within the `Command` tree.
+
+Provide a custom `filter` function on `Command` to replace the default matching behavior; it receives the item value, normalized search text, and keywords including the visible item text, and must return a positive number to include an item.
+
+```tsx
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
+
+<Command
+  filter={(value, search, keywords = []) =>
+    `${value} ${keywords.join(" ")}`.toLowerCase().includes(search) ? 1 : 0
+  }
+>
+  <CommandInput placeholder="Search..." />
+  <CommandList>
+    <CommandEmpty>No results found.</CommandEmpty>
+    <CommandGroup heading="Actions">
+      <CommandItem value="save" keywords={["document"]}>
+        Save
+      </CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+For a controlled query, keep the input value in state and update it from `onValueChange`.
+
+```tsx
+"use client";
+
+import * as React from "react";
+
+import { Command, CommandInput } from "@/components/ui/command";
+
+export function ControlledCommandInput() {
+  const [query, setQuery] = React.useState("");
+
+  return (
+    <Command>
+      <CommandInput onValueChange={setQuery} value={query} />
+    </Command>
+  );
+}
+```
+
+## Keyboard interaction
+
+| Key | Behavior |
+| :-- | :-- |
+| `ArrowDown` | Activates the next enabled item and wraps to the first item at the end. |
+| `ArrowUp` | Activates the previous enabled item and wraps to the last item at the start. |
+| `Home` | Activates the first enabled item. |
+| `End` | Activates the last enabled item. |
+| `Enter` | Selects the active item. |
+| `Escape` | Closes `CommandDialog`. |
+
+Pointer movement activates enabled items, and clicking an enabled item selects it.
+
+Selecting an item calls its `onSelect` callback first, then the parent `Command` `onSelect` callback; the component does not execute commands automatically.
+
+The active item uses the muted background and foreground theme tokens.
+
+## Agent skill
+
+<ComponentAgentSkill name="command" />
+
+## API Reference
+
+### `Command`
+
+| Prop | Type | Default | Description |
+| :-- | :-- | :-- | :-- |
+| `value` | `string` | — | Controls the active item value. |
+| `defaultValue` | `string` | — | Sets the initial active item value. |
+| `onValueChange` | `(value: string) => void` | — | Fires when the active item changes. |
+| `onSelect` | `(value: string) => void` | — | Fires after an item is selected. |
+| `filter` | `(value: string, search: string, keywords?: string[]) => number` | Case-insensitive substring match | Returns a positive number to include a matching item. |
+| `className` | `string` | — | Adds classes to the command container. |
+
+`Command` accepts the remaining native `div` props.
+
+### `CommandDialog`
+
+| Prop | Type | Default | Description |
+| :-- | :-- | :-- | :-- |
+| `open` | `boolean` | — | Controls whether the dialog is open. |
+| `defaultOpen` | `boolean` | `false` | Sets the initial uncontrolled state. |
+| `onOpenChange` | `(open: boolean) => void` | — | Fires when the dialog opens or closes. |
+| `title` | `string` | `"Command palette"` | Sets the accessible dialog title. |
+| `description` | `string` | `"Search for a command to run."` | Sets the accessible dialog description. |
+| `showCloseButton` | `boolean` | `true` | Shows the dialog close button. |
+| `className` | `string` | — | Adds classes to the dialog content. |
+
+### `CommandInput`
+
+`CommandInput` accepts native input props and adds the following props.
+
+| Prop | Type | Default | Description |
+| :-- | :-- | :-- | :-- |
+| `value` | `string` | Command query | Controls the visible query. |
+| `onValueChange` | `(value: string) => void` | — | Fires when the query changes. |
+| `aria-label` | `string` | `"Search commands"` | Names the search input. |
+
+### `CommandList` and `CommandEmpty`
+
+`CommandList` accepts native `div` props and renders the listbox that contains the command items; its default maximum height is `300px`.
+
+`CommandEmpty` accepts native `div` props and displays its children when the list has no matching items.
+
+### `CommandGroup` and `CommandSeparator`
+
+| Component | Prop | Type | Description |
+| :-- | :-- | :-- | :-- |
+| `CommandGroup` | `heading` | `ReactNode` | Renders an accessible heading for the group. |
+| `CommandSeparator` | — | — | Separates groups and is hidden while a search query is active. |
+
+Both components accept native `div` props.
+
+### `CommandItem` and `CommandShortcut`
+
+| Component | Prop | Type | Default | Description |
+| :-- | :-- | :-- | :-- | :-- |
+| `CommandItem` | `value` | `string` | Visible text | Identifies the item and supplies its searchable value. |
+| `CommandItem` | `keywords` | `string[]` | — | Adds searchable aliases. |
+| `CommandItem` | `disabled` | `boolean` | `false` | Disables pointer and keyboard selection. |
+| `CommandItem` | `onSelect` | `(value: string) => void` | — | Fires when the item is selected. |
+| `CommandItem` | `onHighlight` | `() => void` | — | Fires when the item becomes active. |
+| `CommandShortcut` | `className` | `string` | — | Adds classes to the shortcut label. |
+
+Both components accept their corresponding native `div` or `span` props.
+
+## Accessibility
+
+The search field exposes the combobox role, controls a listbox, and announces the active option through `aria-activedescendant`.
+
+Items that become filtered out and groups without visible results are hidden from assistive technology.
+
+`CommandDialog` inherits Frakment Dialog's focus management, focus return, focus trap, and Escape handling.

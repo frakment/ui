@@ -1,171 +1,75 @@
 "use client";
 
 import type * as React from "react";
-import { useCallback, useEffect, useRef } from "react";
-import { Drawer as DrawerPrimitive } from "vaul";
+
+import {
+  Drawer as BaseDrawer,
+  DrawerClose as BaseDrawerClose,
+  DrawerContent as BaseDrawerContent,
+  DrawerDescription as BaseDrawerDescription,
+  DrawerFooter as BaseDrawerFooter,
+  DrawerHandle as BaseDrawerHandle,
+  DrawerHeader as BaseDrawerHeader,
+  DrawerOverlay as BaseDrawerOverlay,
+  DrawerPortal as BaseDrawerPortal,
+  DrawerTitle as BaseDrawerTitle,
+  DrawerTrigger as BaseDrawerTrigger,
+} from "@/components/ui/drawer";
 import { cn } from "@/lib/utils";
 
 const Drawer = ({
-  onOpenChange,
-  sounds = false,
+  sounds: _sounds,
   ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Root> & {
-  sounds?: boolean;
-}) => {
-  const playOpen = useCallback(() => {}, []);
-  const playClose = useCallback(() => {}, []);
-  const isControlled = props.open !== undefined;
-  const lastOpen = useRef(props.open ?? props.defaultOpen ?? false);
-
-  const playStateSound = useCallback(
-    (open: boolean) => {
-      if (!sounds || open === lastOpen.current) {
-        return;
-      }
-
-      if (open) {
-        playOpen();
-      } else {
-        playClose();
-      }
-
-      lastOpen.current = open;
-    },
-    [playClose, playOpen, sounds]
-  );
-
-  useEffect(() => {
-    if (!isControlled) {
-      return;
-    }
-
-    playStateSound(props.open ?? false);
-  }, [isControlled, playStateSound, props.open]);
-
-  const handleOpenChange = useCallback(
-    (open: boolean) => {
-      playStateSound(open);
-      onOpenChange?.(open);
-    },
-    [onOpenChange, playStateSound]
-  );
-
-  if (!sounds) {
-    return (
-      <DrawerPrimitive.Root
-        data-slot="drawer"
-        onOpenChange={onOpenChange}
-        {...props}
-      />
-    );
-  }
-
-  return (
-    <DrawerPrimitive.Root
-      data-slot="drawer"
-      onOpenChange={handleOpenChange}
-      {...props}
-    />
-  );
-};
-
-const DrawerTrigger = ({
-  ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Trigger>) => (
-  <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />
+}: React.ComponentProps<typeof BaseDrawer> & { sounds?: boolean }) => (
+  <BaseDrawer data-slot="drawer" {...props} />
 );
 
-const DrawerPortal = ({
-  ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Portal>) => (
-  <DrawerPrimitive.Portal data-slot="drawer-portal" {...props} />
-);
+const DrawerTrigger = (
+  props: React.ComponentProps<typeof BaseDrawerTrigger>
+) => <BaseDrawerTrigger {...props} />;
 
-const DrawerClose = ({
-  ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Close>) => (
-  <DrawerPrimitive.Close data-slot="drawer-close" {...props} />
-);
+const DrawerPortal = BaseDrawerPortal;
+const DrawerClose = BaseDrawerClose;
 
 const DrawerOverlay = ({
   className,
   ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Overlay>) => (
-  <DrawerPrimitive.Overlay
-    className={cn(
-      "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/50",
-      className
-    )}
-    data-slot="drawer-overlay"
-    {...props}
-  />
+}: React.ComponentProps<typeof BaseDrawerOverlay>) => (
+  <BaseDrawerOverlay className={className} {...props} />
 );
 
 const DrawerContent = ({
   className,
-  children,
   ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Content>) => (
-  <DrawerPortal data-slot="drawer-portal">
-    <DrawerOverlay />
-    <DrawerPrimitive.Content
-      className={cn(
-        "group/drawer-content bg-background fixed z-50 flex h-auto flex-col",
-        "data-[vaul-drawer-direction=top]:inset-x-0 data-[vaul-drawer-direction=top]:top-0 data-[vaul-drawer-direction=top]:mb-24 data-[vaul-drawer-direction=top]:max-h-[80vh] data-[vaul-drawer-direction=top]:rounded-b-[24px] data-[vaul-drawer-direction=top]:border-b",
-        "data-[vaul-drawer-direction=bottom]:inset-x-0 data-[vaul-drawer-direction=bottom]:bottom-0 data-[vaul-drawer-direction=bottom]:mt-24 data-[vaul-drawer-direction=bottom]:max-h-[80vh] data-[vaul-drawer-direction=bottom]:rounded-t-[24px] data-[vaul-drawer-direction=bottom]:border-t",
-        "data-[vaul-drawer-direction=right]:inset-y-0 data-[vaul-drawer-direction=right]:right-0 data-[vaul-drawer-direction=right]:w-3/4 data-[vaul-drawer-direction=right]:border-l data-[vaul-drawer-direction=right]:sm:max-w-sm",
-        "data-[vaul-drawer-direction=left]:inset-y-0 data-[vaul-drawer-direction=left]:left-0 data-[vaul-drawer-direction=left]:w-3/4 data-[vaul-drawer-direction=left]:border-r data-[vaul-drawer-direction=left]:sm:max-w-sm",
-        className
-      )}
-      data-slot="drawer-content"
-      {...props}
-    >
-      <div className="bg-muted mx-auto mt-4 hidden h-2 w-[100px] shrink-0 rounded-full group-data-[vaul-drawer-direction=bottom]/drawer-content:block" />
-      {children}
-    </DrawerPrimitive.Content>
-  </DrawerPortal>
-);
-
-const DrawerHeader = ({ className, ...props }: React.ComponentProps<"div">) => (
-  <div
+}: React.ComponentProps<typeof BaseDrawerContent>) => (
+  <BaseDrawerContent
     className={cn(
-      "flex flex-col gap-0.5 p-4 group-data-[vaul-drawer-direction=bottom]/drawer-content:text-center group-data-[vaul-drawer-direction=top]/drawer-content:text-center md:gap-1.5 md:text-left",
+      "group/drawer-content bg-background fixed z-50 flex h-auto flex-col",
+      "data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:max-h-[80vh] data-[side=top]:rounded-b-[24px] data-[side=top]:border-b",
+      "data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:max-h-[80vh] data-[side=bottom]:rounded-t-[24px] data-[side=bottom]:border-t",
+      "data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:sm:max-w-sm",
+      "data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:sm:max-w-sm",
       className
     )}
-    data-slot="drawer-header"
     {...props}
   />
 );
 
-const DrawerFooter = ({ className, ...props }: React.ComponentProps<"div">) => (
-  <div
-    className={cn("mt-auto flex flex-col gap-2 p-4", className)}
-    data-slot="drawer-footer"
+const DrawerHandle = BaseDrawerHandle;
+
+const DrawerHeader = ({ className, ...props }: React.ComponentProps<"div">) => (
+  <BaseDrawerHeader
+    className={cn(
+      "flex flex-col gap-0.5 p-4 group-data-[side=bottom]/drawer-content:text-center group-data-[side=top]/drawer-content:text-center md:gap-1.5 md:text-left",
+      className
+    )}
     {...props}
   />
 );
 
-const DrawerTitle = ({
-  className,
-  ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Title>) => (
-  <DrawerPrimitive.Title
-    className={cn("text-foreground font-semibold", className)}
-    data-slot="drawer-title"
-    {...props}
-  />
-);
-
-const DrawerDescription = ({
-  className,
-  ...props
-}: React.ComponentProps<typeof DrawerPrimitive.Description>) => (
-  <DrawerPrimitive.Description
-    className={cn("text-muted-foreground text-sm", className)}
-    data-slot="drawer-description"
-    {...props}
-  />
-);
+const DrawerFooter = BaseDrawerFooter;
+const DrawerTitle = BaseDrawerTitle;
+const DrawerDescription = BaseDrawerDescription;
 
 export {
   Drawer,
@@ -173,6 +77,7 @@ export {
   DrawerContent,
   DrawerDescription,
   DrawerFooter,
+  DrawerHandle,
   DrawerHeader,
   DrawerOverlay,
   DrawerPortal,

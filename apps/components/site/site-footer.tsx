@@ -24,7 +24,7 @@ const footerSections = [
   {
     links: [
       { href: ROUTES.docsComponents, label: "Components" },
-      { href: ROUTES.docsComposites, label: "Compositions" },
+      { href: ROUTES.docsBlocks, label: "Blocks" },
       { href: ROUTES.docsAiElements, label: "AI Elements" },
       { href: ROUTES.docsGettingStarted, label: "Getting started" },
       { href: ROUTES.docsInstallation, label: "Installation" },

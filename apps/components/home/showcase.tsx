@@ -197,7 +197,7 @@ const previewGroups = {
     { id: "tooltip", label: "Tooltip", cli: "npx frakment add tooltip" },
     { id: "trace", label: "Trace", cli: "npx frakment add trace" },
   ],
-  composites: [
+  blocks: [
     {
       id: "login-form-branded",
       label: "Branded login",
@@ -267,7 +267,7 @@ type PreviewViewport = "desktop" | "tablet" | "mobile";
 const categoryLabels: Record<PreviewCategory, string> = {
   "ai-elements": "AI Elements",
   components: "Components",
-  composites: "Composites",
+  blocks: "Blocks",
 };
 
 const viewportLabels: Record<PreviewViewport, string> = {
@@ -294,10 +294,10 @@ function shortenCli(cli: string): string {
 
 function getDocsUrl(category: PreviewCategory, id: string): string {
   if (category === "components") {
-    return `/docs/components/web/${id}`;
+    return `/docs/components/${id}`;
   }
-  if (category === "composites") {
-    return `/docs/composites/${id.replace("-brand", "")}`;
+  if (category === "blocks") {
+    return `/docs/blocks/${id.replace("-brand", "")}`;
   }
   if (category === "ai-elements") {
     return `/docs/ai-elements/${id.replace("-demo", "")}`;

@@ -3,11 +3,13 @@ import type { ClassValue } from "clsx";
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
+import { publicUrl } from "@/config/base-path";
 import { SITE } from "@/config/site";
 
 export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-export const absoluteUrl = (path: string) => `${SITE.URL}${path}`;
+export const absoluteUrl = (path: string) =>
+  publicUrl(path, new URL(SITE.URL).origin);
 
 export const formatLabelFromSlug = (slug: string) =>
   slug

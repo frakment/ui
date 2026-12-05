@@ -1,14 +1,12 @@
-import { LINK } from "@/config/links";
+import { publicUrl } from "@/config/base-path";
 import { ROUTES } from "@/config/routes";
-import { SITE } from "@/config/site";
 import { requestOrigin } from "@/features/agent-discovery/request-origin";
 import { homeContentRoute } from "@/lib/docs";
 
 const PROFILE = "https://www.rfc-editor.org/info/rfc9727";
 
 const catalogLinkset = (origin: string) => {
-  const base = origin.replace(/\/$/u, "");
-  const siteBase = SITE.URL;
+  const siteBase = publicUrl("/", origin).replace(/\/$/u, "");
 
   return {
     linkset: [
@@ -16,17 +14,17 @@ const catalogLinkset = (origin: string) => {
         anchor: `${siteBase}`,
         "api-catalog": [
           {
-            href: `${base}${ROUTES.apiCatalog}`,
+            href: publicUrl(ROUTES.apiCatalog, origin),
             type: `application/linkset+json; profile="${PROFILE}"`,
           },
         ],
         describedby: [
           {
-            href: `${base}${ROUTES.agentSkillsIndex}`,
+            href: publicUrl(ROUTES.agentSkillsIndex, origin),
             type: "application/json",
           },
           {
-            href: `${base}${ROUTES.agentSkillsSiteSkill}`,
+            href: publicUrl(ROUTES.agentSkillsSiteSkill, origin),
             type: "text/markdown",
           },
         ],
@@ -38,7 +36,7 @@ const catalogLinkset = (origin: string) => {
           { href: `${siteBase}${ROUTES.LLMS}`, type: "text/plain" },
           { href: `${siteBase}${ROUTES.llmsFull}`, type: "text/plain" },
           { href: `${siteBase}${homeContentRoute}`, type: "text/markdown" },
-          { href: `${base}${LINK.frakmentMcpDocs}`, type: "text/html" },
+          { href: publicUrl(ROUTES.MCP, origin), type: "text/html" },
         ],
         status: [
           { href: `${siteBase}${ROUTES.apiStatus}`, type: "application/json" },
@@ -72,13 +70,13 @@ export const GET = (request: Request) => {
   });
 };
 
-export const HEAD = () => {
+export const HEAD = (request: Request) => {
   const profile = `application/linkset+json; profile="${PROFILE}"`;
 
   return new Response(null, {
     headers: {
       "Content-Type": profile,
-      Link: `<${ROUTES.apiCatalog}>; rel="api-catalog"`,
+      Link: `<${publicUrl(ROUTES.apiCatalog, requestOrigin(request))}>; rel="api-catalog"`,
     },
   });
 };

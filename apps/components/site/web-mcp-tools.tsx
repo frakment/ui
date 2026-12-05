@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 
+import { publicUrl, withBasePath } from "@/config/base-path";
 import { ROUTES } from "@/config/routes";
 import { SITE } from "@/config/site";
 
@@ -57,14 +58,31 @@ export const resolveDocsPath = (
     decodedPath = nextPath;
   }
   const normalizedDestination = new URL(decodedPath, origin);
-  const isDocsPath =
-    normalizedDestination.pathname === ROUTES.DOCS ||
-    normalizedDestination.pathname.startsWith(`${ROUTES.DOCS}/`);
+  const docsPaths = [ROUTES.DOCS, withBasePath(ROUTES.DOCS)];
+  const isDocsPath = docsPaths.some(
+    (docsPath) =>
+      normalizedDestination.pathname === docsPath ||
+      normalizedDestination.pathname.startsWith(`${docsPath}/`)
+  );
   if (normalizedDestination.origin !== origin || !isDocsPath) {
     return null;
   }
-  return `${normalizedDestination.pathname}${destination.search}${destination.hash}`;
+  return `${withBasePath(normalizedDestination.pathname)}${destination.search}${destination.hash}`;
 };
+
+export const fetchRegistry = async (
+  origin: string,
+  signal: AbortSignal
+): Promise<unknown> => {
+  const res = await fetch(publicUrl(ROUTES.REGISTRY, origin), { signal });
+  if (!res.ok) {
+    return { ok: false, status: res.status };
+  }
+
+  return res.json();
+};
+
+export const llmsIndexPath = () => withBasePath(ROUTES.LLMS);
 
 export const WebMcpTools = () => {
   useEffect(() => {
@@ -111,7 +129,7 @@ export const WebMcpTools = () => {
         properties: {
           path: {
             description: "Path beginning with /docs",
-            pattern: "^/docs(?:/|$)",
+            pattern: `^(?:${ROUTES.DOCS}|${withBasePath(ROUTES.DOCS)})(?:/|$)`,
             type: "string",
           },
         },
@@ -123,16 +141,8 @@ export const WebMcpTools = () => {
     register({
       description:
         "Fetch the published Frakment registry manifest (registry.json) for this site.",
-      execute: async (_input, { signal }) => {
-        const res = await fetch(`${window.location.origin}${ROUTES.REGISTRY}`, {
-          signal,
-        });
-        if (!res.ok) {
-          return { ok: false, status: res.status };
-        }
-
-        return res.json();
-      },
+      execute: (_input, { signal }) =>
+        fetchRegistry(window.location.origin, signal),
       inputSchema: { properties: {}, type: "object" },
       name: `${SITE.NAME}_fetch_registry`,
     });
@@ -140,9 +150,10 @@ export const WebMcpTools = () => {
     register({
       description: "Open the llms.txt documentation index for this site.",
       execute: () => {
-        window.location.assign(ROUTES.LLMS);
+        const path = llmsIndexPath();
+        window.location.assign(path);
 
-        return Promise.resolve({ ok: true, path: ROUTES.LLMS });
+        return Promise.resolve({ ok: true, path });
       },
       inputSchema: { properties: {}, type: "object" },
       name: `${SITE.NAME}_open_llms_index`,

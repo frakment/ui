@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { publicUrl } from "@/config/base-path";
 import { ROUTES } from "@/config/routes";
 import { SITE } from "@/config/site";
 import type { ChangelogPageData } from "@/lib/changelog";
@@ -9,12 +10,14 @@ export const revalidate = false;
 
 export const GET = () => {
   const pages = getChangelogPages();
+  const origin = new URL(SITE.URL).origin;
+  const siteBase = publicUrl("/", origin).replace(/\/$/u, "");
 
   const items = pages
     .map((page) => {
       const data = page.data as ChangelogPageData;
       const date = page.date?.toUTCString() ?? new Date().toUTCString();
-      const link = `${SITE.URL}${ROUTES.DOCS}/${page.slugs.join("/")}`;
+      const link = publicUrl(`${ROUTES.DOCS}/${page.slugs.join("/")}`, origin);
 
       return `    <item>
       <title><![CDATA[${data.title}]]></title>
@@ -30,10 +33,10 @@ export const GET = () => {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${SITE.NAME} Changelog</title>
-    <link>${SITE.URL}</link>
+    <link>${siteBase}</link>
     <description>${SITE.DESCRIPTION.LONG}</description>
     <language>en-us</language>
-    <atom:link href="${SITE.URL}${ROUTES.RSS}" rel="self" type="application/rss+xml"/>
+    <atom:link href="${publicUrl(ROUTES.RSS, origin)}" rel="self" type="application/rss+xml"/>
 ${items}
   </channel>
 </rss>`;

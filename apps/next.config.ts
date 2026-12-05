@@ -1,6 +1,6 @@
 import { createMDX } from "fumadocs-mdx/next";
-import { BASE_PATH } from "./config/base-path";
-import { LINK } from "./config/links";
+import type { NextConfig } from "next";
+import { BASE_PATH, withBasePath } from "./config/base-path";
 import { ROUTES } from "./config/routes";
 
 const isDev = process.env.NODE_ENV !== "production";
@@ -23,7 +23,7 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
 ];
 
-const nextConfig = {
+const nextConfig: NextConfig = {
   basePath: BASE_PATH,
   devIndicators: false,
   experimental: {
@@ -34,11 +34,11 @@ const nextConfig = {
   },
   headers() {
     const link = [
-      `<${ROUTES.apiCatalog}>; rel="api-catalog"`,
-      `<${ROUTES.OPENAPI}>; rel="service-desc"`,
-      `</frakment${ROUTES.DOCS}>; rel="service-doc"`,
-      `<${LINK.frakmentMcpDocs}>; rel="service-doc"; title="Frakment MCP server"`,
-      `<${ROUTES.agentSkillsIndex}>; rel="describedby"`,
+      `<${withBasePath(ROUTES.apiCatalog)}>; rel="api-catalog"`,
+      `<${withBasePath(ROUTES.OPENAPI)}>; rel="service-desc"`,
+      `<${withBasePath(ROUTES.DOCS)}>; rel="service-doc"`,
+      `<${withBasePath(ROUTES.MCP)}>; rel="service-doc"; title="Frakment MCP server"`,
+      `<${withBasePath(ROUTES.agentSkillsIndex)}>; rel="describedby"`,
     ].join(", ");
 
     return [
@@ -48,7 +48,7 @@ const nextConfig = {
       },
       {
         headers: [{ key: "Link", value: link }],
-        source: `/frakment${ROUTES.HOME}`,
+        source: withBasePath(ROUTES.HOME),
       },
     ];
   },

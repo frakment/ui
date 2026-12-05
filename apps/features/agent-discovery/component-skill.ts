@@ -1,3 +1,5 @@
+import { publicUrl } from "@/config/base-path";
+import { ROUTES } from "@/config/routes";
 import { publicSiteOrigin } from "@/config/site";
 
 const componentNamePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
@@ -15,6 +17,7 @@ export function componentSkillMarkdown(name: string): string {
 
   const skillName = `frakment-component-${name}`;
   const description = `Read-only guidance for the Frakment ${name} component.`;
+  const siteOrigin = new URL(publicSiteOrigin).origin;
   return `---
 name: ${skillName}
 description: ${JSON.stringify(description)}
@@ -24,7 +27,7 @@ description: ${JSON.stringify(description)}
 
 Use this skill when working with the \`${name}\` component.
 
-Read the component documentation at ${publicSiteOrigin}/docs/components/${name}.
+Read the component documentation at ${publicUrl(`${ROUTES.docsComponents}/${name}`, siteOrigin)}.
 
 Inspect the source with the MCP \`view_component\` tool before proposing code, and keep examples and variants consistent with the documented API.
 

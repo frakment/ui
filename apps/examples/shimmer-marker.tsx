@@ -1,4 +1,5 @@
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker";
+import { Shimmer } from "@/components/ui/shimmer";
 import { Spinner } from "@/components/ui/spinner";
 
 export function ShimmerMarker() {
@@ -8,10 +9,14 @@ export function ShimmerMarker() {
         <MarkerIcon>
           <Spinner />
         </MarkerIcon>
-        <MarkerContent className="shimmer">Thinking...</MarkerContent>
+        <MarkerContent>
+          <Shimmer>Thinking...</Shimmer>
+        </MarkerContent>
       </Marker>
       <Marker role="status" variant="separator">
-        <MarkerContent className="shimmer">Reading 4 files</MarkerContent>
+        <MarkerContent>
+          <Shimmer>Reading 4 files</Shimmer>
+        </MarkerContent>
       </Marker>
     </div>
   );

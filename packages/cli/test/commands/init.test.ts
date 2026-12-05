@@ -3,6 +3,7 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   rmSync,
   symlinkSync,
   writeFileSync,
@@ -20,7 +21,7 @@ const packageRoot = path.resolve(
 const cliPath = path.join(packageRoot, "dist", "bin", "index.js");
 
 describe("frakment init", () => {
-  it("does not install dependencies or scaffold the removed animation helper", () => {
+  it("replaces global CSS and avoids installing or scaffolding removed helpers", () => {
     const projectRoot = mkdtempSync(path.join(os.tmpdir(), "frakment-init-"));
 
     try {
@@ -38,7 +39,7 @@ describe("frakment init", () => {
 
       writeFileSync(
         path.join(projectRoot, "app", "globals.css"),
-        '@import "tailwindcss";\n'
+        '@import "tailwindcss";\n\n:root { --background: hotpink; }\n'
       );
       writeFileSync(
         path.join(projectRoot, "package.json"),
@@ -69,6 +70,74 @@ describe("frakment init", () => {
       expect(existsSync(path.join(libPath, "motion.ts"))).toBe(true);
       expect(existsSync(path.join(libPath, "animation.ts"))).toBe(false);
       expect(existsSync(installMarker)).toBe(false);
+      const generatedCss = readFileSync(
+        path.join(projectRoot, "app", "globals.css"),
+        "utf8"
+      );
+      expect(generatedCss).toContain('@import "tailwindcss" important;');
+      expect(generatedCss).toContain("--background: oklch(1 0 0);");
+      expect(generatedCss).not.toContain("@custom-variant");
+      expect(generatedCss).not.toContain("@keyframes");
+      expect(generatedCss).not.toContain("@property");
+      expect(generatedCss).not.toContain("hotpink");
+      expect(generatedCss).not.toContain("FRAKMENT THEME");
+
+      const themeTemplate = readFileSync(
+        path.join(packageRoot, "templates", "theme.css"),
+        "utf8"
+      );
+      expect(themeTemplate).not.toContain("@custom-variant");
+      expect(themeTemplate).not.toContain("@keyframes");
+      expect(themeTemplate).not.toContain("@property");
+      expect(readFileSync(path.join(libPath, "motion.ts"), "utf8")).toContain(
+        "export function installFrakmentComponentStyles("
+      );
+    } finally {
+      rmSync(projectRoot, { force: true, recursive: true });
+    }
+  });
+
+  it("adds component style support without replacing an existing motion helper", () => {
+    const projectRoot = mkdtempSync(path.join(os.tmpdir(), "frakment-init-"));
+
+    try {
+      mkdirSync(path.join(projectRoot, "app"), { recursive: true });
+      mkdirSync(path.join(projectRoot, "lib"));
+      writeFileSync(
+        path.join(projectRoot, "app", "globals.css"),
+        '@import "tailwindcss";\n'
+      );
+      writeFileSync(
+        path.join(projectRoot, "package.json"),
+        JSON.stringify({
+          dependencies: {
+            "class-variance-authority": "^0.7.1",
+            clsx: "^2.1.1",
+            "lucide-react": "^0.0.0",
+            "tailwind-merge": "^3.0.0",
+          },
+        })
+      );
+      writeFileSync(
+        path.join(projectRoot, "lib", "motion.ts"),
+        'export const existingMotionHelper = "preserved";\n'
+      );
+
+      execFileSync(process.execPath, [cliPath, "init"], {
+        cwd: projectRoot,
+        encoding: "utf8",
+      });
+
+      const motion = readFileSync(
+        path.join(projectRoot, "lib", "motion.ts"),
+        "utf8"
+      );
+      expect(motion).toContain(
+        'export const existingMotionHelper = "preserved";'
+      );
+      expect(motion).toContain(
+        "export function installFrakmentComponentStyles("
+      );
     } finally {
       rmSync(projectRoot, { force: true, recursive: true });
     }

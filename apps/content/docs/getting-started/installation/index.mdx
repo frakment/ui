@@ -10,7 +10,7 @@ Frakment is a set of components you install into your own project. There are two
 **What you'll get from this guide:**
 
 - A working `components.json` with registry URL and import aliases
-- Theme CSS variables injected into your globals
+- The Frakment design system in your global stylesheet
 - `lib/utils.ts` and `lib/motion.ts`
 - Four dependencies used by Frakment components
 - Your first component installed and rendering
@@ -36,7 +36,9 @@ For all commands, flags, and registry format, see the [CLI Reference](/docs/libr
 npx frakment@latest init
 ```
 
-Creates `components.json`, adds the theme to `globals.css`, creates shared helper files, and installs the base dependencies.
+`frakment init` replaces the selected global CSS file with the Tailwind entry point and Frakment design system, then creates `components.json`, shared helper files, and installs the base dependencies.
+
+**Warning:** Existing CSS in the selected global stylesheet is deleted, so back up any project-specific styles before running `init`.
 
 <Step>Add components</Step>
 
@@ -82,7 +84,7 @@ After `frakment init`, your project will have:
 </FileTree>
 
 - **`components.json`** - registry URL, import aliases, Tailwind CSS path. Read by the CLI on every `add`.
-- **`app/globals.css`** - theme tokens and dark-mode styles.
+- **`app/globals.css`** - the Tailwind entry point, Frakment design tokens, and dark-mode styles.
 - **`lib/utils.ts`** - `cn()` helper for merging Tailwind classes.
 - **`lib/motion.ts`** - The per-component motion API. `parseMotion()` parses the `motion?: string` prop into duration and easing. `getTransition()` turns that into a CSS transition. `useReducedMotion()` and `useMotionGuard()` handle reduced motion and style overrides.
 

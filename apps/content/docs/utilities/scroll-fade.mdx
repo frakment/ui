@@ -1,66 +1,28 @@
 ---
 title: "Scroll Fade"
-description: "Utilities for adding a fade effect to the edges of a scroll container."
+description: "Scroll-aware fade effects included with selected Frakment components."
 ---
 
-import { ScrollFadeOverflow } from "@/examples/scroll-fade-overflow";
-import { ScrollFadeHorizontal } from "@/examples/scroll-fade-horizontal";
-import { ScrollFadeEdge } from "@/examples/scroll-fade-edge";
-import { ScrollFadeSize } from "@/examples/scroll-fade-size";
-import { ScrollFadeNone } from "@/examples/scroll-fade-none";
+import { AttachmentGroupDemo } from "@/examples/attachment-group";
 
-<ComponentPreview name="scroll-fade-overflow" title="scroll-fade-overflow.tsx">
-  <ScrollFadeOverflow />
+<ComponentPreview name="attachment-group" title="attachment-group.tsx">
+  <AttachmentGroupDemo />
 </ComponentPreview>
 
-Scroll fade adds a mask-image gradient to the edges of a scroll container so content dissolves into the background when there is more content beyond the visible area.
+Frakment includes scroll fade behavior in selected components instead of providing a standalone utility class.
 
-## Usage
+## Attachment Groups
 
-| Class | Styles |
-| :-- | :-- |
-| `scroll-fade` | Fade on both vertical edges, scroll-aware. |
-| `scroll-fade-x` | Fade on both horizontal edges, scroll-aware. |
-| `scroll-fade-t` | Fade on the top edge only. |
-| `scroll-fade-b` | Fade on the bottom edge only. |
-| `scroll-fade-l` | Fade on the left edge only. |
-| `scroll-fade-r` | Fade on the right edge only. |
-| `scroll-fade-s` | Fade on the logical start edge. |
-| `scroll-fade-e` | Fade on the logical end edge. |
-| `scroll-fade-none` | Remove the fade. |
+`AttachmentGroup` accepts `scroll-fade-e` to fade its trailing edge and `scroll-fade-none` to disable the effect.
 
-## No Overflow, No Fade
+```tsx
+<AttachmentGroup className="scroll-fade-e">
+  {/* Attachment cards */}
+</AttachmentGroup>
+```
 
-<ComponentPreview name="scroll-fade-overflow" title="scroll-fade-overflow.tsx">
-  <ScrollFadeOverflow />
-</ComponentPreview>
+## Code Blocks
 
-## Horizontal
+`CodeBlockContent` adds a horizontal scroll fade and enables a vertical fade when `wrap` is set.
 
-<ComponentPreview name="scroll-fade-horizontal" title="scroll-fade-horizontal.tsx">
-  <ScrollFadeHorizontal />
-</ComponentPreview>
-
-## Edges
-
-<ComponentPreview name="scroll-fade-edge" title="scroll-fade-edge.tsx">
-  <ScrollFadeEdge />
-</ComponentPreview>
-
-## Fade Size
-
-Use arbitrary value syntax `[--scroll-fade-size:1rem]` to change the fade depth.
-
-<ComponentPreview name="scroll-fade-size" title="scroll-fade-size.tsx">
-  <ScrollFadeSize />
-</ComponentPreview>
-
-## Disable
-
-<ComponentPreview name="scroll-fade-none" title="scroll-fade-none.tsx">
-  <ScrollFadeNone />
-</ComponentPreview>
-
-## Fallback
-
-Scroll-driven animations with static fallback for unsupported browsers.
+Browsers without scroll-driven animation support retain a static edge fade.

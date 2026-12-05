@@ -4,6 +4,130 @@
 @import "./theme.css";
 @import "./site.css";
 
+@custom-variant data-open (&[data-state="open"]);
+@custom-variant data-closed (&[data-state="closed"]);
+@custom-variant data-checked (&[data-state="checked"], &[data-checked]);
+@custom-variant data-unchecked (&[data-state="unchecked"], &[data-unchecked]);
+@custom-variant data-disabled (&[data-disabled]);
+@custom-variant data-selected (&[data-state="selected"]);
+@custom-variant data-active (&[data-state="active"]);
+@custom-variant dark (&:is(.dark *));
+
+@property --shimmer-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 90deg;
+}
+
+@property --shimmer-duration {
+  syntax: "<time>";
+  inherits: false;
+  initial-value: 3200ms;
+}
+
+@property --shimmer-spread {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 15%;
+}
+
+@property --scroll-fade-size {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 24px;
+}
+
+@property --scroll-fade-t {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-fade-b {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-fade-l {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-fade-r {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes scroll-fade-y {
+  0% {
+    --scroll-fade-t: 0px;
+    --scroll-fade-b: var(--scroll-fade-size);
+  }
+  100% {
+    --scroll-fade-t: var(--scroll-fade-size);
+    --scroll-fade-b: 0px;
+  }
+}
+
+@keyframes scroll-fade-x {
+  0% {
+    --scroll-fade-l: 0px;
+    --scroll-fade-r: var(--scroll-fade-size);
+  }
+  100% {
+    --scroll-fade-l: var(--scroll-fade-size);
+    --scroll-fade-r: 0px;
+  }
+}
+
+@keyframes scroll-fade-t-only {
+  0% {
+    --scroll-fade-t: 0px;
+  }
+  100% {
+    --scroll-fade-t: var(--scroll-fade-size);
+  }
+}
+
+@keyframes scroll-fade-b-only {
+  0% {
+    --scroll-fade-b: var(--scroll-fade-size);
+  }
+  100% {
+    --scroll-fade-b: 0px;
+  }
+}
+
+@keyframes scroll-fade-l-only {
+  0% {
+    --scroll-fade-l: 0px;
+  }
+  100% {
+    --scroll-fade-l: var(--scroll-fade-size);
+  }
+}
+
+@keyframes scroll-fade-r-only {
+  0% {
+    --scroll-fade-r: var(--scroll-fade-size);
+  }
+  100% {
+    --scroll-fade-r: 0px;
+  }
+}
+
 @layer base {
   * {
     @apply border-border;

@@ -12,7 +12,7 @@ The CLI requires Node.js 22.22.2 or newer.
 | Command                | Description                                                                                                                 |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | `frakment init`        | Bootstrap the project: write `components.json`, inject the theme block into `globals.css`, and install base dependencies. |
-| `frakment add <name…>` | Fetch components and their registry dependencies, write files, and install missing npm dependencies.                      |
+| `frakment add <name…>` | Fetch components and their registry dependencies, write files, and verify or install required npm dependencies.                 |
 | `frakment list`        | List all components exposed by the configured registry.                                                                     |
 
 ### `frakment add`
@@ -56,6 +56,8 @@ The CLI requires Node.js 22.22.2 or newer.
   Pass several names in one call — dependencies are deduplicated across the
   batch. Example: `npx frakment@latest add button card badge`.
 </Callout>
+
+Before writing files, `add` intersects dependency version ranges requested by all fetched components. It stops with the component names and ranges when those requirements conflict, or when a declared or installed package version is incompatible. Missing packages are installed with the compatible range; `--dry-run` shows the planned dependency changes.
 
 ### `frakment list`
 

@@ -22,6 +22,72 @@ const buttonPayload = JSON.parse(
 );
 
 describe("frakment add", () => {
+  it("rejects an incompatible declared dependency before writing component files", async () => {
+    const projectRoot = mkdtempSync(path.join(os.tmpdir(), "frakment-range-"));
+    const server = createServer((_request, response) => {
+      response.writeHead(200, { "Content-Type": "application/json" });
+      response.end(JSON.stringify(buttonPayload));
+    });
+
+    try {
+      await new Promise<void>((resolve, reject) => {
+        server.once("error", reject);
+        server.listen(0, "127.0.0.1", resolve);
+      });
+      const address = server.address();
+      if (!address || typeof address === "string") {
+        throw new Error("Could not start the test registry");
+      }
+
+      writeFileSync(
+        path.join(projectRoot, "package.json"),
+        JSON.stringify({
+          dependencies: { "class-variance-authority": "^0.5.0" },
+        })
+      );
+      writeFileSync(
+        path.join(projectRoot, "components.json"),
+        JSON.stringify({ registry: `http://127.0.0.1:${address.port}` })
+      );
+
+      const child = spawn(
+        process.execPath,
+        [
+          cliPath,
+          "add",
+          "button",
+          "--allow-untrusted-registry",
+          "--skip-dependencies",
+        ],
+        { cwd: projectRoot }
+      );
+      const output: string[] = [];
+      child.stdout?.on("data", (chunk: Buffer) =>
+        output.push(chunk.toString())
+      );
+      child.stderr?.on("data", (chunk: Buffer) =>
+        output.push(chunk.toString())
+      );
+      const status = await new Promise<number | null>((resolve, reject) => {
+        child.once("error", reject);
+        child.once("close", resolve);
+      });
+
+      expect(status).toBe(1);
+      expect(output.join("")).toContain(
+        'Dependency "class-variance-authority" is declared as ^0.5.0'
+      );
+      expect(
+        existsSync(path.join(projectRoot, "components/ui/button.tsx"))
+      ).toBe(false);
+    } finally {
+      await new Promise<void>((resolve, reject) => {
+        server.close((error) => (error ? reject(error) : resolve()));
+      });
+      rmSync(projectRoot, { force: true, recursive: true });
+    }
+  });
+
   it("returns a failure when dependency installation fails", async () => {
     const projectRoot = mkdtempSync(path.join(os.tmpdir(), "frakment-add-"));
     const binPath = path.join(projectRoot, "bin");

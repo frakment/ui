@@ -1,5 +1,11 @@
 # frakment
 
+## 5.0.2
+
+### Patch Changes
+
+- dfe66b2: Validate installed and declared dependency versions against component requirements, and stop with actionable errors when requested dependency ranges conflict.
+
 ## 5.0.1
 
 ### Patch Changes

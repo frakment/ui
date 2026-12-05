@@ -1,4 +1,10 @@
-import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
@@ -6,7 +12,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
   assertSafePath,
-  getDependencyName,
   getTotalInstalledBytes,
   resolveRegistryTrustPolicy,
   resolveRegistryUrl,
@@ -14,6 +19,13 @@ import {
   validateRegistryPayload,
 } from "../../src/commands/add.ts";
 import { isRegistryIndex } from "../../src/commands/list.ts";
+import {
+  getDependencyName,
+  getInstalledDependencyVersion,
+  intersectSemverRanges,
+  resolveDependencyInstallPlan,
+  resolveDependencyRequirements,
+} from "../../src/utils/dependencies.ts";
 import { detectPackageManager } from "../../src/utils/detect.ts";
 import {
   fetchRegistryResponse,
@@ -127,6 +139,135 @@ describe("dependency names", () => {
   it("keeps scoped package names intact with or without a version", () => {
     expect(getDependencyName("@scope/package")).toBe("@scope/package");
     expect(getDependencyName("@scope/package@^1.0.0")).toBe("@scope/package");
+  });
+});
+
+describe("dependency range resolution", () => {
+  it("intersects compatible ranges and identifies incompatible ranges", () => {
+    const compatible = intersectSemverRanges(["^1.2.0", ">=1.5.0 <2"]);
+    expect(compatible).not.toBeNull();
+    expect(intersectSemverRanges([">=1.5.0 <2", "^1.2.0"])).toBe(compatible);
+    expect(
+      resolveDependencyRequirements([
+        { component: "alpha", specification: "shared@^1.2.0" },
+        { component: "beta", specification: "shared@>=1.5.0 <2" },
+      ])
+    ).toMatchObject([{ name: "shared", range: compatible }]);
+    expect(intersectSemverRanges(["^1.2.0", "^2.0.0"])).toBeNull();
+  });
+
+  it("reports all components when dependency ranges conflict", () => {
+    expect(() =>
+      resolveDependencyRequirements([
+        { component: "alpha", specification: "@scope/shared@^1.0.0" },
+        { component: "beta", specification: "@scope/shared@^2.0.0" },
+      ])
+    ).toThrow(
+      'Dependency conflict for "@scope/shared": alpha requires @scope/shared@^1.0.0; beta requires @scope/shared@^2.0.0.'
+    );
+  });
+
+  it("rejects malformed ranges from registry components", () => {
+    expect(() =>
+      resolveDependencyRequirements([
+        { component: "alpha", specification: "shared@not-a-range" },
+      ])
+    ).toThrow('Component "alpha" declares "shared@not-a-range"');
+  });
+
+  it("adds missing dependencies at the intersection of requested ranges", () => {
+    const requirements = resolveDependencyRequirements([
+      { component: "alpha", specification: "shared@^1.2.0" },
+      { component: "beta", specification: "shared@>=1.5.0 <2" },
+    ]);
+
+    expect(
+      resolveDependencyInstallPlan(requirements, {}, new Map())
+    ).toMatchObject({
+      packagesToAdd: [`shared@${requirements[0].range}`],
+      packagesToInstall: ["shared"],
+    });
+  });
+
+  it("checks declared and installed dependency versions", () => {
+    const [requirement] = resolveDependencyRequirements([
+      { component: "alpha", specification: "shared@^1.2.0" },
+    ]);
+    const declaration = { dependencies: { shared: "^1.2.0" } };
+
+    expect(
+      resolveDependencyInstallPlan(
+        [requirement],
+        declaration,
+        new Map([["shared", "1.5.0"]])
+      )
+    ).toEqual({ packagesToAdd: [], packagesToInstall: [] });
+    expect(() =>
+      resolveDependencyInstallPlan(
+        [requirement],
+        declaration,
+        new Map([["shared", "1.1.0"]])
+      )
+    ).toThrow('Installed dependency "shared@1.1.0"');
+    expect(() =>
+      resolveDependencyInstallPlan(
+        [requirement],
+        { dependencies: { shared: "^1.0.0" } },
+        new Map([["shared", "1.5.0"]])
+      )
+    ).toThrow("declared as ^1.0.0, which allows versions outside");
+  });
+
+  it("plans an install when a declared dependency is not installed", () => {
+    const [requirement] = resolveDependencyRequirements([
+      { component: "alpha", specification: "shared@^1.2.0" },
+    ]);
+
+    expect(
+      resolveDependencyInstallPlan(
+        [requirement],
+        { devDependencies: { shared: "^1.2.0" } },
+        new Map()
+      )
+    ).toEqual({ packagesToAdd: [], packagesToInstall: ["shared"] });
+  });
+
+  it("reads installed versions through package exports", () => {
+    const projectRoot = mkdtempSync(
+      path.join(os.tmpdir(), "frakment-installed-dependency-")
+    );
+    const packageRoot = path.join(
+      projectRoot,
+      "node_modules",
+      "@scope",
+      "shared"
+    );
+
+    try {
+      mkdirSync(packageRoot, { recursive: true });
+      writeFileSync(
+        path.join(projectRoot, "package.json"),
+        JSON.stringify({ name: "fixture" })
+      );
+      writeFileSync(
+        path.join(packageRoot, "package.json"),
+        JSON.stringify({
+          exports: { "./feature": "./index.js" },
+          name: "@scope/shared",
+          version: "1.7.0",
+        })
+      );
+      writeFileSync(path.join(packageRoot, "index.js"), "module.exports = {};");
+
+      expect(getInstalledDependencyVersion(projectRoot, "@scope/shared")).toBe(
+        "1.7.0"
+      );
+      expect(getInstalledDependencyVersion(projectRoot, "@scope/missing")).toBe(
+        undefined
+      );
+    } finally {
+      rmSync(projectRoot, { force: true, recursive: true });
+    }
   });
 });
 

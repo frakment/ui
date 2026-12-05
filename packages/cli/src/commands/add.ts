@@ -9,7 +9,16 @@ import { execa } from "execa";
 import ora from "ora";
 import prompts from "prompts";
 import type { Bundle } from "sigstore";
-
+import type {
+  DependencyInstallPlan,
+  ProjectDependencies,
+  RegistryDependencySource,
+} from "../utils/dependencies.ts";
+import {
+  getInstalledDependencyVersion,
+  resolveDependencyInstallPlan,
+  resolveDependencyRequirements,
+} from "../utils/dependencies.ts";
 import { detectPackageManager, findProjectRoot } from "../utils/detect.ts";
 import { logger } from "../utils/logger.ts";
 import {
@@ -315,19 +324,6 @@ function assertDependency(dependency: unknown): asserts dependency is string {
     );
   }
 }
-
-export const getDependencyName = (dependency: string): string => {
-  if (dependency.startsWith("@")) {
-    const versionSeparator = dependency.indexOf("@", 1);
-    return versionSeparator === -1
-      ? dependency
-      : dependency.slice(0, versionSeparator);
-  }
-  return dependency.split("@")[0];
-};
-
-const hasDependencyVersion = (dependency: string): boolean =>
-  dependency.lastIndexOf("@") > (dependency.startsWith("@") ? 0 : -1);
 
 const isBase64 = (value: string): boolean =>
   /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/u.test(
@@ -635,7 +631,7 @@ export async function add(
   const queue = [...roots];
   const queued = new Set(queue);
   const fetched = new Map<string, RegistryPayload>();
-  const npmDeps = new Map<string, string>();
+  const dependencySources: RegistryDependencySource[] = [];
   const downloadBudget: RegistryDownloadBudget = { bytes: 0 };
 
   while (queue.length) {
@@ -661,14 +657,7 @@ export async function add(
     );
     fetched.set(name, payload);
     for (const d of payload.dependencies ?? []) {
-      const packageName = getDependencyName(d);
-      const existing = npmDeps.get(packageName);
-      if (
-        !existing ||
-        (!hasDependencyVersion(existing) && hasDependencyVersion(d))
-      ) {
-        npmDeps.set(packageName, d);
-      }
+      dependencySources.push({ component: name, specification: d });
     }
     for (const d of payload.registryDependencies ?? []) {
       if (!queued.has(d)) {
@@ -683,6 +672,32 @@ export async function add(
   } catch (error) {
     registrySpinner.fail(
       error instanceof Error ? error.message : "Invalid total install size"
+    );
+    process.exit(1);
+  }
+
+  let dependencyPlan: DependencyInstallPlan;
+  try {
+    const pkgPath = path.join(cwd, "package.json");
+    const pkgRaw = await readFile(pkgPath, "utf-8");
+    const projectDependencies = JSON.parse(
+      pkgRaw.replace(/^\uFEFF/u, "")
+    ) as ProjectDependencies;
+    const requirements = resolveDependencyRequirements(dependencySources);
+    const installedVersions = new Map(
+      requirements.map(({ name }) => [
+        name,
+        getInstalledDependencyVersion(cwd, name),
+      ])
+    );
+    dependencyPlan = resolveDependencyInstallPlan(
+      requirements,
+      projectDependencies,
+      installedVersions
+    );
+  } catch (error) {
+    registrySpinner.fail(
+      error instanceof Error ? error.message : "Could not resolve dependencies"
     );
     process.exit(1);
   }
@@ -704,17 +719,6 @@ export async function add(
   order.push(...roots);
   const written: string[] = [];
 
-  const getMissingDependencies = async () => {
-    const pkgPath = path.join(cwd, "package.json");
-    const pkgRaw = await readFile(pkgPath, "utf-8");
-    const pkg = JSON.parse(pkgRaw.replace(/^\uFEFF/u, "")) as {
-      dependencies?: Record<string, string>;
-      devDependencies?: Record<string, string>;
-    };
-    const allDeps = { ...pkg.dependencies, ...pkg.devDependencies };
-    return [...npmDeps].filter(([packageName]) => !allDeps[packageName]);
-  };
-
   if (options.dryRun) {
     for (const name of order) {
       for (const file of fetched.get(name)?.files ?? []) {
@@ -723,9 +727,17 @@ export async function add(
         logger.log(`Would create ${targetPath}.`);
       }
     }
-    const missing = await getMissingDependencies();
-    for (const [, dependency] of missing) {
-      logger.log(`Would install ${dependency}.`);
+    for (const dependency of dependencyPlan.packagesToAdd) {
+      logger.log(`Would add and install ${dependency}.`);
+    }
+    for (const packageName of dependencyPlan.packagesToInstall) {
+      if (
+        !dependencyPlan.packagesToAdd.some((dependency) =>
+          dependency.startsWith(`${packageName}@`)
+        )
+      ) {
+        logger.log(`Would install declared dependency ${packageName}.`);
+      }
     }
     logger.success("Dry run complete. No files or dependencies were changed.");
     logger.break();
@@ -750,27 +762,30 @@ export async function add(
       logger.log(`  - ${p}`);
     }
   }
-  if (npmDeps.size > 0) {
-    const missing = await getMissingDependencies();
-    if (missing.length > 0) {
-      if (options.skipDependencies) {
-        logger.info(`Skipped ${missing.length} dependency installation(s).`);
-        logger.break();
-        return;
-      }
-      const s = ora("Installing dependencies").start();
-      const packages = missing.map(([, dependency]) => dependency);
-      try {
-        const pm = detectPackageManager(cwd);
-        const args =
-          pm === "npm" ? ["install", ...packages] : ["add", ...packages];
-        await execa(pm, args, { cwd, stdio: "ignore" });
-        s.succeed(`Installed ${missing.length} package(s).`);
-      } catch (error) {
-        s.fail("Failed to install dependencies.");
-        logger.warn(error instanceof Error ? error.message : "Unknown error");
-        process.exitCode = 1;
-      }
+  if (dependencyPlan.packagesToInstall.length > 0) {
+    if (options.skipDependencies) {
+      logger.info(
+        `Skipped ${dependencyPlan.packagesToInstall.length} dependency installation(s).`
+      );
+      logger.break();
+      return;
+    }
+    const s = ora("Installing dependencies").start();
+    const pm = detectPackageManager(cwd);
+    const packageArgs = dependencyPlan.packagesToAdd;
+    const args =
+      pm === "npm" || packageArgs.length === 0
+        ? ["install", ...packageArgs]
+        : ["add", ...packageArgs];
+    try {
+      await execa(pm, args, { cwd, stdio: "ignore" });
+      s.succeed(
+        `Installed ${dependencyPlan.packagesToInstall.length} package(s).`
+      );
+    } catch (error) {
+      s.fail("Failed to install dependencies.");
+      logger.warn(error instanceof Error ? error.message : "Unknown error");
+      process.exitCode = 1;
     }
   }
 

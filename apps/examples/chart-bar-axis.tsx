@@ -25,7 +25,7 @@ const chartConfig = {
 
 export function ChartBarAxis() {
   return (
-    <ChartContainer className="min-h-[200px] w-full" config={chartConfig}>
+    <ChartContainer className="min-h-50 w-full" config={chartConfig}>
       <BarChart data={chartData}>
         <CartesianGrid vertical={false} />
         <XAxis

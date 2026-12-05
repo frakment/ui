@@ -103,7 +103,7 @@ export function ChartInteractive() {
         </div>
       </CardHeader>
       <CardContent className="px-2 sm:p-6">
-        <ChartContainer className="h-[250px] w-full" config={chartConfig}>
+        <ChartContainer className="h-62.5 w-full" config={chartConfig}>
           <BarChart data={chartData} margin={{ left: 12, right: 12 }}>
             <CartesianGrid vertical={false} />
             <XAxis
@@ -122,7 +122,7 @@ export function ChartInteractive() {
             <ChartTooltip
               content={
                 <ChartTooltipContent
-                  className="w-[150px]"
+                  className="w-37.5"
                   labelFormatter={(value) =>
                     new Date(String(value)).toLocaleDateString("en-US", {
                       day: "numeric",

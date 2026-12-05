@@ -88,10 +88,7 @@ export function DrawerDemo() {
                 <span className="sr-only">Increase goal</span>
               </Button>
             </div>
-            <ChartContainer
-              className="mt-3 h-[120px] w-full"
-              config={chartConfig}
-            >
+            <ChartContainer className="mt-3 h-30 w-full" config={chartConfig}>
               <BarChart data={data}>
                 <Bar dataKey="goal" fill="var(--color-goal)" />
               </BarChart>

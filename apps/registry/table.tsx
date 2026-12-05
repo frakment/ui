@@ -65,7 +65,7 @@ export function TableRow({ className, ...props }: TableRowProps) {
   return (
     <tr
       className={joinClasses(
-        "hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors",
+        "hover:bg-muted/50 data-selected:bg-muted border-b transition-colors",
         className
       )}
       data-slot="table-row"
@@ -85,7 +85,7 @@ export function TableHead({ className, ...props }: TableHeadProps) {
   return (
     <th
       className={joinClasses(
-        `text-muted-foreground h-12 px-4 ${textAlignment} align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0`,
+        `text-muted-foreground h-12 px-4 ${textAlignment} align-middle font-medium whitespace-nowrap has-[[role=checkbox]]:pr-0`,
         className
       )}
       data-slot="table-head"
@@ -98,7 +98,7 @@ export function TableCell({ className, ...props }: TableCellProps) {
   return (
     <td
       className={joinClasses(
-        "p-4 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
+        "p-4 align-middle whitespace-nowrap has-[[role=checkbox]]:pr-0",
         className
       )}
       data-slot="table-cell"

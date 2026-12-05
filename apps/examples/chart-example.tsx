@@ -19,7 +19,7 @@ const chartConfig = {
 
 export function ChartExample() {
   return (
-    <ChartContainer className="min-h-[200px] w-full" config={chartConfig}>
+    <ChartContainer className="min-h-50 w-full" config={chartConfig}>
       <BarChart data={chartData}>
         <Bar dataKey="desktop" fill="var(--color-desktop)" />
         <Bar dataKey="mobile" fill="var(--color-mobile)" />

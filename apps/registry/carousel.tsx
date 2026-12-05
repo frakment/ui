@@ -1114,7 +1114,7 @@ function CarouselContent({
     <div
       aria-label="Slides"
       className={cn(
-        "[scrollbar-width:none] overscroll-contain scroll-smooth motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden",
+        "scrollbar-none overscroll-contain scroll-smooth motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden",
         horizontal
           ? "overflow-x-auto overflow-y-hidden"
           : "overflow-x-hidden overflow-y-auto",

@@ -27,7 +27,7 @@ const chartConfig = {
 
 export function ChartAreaAxes() {
   return (
-    <ChartContainer className="h-[240px] w-full" config={chartConfig}>
+    <ChartContainer className="h-60 w-full" config={chartConfig}>
       <AreaChart data={chartData} margin={{ left: 12, right: 12 }}>
         <CartesianGrid horizontal={false} />
         <XAxis

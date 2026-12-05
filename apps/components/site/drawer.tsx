@@ -45,8 +45,8 @@ const DrawerContent = ({
   <BaseDrawerContent
     className={cn(
       "group/drawer-content bg-background fixed z-50 flex h-auto flex-col",
-      "data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:max-h-[80vh] data-[side=top]:rounded-b-[24px] data-[side=top]:border-b",
-      "data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:max-h-[80vh] data-[side=bottom]:rounded-t-[24px] data-[side=bottom]:border-t",
+      "data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:max-h-[80vh] data-[side=top]:rounded-b-3xl data-[side=top]:border-b",
+      "data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:max-h-[80vh] data-[side=bottom]:rounded-t-3xl data-[side=bottom]:border-t",
       "data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:sm:max-w-sm",
       "data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:sm:max-w-sm",
       className

@@ -27,7 +27,7 @@ const chartConfig = {
 
 export function ChartRadar() {
   return (
-    <ChartContainer className="h-[260px] w-full" config={chartConfig}>
+    <ChartContainer className="h-65 w-full" config={chartConfig}>
       <RadarChart data={chartData}>
         <PolarGrid />
         <PolarAngleAxis dataKey="subject" />

@@ -281,7 +281,7 @@ function DrawerHandle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       aria-hidden="true"
       className={cn(
-        "bg-muted mx-auto mt-4 h-2 w-[100px] shrink-0 rounded-full",
+        "bg-muted mx-auto mt-4 h-2 w-25 shrink-0 rounded-full",
         className
       )}
       data-slot="drawer-handle"

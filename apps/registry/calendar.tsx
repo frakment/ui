@@ -396,7 +396,7 @@ function Calendar(props: CalendarProps) {
                   >
                     <span
                       aria-hidden="true"
-                      className="size-2 rotate-[-45deg] border-t border-l"
+                      className="size-2 -rotate-45 border-t border-l"
                     />
                   </button>
                 )}

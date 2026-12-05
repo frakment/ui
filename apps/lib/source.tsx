@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import { docs } from "@/.source/server";
 import { NewDot } from "@/components/docs/new-dot";
+import { withBasePath } from "@/config/base-path";
 import { ROUTES } from "@/config/routes";
 import { agentDocsDirectiveMarkdown } from "@/features/agent-discovery/directive";
 import {
@@ -75,6 +76,12 @@ export const getPageMarkdownUrl = (page: InferPageType<typeof source>) => {
   };
 };
 
+const prefixMarkdownLinks = (markdown: string) =>
+  markdown.replaceAll(
+    /\]\((\/(?!\/)[^)#\s]*)(#[^)]+)?\)/gu,
+    (_, pathname, hash = "") => `](${withBasePath(pathname)}${hash})`
+  );
+
 export const getLLMText = async (page: InferPageType<typeof source>) => {
   const processed = await page.data.getText("processed");
 
@@ -84,7 +91,7 @@ export const getLLMText = async (page: InferPageType<typeof source>) => {
     processed,
   ].filter(Boolean);
 
-  return `# ${page.data.title}
+  return prefixMarkdownLinks(`# ${page.data.title}
 
-${sections.join("\n\n")}`;
+${sections.join("\n\n")}`);
 };

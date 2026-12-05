@@ -40,7 +40,7 @@
     "esbuild": "^0.28.1",
     "fumadocs-core": "16.19.4",
     "lightningcss": "1.33.0",
-    "minimatch": "^11.0.1",
+    "minimatch": "^11.0.10",
     "textlint": {
       "glob": "14.0.6"
     }

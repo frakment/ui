@@ -37,8 +37,13 @@ const expectBasePathUrls = (urls: string[]) => {
 const collectMarkdownLinks = (markdown: string) =>
   [...markdown.matchAll(/\]\(([^)]+)\)/gu)].map((match) => match[1]);
 
-const isLocalUrl = (url: string) =>
-  url.startsWith(origin) || (url.startsWith("/") && !url.startsWith("//"));
+const isLocalUrl = (url: string) => {
+  if (url.startsWith("/") && !url.startsWith("//")) {
+    return true;
+  }
+
+  return URL.canParse(url) && new URL(url).origin === origin;
+};
 
 afterEach(() => {
   vi.doUnmock("fumadocs-core/source");
@@ -48,6 +53,10 @@ afterEach(() => {
 });
 
 describe("production public URLs", () => {
+  it("does not treat a lookalike host as a local URL", () => {
+    expect(isLocalUrl(`${origin}.attacker.example/frakment/docs`)).toBe(false);
+  });
+
   it("prefixes every agent-skill manifest resource URL", async () => {
     useProductionBasePath();
     const { GET } = await import(

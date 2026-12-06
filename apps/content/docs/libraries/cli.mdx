@@ -11,7 +11,7 @@ The CLI requires Node.js 22.22.2 or newer.
 
 | Command                | Description                                                                                                                 |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `frakment init`        | Bootstrap the project: write `components.json`, inject the theme block into `globals.css`, and install base dependencies. |
+| `frakment init`        | Bootstrap the project: write `components.json`, replace the selected global stylesheet with Tailwind and the Frakment token theme, and install base dependencies. |
 | `frakment add <name…>` | Fetch components and their registry dependencies, write files, and verify or install required npm dependencies.                 |
 | `frakment list`        | List all components exposed by the configured registry.                                                                     |
 
@@ -85,7 +85,9 @@ Each component lives at `<registry-url>/r/<name>.json`:
 
 ## Idempotency
 
-`init` is safe to re-run. Existing `components.json` is preserved unless you confirm overwriting it. The theme block is replaced in place, so repeated runs do not add duplicates.
+`init` can be re-run, but it replaces the entire selected global stylesheet each time and removes project-specific CSS in that file.
+
+Existing `components.json` is preserved unless you confirm overwriting it.
 
 
 ## Troubleshooting

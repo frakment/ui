@@ -16,6 +16,14 @@ export function withBasePath(path: string): string {
   return `${BASE_PATH}${normalizedPath}`;
 }
 
+export function withLocalBasePath(
+  path: string | undefined
+): string | undefined {
+  return path?.startsWith("/") && !path.startsWith("//")
+    ? withBasePath(path)
+    : path;
+}
+
 export function publicUrl(path: string, origin: string): string {
   return new URL(withBasePath(path), origin).toString();
 }

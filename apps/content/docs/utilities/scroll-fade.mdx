@@ -1,28 +1,79 @@
 ---
 title: "Scroll Fade"
-description: "Scroll-aware fade effects included with selected Frakment components."
+description: "Scroll fade behavior built into Frakment attachment groups and code blocks."
 ---
 
 import { AttachmentGroupDemo } from "@/examples/attachment-group";
+import { CodeBlockWrapDemo } from "@/examples/code-block-wrap";
 
-<ComponentPreview name="attachment-group" title="attachment-group.tsx">
+<ComponentPreview
+  name="attachment-group"
+  title="attachment-group.tsx"
+  src="examples/attachment-group.tsx"
+>
   <AttachmentGroupDemo />
 </ComponentPreview>
 
-Frakment includes scroll fade behavior in selected components instead of providing a standalone utility class.
+Scroll fade is built into selected Frakment components and is not shipped as a standalone utility class or registry component.
 
-## Attachment Groups
+## AttachmentGroup
 
-`AttachmentGroup` accepts `scroll-fade-e` to fade its trailing edge and `scroll-fade-none` to disable the effect.
+Install the `attachment` component to use `AttachmentGroup`.
 
 ```tsx
+import { AttachmentGroup } from "@/components/ui/attachment";
+
 <AttachmentGroup className="scroll-fade-e">
-  {/* Attachment cards */}
+  {/* Attachment components */}
 </AttachmentGroup>
 ```
 
-## Code Blocks
+The exact `scroll-fade-e` class fades the right edge, and `scroll-fade-none` disables the mask.
 
-`CodeBlockContent` adds a horizontal scroll fade and enables a vertical fade when `wrap` is set.
+The effect is applied only by `AttachmentGroup`; the class names do not create a global CSS utility.
+
+## Code blocks
+
+Install the `code-block` component to use `CodeBlockContent`.
+
+`CodeBlockContent` applies horizontal edge fades automatically while content scrolls sideways.
+
+Setting its `wrap` prop turns on vertical scrolling fades at the top and bottom edges.
+
+```tsx
+import { CodeBlock, CodeBlockContent } from "@/components/ui/code-block";
+
+<CodeBlock>
+  <CodeBlockContent wrap>
+    Long lines wrap here, and the content can scroll vertically.
+  </CodeBlockContent>
+</CodeBlock>
+```
+
+<ComponentPreview
+  name="code-block-wrap"
+  title="code-block-wrap.tsx"
+  src="examples/code-block-wrap.tsx"
+>
+  <CodeBlockWrapDemo />
+</ComponentPreview>
+
+## Browser behavior
+
+Browsers that support scroll-driven CSS animations move the fade with the scroll position.
 
 Browsers without scroll-driven animation support retain a static edge fade.
+
+The fade is a visual mask and does not detect overflow, add scroll controls, or communicate that more content is available.
+
+Keep an accessible way to discover and navigate overflowing content, and do not rely on the fade as the only overflow cue.
+
+## Unsupported standalone classes
+
+There is no general `scroll-fade`, `scroll-fade-x`, `scroll-fade-t`, `scroll-fade-b`, or `scroll-fade-s` utility in the shipped component registry.
+
+Use the built-in behavior on `AttachmentGroup` or `CodeBlockContent` rather than copying utility-class examples from unrelated stylesheets.
+
+## Agent skill
+
+<UtilityAgentSkill name="scroll-fade" />

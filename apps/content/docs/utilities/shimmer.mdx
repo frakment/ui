@@ -1,6 +1,6 @@
 ---
 title: "Shimmer"
-description: "Animated gradient text component for loading states."
+description: "Customize the animated gradient used by the Shimmer component."
 ---
 
 import { ShimmerDemo } from "@/examples/shimmer-demo";
@@ -16,80 +16,117 @@ import { ShimmerNone } from "@/examples/shimmer-none";
   <ShimmerDemo />
 </ComponentPreview>
 
-Shimmer is a registry component (`npx frakment add shimmer`) that animates text with a moving gradient.
+Shimmer is a registry component, not a standalone utility class.
 
-## Installation
+Install it with `npx frakment add shimmer` and read the [component documentation](../components/shimmer) for installation, API, accessibility, and Agent Skill details.
 
-```bash
-npx frakment add shimmer
-```
+## Gradient behavior
 
-## Usage
+The component clips a moving linear gradient to its text and repeats the animation continuously.
+
+Its base color uses `--muted-foreground`, and the highlight defaults to `--foreground`.
+
+## Customize the highlight
+
+Set `--shimmer-color` with a Tailwind arbitrary property class or a theme variable.
 
 ```tsx
-import { Shimmer } from "@/components/ui/shimmer";
-
-<Shimmer>Generating response&hellip;</Shimmer>
+<Shimmer className="[--shimmer-color:var(--primary)]">
+  Generating response...
+</Shimmer>
 ```
 
-## With Marker
-
-<ComponentPreview name="shimmer-marker" title="shimmer-marker.tsx">
-  <ShimmerMarker />
-</ComponentPreview>
-
-## Color
-
-Set the highlight color with the `--shimmer-color` CSS variable.
-
-Use an arbitrary property class such as `[--shimmer-color:#378ADD]`.
+The color may be any valid CSS color value.
 
 <ComponentPreview name="shimmer-color" title="shimmer-color.tsx">
   <ShimmerColor />
 </ComponentPreview>
 
-## Duration
+## Custom properties
 
-Change the animation duration with the `--shimmer-duration` CSS variable.
+The component exposes its visual controls as CSS custom properties set through `className`, not as React props.
 
-Use an arbitrary property class such as `[--shimmer-duration:1s]`.
+| Property | Default | Purpose |
+| :-- | :-- | :-- |
+| `--shimmer-color` | `var(--foreground)` | Highlight color. |
+| `--shimmer-duration` | `3200ms` | Duration of one animation cycle. |
+| `--shimmer-spread` | `15%` | Width of the highlighted gradient band. |
+| `--shimmer-angle` | `90deg` | Direction of the linear gradient. |
+
+## Animation duration
+
+Set `--shimmer-duration` to control how long one animation cycle takes.
+
+The default duration is `3200ms`.
+
+```tsx
+<Shimmer className="[--shimmer-duration:1.2s]">
+  Generating response...
+</Shimmer>
+```
 
 <ComponentPreview name="shimmer-duration" title="shimmer-duration.tsx">
   <ShimmerDuration />
 </ComponentPreview>
 
-## Spread
+## Gradient spread
 
-Change the gradient spread with `[--shimmer-spread:percent]`.
+Set `--shimmer-spread` to control the width of the highlighted band.
+
+The default spread is `15%`.
+
+```tsx
+<Shimmer className="[--shimmer-spread:20%]">
+  Generating response...
+</Shimmer>
+```
 
 <ComponentPreview name="shimmer-spread" title="shimmer-spread.tsx">
   <ShimmerSpread />
 </ComponentPreview>
 
-## Angle
+## Gradient angle
 
-Change the gradient angle with `[--shimmer-angle:deg]`.
+Set `--shimmer-angle` to change the direction of the gradient.
+
+The default angle is `90deg`.
+
+```tsx
+<Shimmer className="[--shimmer-angle:110deg]">
+  Generating response...
+</Shimmer>
+```
 
 <ComponentPreview name="shimmer-angle" title="shimmer-angle.tsx">
   <ShimmerAngle />
 </ComponentPreview>
 
-## Once
+## Run once or disable
 
-Set `[animation-iteration-count:1]` to run the animation once.
+Use `[animation-iteration-count:1]` to run one cycle, and change the component `key` to replay it after completion.
+
+Use `animate-none` to turn the animation off, or `motion-reduce:animate-none` to respect a reduced-motion preference.
+
+Use responsive variants such as `md:animate-none` when the animation should stop at a particular breakpoint.
 
 <ComponentPreview name="shimmer-once" title="shimmer-once.tsx">
   <ShimmerOnce />
 </ComponentPreview>
 
-## Disable
-
-Use `animate-none` to disable the animation, or combine it with a breakpoint such as `md:animate-none`.
-
 <ComponentPreview name="shimmer-none" title="shimmer-none.tsx">
   <ShimmerNone />
 </ComponentPreview>
 
-## Accessibility
+Shimmer does not automatically detect reduced-motion preferences, announce live changes, or manage loading state.
 
-Shimmer is decorative. Pair it with a visible text label so the loading state is conveyed to screen readers.
+## In a status marker
+
+Use the component inside a `Marker` when an animated status message is appropriate.
+
+<ComponentPreview name="shimmer-marker" title="shimmer-marker.tsx">
+  <ShimmerMarker />
+</ComponentPreview>
+
+## Agent skill
+
+The component's copyable Agent Skill is available on the [Shimmer component page](../components/shimmer#agent-skill).

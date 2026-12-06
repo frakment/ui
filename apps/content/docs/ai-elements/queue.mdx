@@ -170,7 +170,8 @@ The demo advances a scripted todo snapshot locally. Each tick replaces the todo 
 - Use `TraceTitle` as the accessible name. Write it as the todo content, not a status word.
 - Status is conveyed by icon glyph and color. Do not rely on color alone.
 - Each collapsible trigger is keyboard-focusable and toggles with Enter or Space.
-- `prefers-reduced-motion` disables shimmer and collapse animation.
+- Reduced motion disables the collapsible transition, but not the Shimmer animation on running titles.
+- Use a static status title when continuous motion must be avoided.
 
 ## Best Practices
 

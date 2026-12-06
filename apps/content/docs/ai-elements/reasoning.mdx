@@ -132,7 +132,8 @@ The demo keeps the block open while streaming and collapses once done. Pass `ope
 - The reasoning body is plain text. Write it as a paragraph, not a bullet list.
 - Status is conveyed by shimmer and header text. Do not rely on color alone.
 - The collapsible trigger is keyboard-focusable and toggles with Enter or Space.
-- `prefers-reduced-motion` disables shimmer and collapse animation.
+- Reduced motion disables the collapsible transition, but not the Shimmer animation on running titles.
+- Use a static status title when continuous motion must be avoided.
 
 ## Best Practices
 

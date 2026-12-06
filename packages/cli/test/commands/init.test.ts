@@ -75,8 +75,8 @@ describe("frakment init", () => {
         "utf8"
       );
       expect(generatedCss).toContain('@import "tailwindcss" important;');
+      expect(generatedCss).toContain("@custom-variant dark (&:is(.dark *));");
       expect(generatedCss).toContain("--background: oklch(1 0 0);");
-      expect(generatedCss).not.toContain("@custom-variant");
       expect(generatedCss).not.toContain("@keyframes");
       expect(generatedCss).not.toContain("@property");
       expect(generatedCss).not.toContain("hotpink");

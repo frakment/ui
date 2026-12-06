@@ -55,19 +55,25 @@ The CLI initializer creates this helper. You can copy the same source into `lib/
 
 <Step>Replace the global stylesheet</Step>
 
-Replace the entire contents of your `globals.css` with the Tailwind entry point and Frakment theme below:
+Replace the entire contents of your `globals.css` with the Tailwind entry point, class-based dark variant, and Frakment token theme below:
 
 <CodeCollapsibleWrapper>
 
 ```css title="app/globals.css"
 @import "tailwindcss" important;
+
+@custom-variant dark (&:is(.dark *));
 ```
 
-<ComponentSource src="../packages/cli/templates/theme.css" title="Frakment theme" />
+<ComponentSource src="../packages/cli/templates/theme.css" title="Frakment theme tokens" language="css" />
 
 </CodeCollapsibleWrapper>
 
-The block contains the design tokens (`:root` + `.dark`), `@custom-variant dark` (for `dark:` utilities), `@theme inline` (Tailwind mapping), and 9 `@utility` helpers. Dark mode works as soon as `<html>` gets the `.dark` class — no extra setup. See [Theming](/docs/guides/theming) for tokens and dark-mode wiring.
+The theme file contains Tailwind token mappings and the light and dark token values, while the separate `@custom-variant` line makes `dark:` utilities respond to the `.dark` class.
+
+The global theme does not define component-specific utilities or animation keyframes because those styles are shipped with the components that use them.
+
+See [Theming](/docs/guides/theming) for token customization and [Dark mode](/docs/guides/dark-mode) for framework setup.
 
 <Alert variant="warning" className="mt-6">
   <AlertTitle>Existing CSS is replaced</AlertTitle>

@@ -1,0 +1,92 @@
+---
+title: "Shimmer"
+description: "Animated gradient text for decorative loading feedback."
+---
+
+import { ShimmerDemo } from "@/examples/shimmer-demo";
+
+<ComponentPreview name="shimmer-demo" title="shimmer-demo.tsx">
+  <ShimmerDemo />
+</ComponentPreview>
+
+Shimmer is a registry component that animates text with a moving gradient.
+
+## Installation
+
+<Steps>
+  <Step>Set up Frakment in your project by following the [installation guide](../getting-started/installation) if you have not initialized it yet.</Step>
+  <Step>Add the component with the CLI.</Step>
+
+```bash
+npx frakment add shimmer
+```
+</Steps>
+
+## Usage
+
+```tsx
+import { Shimmer } from "@/components/ui/shimmer";
+
+<div aria-live="polite" role="status">
+  <Shimmer className="text-muted-foreground motion-reduce:animate-none">
+    Generating response...
+  </Shimmer>
+</div>
+```
+
+Shimmer renders a `<span>` and accepts text or other React children.
+
+## Customization
+
+Pass Tailwind classes through `className` to change the color, animation duration, gradient spread, or angle.
+
+```tsx
+<Shimmer className="[--shimmer-color:var(--primary)] [--shimmer-duration:1.2s] [--shimmer-spread:20%] [--shimmer-angle:110deg]">
+  Generating response...
+</Shimmer>
+```
+
+The default duration is `3200ms`, the default spread is `15%`, and the default angle is `90deg`.
+
+The highlight color defaults to `var(--foreground)` while the surrounding gradient uses `var(--muted-foreground)`.
+
+Use `[animation-iteration-count:1]` to play the animation once, and change the component `key` to replay it after completion.
+
+Use `animate-none` to disable the animation, or `motion-reduce:animate-none` to disable it for users who request reduced motion.
+
+Shimmer does not automatically detect reduced-motion preferences.
+
+## Accessibility
+
+Use Shimmer as a visual treatment rather than the only indication that work is happening.
+
+Put status semantics on a surrounding element when the text communicates a live update because Shimmer itself only accepts `children` and `className`.
+
+The component does not add a status role, announce changes, or manage loading state.
+
+The text uses gradient clipping, so provide a separate visible fallback when supporting browsers that do not render text background clipping.
+
+## Agent skill
+
+<ComponentAgentSkill name="shimmer" />
+
+## API
+
+### Shimmer
+
+<PropsTable
+  rows={[
+    {
+      name: "children",
+      type: "React.ReactNode",
+      description: "Text or React content rendered inside the animated span.",
+      required: true,
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional Tailwind classes, including custom shimmer properties.",
+      required: false,
+    },
+  ]}
+/>

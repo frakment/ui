@@ -3,27 +3,32 @@ title: Theming
 description: Customize Frakment with CSS variables and theme tokens.
 ---
 
-Frakment uses **CSS variables** for theming. Every component references semantic tokens like `bg-background`, `text-foreground`, `border-border` — never hardcoded colors. Change the tokens, change the entire look of your app.
+Frakment uses CSS custom properties for its shared color and radius tokens, which lets components inherit your theme without replacing their source.
 
-Theme tokens live directly in your `globals.css`. `npx frakment init` injects them automatically. Manual setup is one copy-paste.
+The theme file contains Tailwind token mappings and the light and dark token values, while component-specific styles remain with the components that use them.
+
+`npx frakment init` replaces the selected global stylesheet with the Tailwind entry point, class-based dark variant, and token theme, so back up existing styles before initializing.
 
 ## Where the tokens live
 
-Frakment injects its theme tokens directly into `globals.css`. `npx frakment init` sets up:
+`frakment init` sets up:
 
-- **Theme block in `globals.css`** — tokens, dark mode, component utilities
+- **Global stylesheet** — Tailwind entry, class-based `dark:` variant, and Frakment tokens
 - **`components.json`** — CLI config (registry URL, aliases, globals.css path)
 
-The tokens go **after** all your `@import` statements. Placement looks like this:
+The global stylesheet begins like this:
 
 ```css title="app/globals.css"
-@import "tailwindcss";
-/* theme tokens start below */
+@import "tailwindcss" important;
+
+@custom-variant dark (&:is(.dark *));
 ```
 
-The block is self-contained: it defines `@theme inline`, `:root` (light), `.dark` (dark), `@custom-variant dark`, and 9 `@utility` helpers. To customize the look, edit these tokens in `globals.css`.
+The imported token theme defines `@theme inline`, `:root` light values, and `.dark` values.
 
-**Tailwind v4 required.** The theme block uses `@theme`, `@utility`, and `@custom-variant` — Tailwind v3 is not supported.
+Component-specific animations and utilities ship with the relevant component source instead of being added to the global theme.
+
+Tailwind CSS v4 is required because the theme uses `@theme inline` and the global stylesheet uses `@custom-variant`.
 
 ## Token convention
 
@@ -61,7 +66,7 @@ Define these in `:root` (light) and `.dark` (dark mode) in your CSS:
 | `surface` / `surface-foreground`     | Docs surface tokens            | Callout, LinkedCard                  |
 | `code` / `code-foreground`           | Code block background and text | Code Block, inline code              |
 | `sidebar-*`                          | Sidebar tokens                 | Sidebar, docs navigation             |
-| `chart-*`                            | Data visualization colors      | Reserved for future chart components |
+| `chart-*`                            | Data visualization colors      | Chart components                     |
 
 ## Radius scale
 
@@ -121,223 +126,23 @@ Swap the OKLCH values in `:root` and `.dark` for any of these — Frakment compo
 
 ## Dark mode
 
-Frakment's dark mode is wired through two pieces in the theme block: a custom Tailwind variant and a token override block.
+Frakment's dark mode uses the `.dark` token values and a class-based Tailwind variant configured in the global stylesheet.
 
-- **`@custom-variant dark (&:is(.dark *))`** - registers the `dark:` Tailwind variant
-- **A `.dark { ... }` block** - dark token values
+- **`@custom-variant dark (&:is(.dark *))`** - makes `dark:` utilities respond to the `.dark` class
+- **A `.dark { ... }` block in the theme file** - supplies dark token values
 
-When `<html class="dark">`, every `dark:*` utility and every token in `.dark` kicks in.
+When `<html class="dark">`, the tokens switch to their dark values and class-based `dark:*` utilities become active.
 
 See [Dark mode](/docs/guides/dark-mode) for the full setup with next-themes, manual toggle, and per-section theming.
 
 
 ## Default theme
 
-This is what `npx frakment init` injects into `globals.css`. If you're setting up manually, paste it after your last `@import` (see [Manual](/docs/getting-started/installation/manual)).
+The CLI writes the Tailwind entry and class-based dark variant before the theme tokens.
 
-The CLI adds the complete theme block during initialization, including the utility classes used by components.
+<ComponentSource src="../packages/cli/templates/theme.css" title="Frakment theme tokens" language="css" />
 
-<CodeCollapsibleWrapper>
-
-```css title="app/globals.css"
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --breakpoint-3xl: 1600px;
-  --breakpoint-4xl: 2000px;
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-subtle-foreground: var(--subtle-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-surface: var(--surface);
-  --color-surface-foreground: var(--surface-foreground);
-  --color-code: var(--code);
-  --color-code-foreground: var(--code-foreground);
-  --color-code-highlight: var(--code-highlight);
-  --color-code-number: var(--code-number);
-  --color-selection: var(--selection);
-  --color-selection-foreground: var(--selection-foreground);
-}
-
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.5 0 0);
-  --subtle-foreground: oklch(0.32 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.92 0 0);
-  --input: oklch(0.89 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --surface: oklch(0.98 0 0);
-  --surface-foreground: var(--foreground);
-  --code: var(--surface);
-  --code-foreground: var(--surface-foreground);
-  --code-highlight: oklch(0.96 0 0);
-  --code-number: oklch(0.56 0 0);
-  --selection: oklch(0.145 0 0);
-  --selection-foreground: oklch(1 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.269 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.75 0 0);
-  --subtle-foreground: oklch(0.88 0 0);
-  --accent: oklch(0.371 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.439 0 0);
-  --surface: oklch(0.2 0 0);
-  --surface-foreground: oklch(0.708 0 0);
-  --code: var(--surface);
-  --code-foreground: var(--surface-foreground);
-  --code-highlight: oklch(0.27 0 0);
-  --code-number: oklch(0.72 0 0);
-  --selection: oklch(0.922 0 0);
-  --selection-foreground: oklch(0.205 0 0);
-}
-
-/* Component utilities - kept here for the experiment */
-
-@utility border-grid {
-  @apply border-border/50 dark:border-border;
-}
-@utility section-soft {
-  @apply from-background to-surface/40 dark:bg-background 3xl:fixed:bg-none bg-gradient-to-b;
-}
-@utility container-wrapper {
-  @apply 3xl:fixed:max-w-[calc(var(--breakpoint-2xl)+2rem)] mx-auto w-full px-2;
-}
-@utility container {
-  @apply 3xl:max-w-screen-2xl mx-auto max-w-[1400px] px-4 lg:px-8;
-}
-@utility no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-@utility border-ghost {
-  @apply after:border-border relative after:absolute after:inset-0 after:border after:mix-blend-darken dark:after:mix-blend-lighten;
-}
-@utility step {
-  counter-increment: step;
-
-  &:before {
-    @apply border-background bg-muted mr-2 inline-flex size-6 items-center justify-center rounded-full text-center -indent-px font-mono text-sm font-medium md:absolute md:mt-[-4px] md:ml-[-50px] md:size-9 md:border-4;
-    content: counter(step);
-  }
-}
-@utility extend-touch-target {
-  @media (pointer: coarse) {
-    @apply relative touch-manipulation after:absolute after:-inset-2;
-  }
-}
-@utility shimmer {
-  background-image: linear-gradient(
-    90deg,
-    var(--foreground) 0%,
-    var(--foreground) 35%,
-    var(--foreground) 45%,
-    color-mix(in oklab, var(--foreground) 50%, transparent) 50%,
-    var(--foreground) 55%,
-    var(--foreground) 65%,
-    var(--foreground) 100%
-  );
-  background-size: 220% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shimmer 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-```
-
-</CodeCollapsibleWrapper>
+Component-specific visual styles ship with their components rather than being added to the global theme.
 
 ## FAQ
 

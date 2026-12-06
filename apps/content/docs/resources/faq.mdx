@@ -53,7 +53,9 @@ Yes, for web components. Frakment web components require React 19.
 
 ### Why does `npx frakment init` need a `globals.css`?
 
-`init` injects the Frakment theme block into an existing Tailwind v4 entry. The file must exist and contain `@import "tailwindcss";` so Frakment can append tokens after your imports.
+`init` requires an existing CSS file with a Tailwind v4 import, then replaces that file with the Tailwind entry, class-based dark variant, and Frakment token theme.
+
+Back up project-specific CSS before running `init` because it replaces the selected stylesheet.
 
 The Frakment CLI requires Node.js 22.22.2 or newer.
 
@@ -63,12 +65,15 @@ No. The interactive AI previews use scripted conversations, while your app conne
 
 ### How do I configure Tailwind v4?
 
-Frakment requires Tailwind v4. The theme block uses `@theme inline`, `@utility`, and `@custom-variant`. No `tailwind.config.js` is needed.
+Frakment requires Tailwind v4 because its theme uses `@theme inline` and its initialized stylesheet configures the class-based dark variant with `@custom-variant`.
 
 ```css title="globals.css"
-@import "tailwindcss";
-@import "./theme.css";
+@import "tailwindcss" important;
+
+@custom-variant dark (&:is(.dark *));
 ```
+
+The initializer places the Frakment token definitions below this entry point.
 
 ## Usage
 
@@ -92,7 +97,7 @@ npx frakment add button --overwrite
 
 ### Can I override a theme token?
 
-Yes. The theme block in `globals.css` defines every token under `:root` and `.dark`. Change a value, the entire system follows. See [Theming](/docs/guides/theming).
+Yes. The global theme defines each token under `:root` and `.dark`. Change a value, the corresponding light and dark colors update throughout the app. See [Theming](/docs/guides/theming).
 
 ### Where do I customize a single component?
 
@@ -106,7 +111,7 @@ Yes. Every token has a `.dark` counterpart. Toggle by adding the `dark` class to
 
 ### Does Frakment work with Tailwind v3?
 
-No. The theme block uses `@theme inline`, `@utility`, and `@custom-variant` - Tailwind v4 only.
+No. The Frakment token theme and component classes target Tailwind v4.
 
 ### Does it work outside Next.js?
 

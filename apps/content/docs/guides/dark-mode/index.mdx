@@ -7,7 +7,9 @@ import { NextjsBrandIcon, ViteBrandIcon, AstroBrandIcon, RemixBrandIcon } from "
 
 Frakment ships dark mode through CSS variables. Every token has a light and dark value. Toggling the `.dark` class on `<html>` swaps the entire palette, no JavaScript required at the component level.
 
-This page covers the CSS layer. Framework guides cover how to toggle the class on load without a flash.
+The theme file contains design tokens, and the CLI configures Tailwind's class-based `dark:` variant separately in the global stylesheet.
+
+This page covers the CSS layer, and framework guides cover how to toggle the class on load without a flash.
 
 ## How it works
 
@@ -29,7 +31,11 @@ Every token in `theme.css` has two values:
 }
 ```
 
-`@custom-variant dark (&:is(.dark *))` registers the `dark:` Tailwind variant. It activates whenever a `.dark` ancestor exists, so components can scope overrides locally:
+`@custom-variant dark (&:is(.dark *))` registers the `dark:` Tailwind variant in the global stylesheet, outside the token theme file.
+
+The CLI adds this directive during initialization, and manual setup should add it once after the Tailwind import.
+
+The variant activates whenever a `.dark` ancestor exists:
 
 ```tsx
 <div className="bg-background dark:bg-muted">
@@ -87,25 +93,23 @@ Respect the OS setting on first load with `prefers-color-scheme`:
 
 ## Per-section theming
 
-Force a section to stay light or dark regardless of the page theme:
+Apply a local `.dark` class to give one section the dark palette when the page itself is light:
 
 ```tsx
-<div className="light bg-background text-foreground">
-  {/* always light */}
-</div>
-
 <div className="dark bg-background text-foreground">
-  {/* always dark */}
+  {/* dark section inside a light page */}
 </div>
 ```
 
-The `dark` class on any ancestor activates the `dark:` variant for its subtree. The `light` class removes `.dark` from that subtree.
+The `.dark` class on any ancestor activates the dark tokens and `dark:` variant for its subtree.
+
+The core theme does not provide a `.light` override for a subtree inside a dark page; define local light token values if that pattern is required.
 
 ## Accessibility
 
 - **Do not toggle on scroll.** Users set their preference once.
-- **Respect the OS preference on first visit.** All guides start with `system`.
-- **Contrast is guaranteed at the token level.** `foreground` and `background` meet WCAG AA in both modes.
+- **Respect the OS preference on first visit.** Use a system default where the framework supports it, and choose an explicit fallback for server-rendered apps.
+- **Check contrast after customization.** Keep foreground and background pairs at WCAG AA when changing token values.
 - **Animate the swap only on explicit toggle.** Use `disableTransitionOnChange` from `next-themes`.
 
 ## Next

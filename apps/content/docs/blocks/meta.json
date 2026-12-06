@@ -1,5 +1,5 @@
 {
   "title": "Blocks",
   "root": true,
-  "pages": ["data-table", "login-form", "signup-form"]
+  "pages": ["data-table", "kanban", "login-form", "signup-form", "testimonial"]
 }

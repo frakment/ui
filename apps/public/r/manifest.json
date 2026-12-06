@@ -34,7 +34,7 @@
     "number-flow.json": "sha256:b8c970716ccc291c12c292e373027ba2c25188199aab74fe8f7619d076932941",
     "pagination.json": "sha256:34f8169e15f374f515b2bdc5d602ded4c6d48707c6bd4ca26d24cc3b28a7ac1b",
     "popover.json": "sha256:3e9387b8729b2f39885c69ca703646e08c2eb3d363d4a81a1d5ce827964f5591",
-    "progress.json": "sha256:df86518d955f99afd95da1798414b64b20a026775c1801ffd10b2556e819137a",
+    "progress.json": "sha256:e41b395a93113f1e83931c0034bec45fe8c7d3659d26b764832681f1b8524eaf",
     "radio-group.json": "sha256:23fab2557b2a650e139e7445384127d65a488cf0254a6393ea1d958b13ebcd7f",
     "select.json": "sha256:8860c2ed1a7b16ad33195cdc4f1273cc5fb6c1ddb99caba7ea5db77fdecb0274",
     "separator.json": "sha256:f107b7318b9610bc258f0151125591f806a630902ca93bc53c96da70b0439dc8",
@@ -50,7 +50,7 @@
     "textarea.json": "sha256:6072fdd44aadd54b70647734e217aa3bc7d395dace63dc357e014384ab009c2f",
     "toggle-group.json": "sha256:b202fc99350dc44ec7e0e7568ea1672192fe82b3aeb1a68b6e07ed78676c2fba",
     "toggle.json": "sha256:e3a96c9dfdaf2bf0ffdcc71e4799dd39b81e18732e8cb7b7869311d5cb670302",
-    "tooltip.json": "sha256:784dd45fb677ea3b7d6d20a423ddc453ae8602c521a8983ecfc4ea94f97c3ca0",
+    "tooltip.json": "sha256:d7acec854f7fa2857ff7b2d63a9bb7e62b1602c9c6692189bc18308ff3d3a853",
     "trace.json": "sha256:289a930fbcd0f9c2280ee8bd40e19477e0723bdc58ce04c4f0bcb56d9c47fba8"
   },
   "version": 1

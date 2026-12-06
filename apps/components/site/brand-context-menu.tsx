@@ -60,7 +60,7 @@ export const BrandContextMenu = () => {
             href={ROUTES.HOME}
             transitionTypes={["nav-back"]}
           >
-            <FrakmentMark className="size-4" />
+            <FrakmentMark className="size-4" size={16} />
             <span className="sr-only">{SITE.NAME}</span>
           </Link>
         </SiteButton>

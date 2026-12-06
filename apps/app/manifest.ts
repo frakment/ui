@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       {
         sizes: "any",
-        src: withBasePath("/favicon.svg"),
+        src: `${withBasePath("/favicon.svg")}?v=4`,
         type: "image/svg+xml",
       },
     ],

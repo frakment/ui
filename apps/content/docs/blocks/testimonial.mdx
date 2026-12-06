@@ -1,0 +1,144 @@
+---
+title: "Testimonial"
+description: "Responsive testimonial cards composed from the Avatar, Card, and Tooltip primitives."
+---
+
+import { Testimonial } from "@/examples/testimonial";
+import { TestimonialAdditional } from "@/examples/testimonial-additional";
+
+<Testimonial />
+
+The Testimonial block presents sample customer quotes, author details, avatars, and a verified badge in a responsive card grid.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cli">
+
+```bash
+npx frakment add avatar card tooltip
+npm install lucide-react
+```
+
+The Avatar, Card, and Tooltip primitives provide the card layout, author image, and verified badge hint.
+
+  </TabsContent>
+
+  <TabsContent value="manual">
+    <Steps className="mb-0 pt-2">
+      <Step>Install the icon dependency.</Step>
+
+      ```bash
+      npm install lucide-react
+      ```
+
+      <Step>Copy the Avatar, Card, and Tooltip primitives into your project.</Step>
+
+      <ComponentSource name="avatar" title="components/ui/avatar.tsx" />
+      <ComponentSource name="card" title="components/ui/card.tsx" />
+      <ComponentSource name="tooltip" title="components/ui/tooltip.tsx" />
+
+      <Step>Copy the Testimonial block into your project.</Step>
+
+      <ComponentSource src="examples/testimonial.tsx" title="components/blocks/testimonial.tsx" />
+
+      <Step>Replace the sample avatar URLs with images available in your public directory.</Step>
+
+      <Step>Update the import paths to match your project setup.</Step>
+    </Steps>
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx title="testimonial.tsx"
+import { Testimonial } from "@/components/blocks/testimonial";
+
+export function CustomerTestimonials() {
+  return <Testimonial />;
+}
+```
+
+The grid renders one column on narrow screens and two columns from the `md` breakpoint.
+
+The six sample testimonials are stored in the `testimonials` array in the block source.
+
+Each entry contains a unique `handle`, a `name`, a `quote`, `fallback` initials, and an optional `avatar` URL.
+
+The `handle` is used as the React key, so keep it unique when adding or editing entries.
+
+When an avatar URL is omitted or its image fails to load, Avatar displays the entry's fallback initials.
+
+The example shows the same verified badge for each author as static presentation content.
+
+Connect the badge to trusted verification data before presenting it as proof that a real account is verified.
+
+### Single-card example
+
+Use the same primitives to render a single testimonial card instead of the full grid.
+
+<ComponentPreview name="testimonial-additional" title="testimonial-additional.tsx" src="examples/testimonial-additional.tsx" hideCode previewClassName="h-auto p-8">
+  <TestimonialAdditional />
+</ComponentPreview>
+
+<ComponentSource src="examples/testimonial-additional.tsx" title="components/blocks/testimonial-additional.tsx" />
+
+## Anatomy
+
+```text
+Testimonial
+└── Card (each quote)
+    └── CardContent
+        ├── blockquote
+        └── author row
+            ├── Avatar
+            │   ├── AvatarImage (optional)
+            │   └── AvatarFallback
+            └── author details
+                ├── name and verified Tooltip
+                └── handle
+```
+
+The single-card example uses the same structure without the grid wrapper.
+
+## API
+
+`Testimonial` and `TestimonialAdditional` do not accept props.
+
+Customize the grid by editing the `testimonials` array in `testimonial.tsx`.
+
+| Field | Type | Description |
+|---|---|---|
+| `avatar` | `string` (optional) | Image URL resolved by the browser, usually from the app's public directory. |
+| `fallback` | `string` | Initials shown when the avatar image is unavailable or omitted. |
+| `handle` | `string` | Author handle and unique React key. |
+| `name` | `string` | Author display name. |
+| `quote` | `string` | Testimonial text rendered inside a semantic `blockquote`. |
+
+## Accessibility
+
+The quote uses a `blockquote`, while the author name and handle remain visible text.
+
+The avatar is hidden from assistive technology because the author identity is already provided next to it.
+
+The verified icon's tooltip trigger has an accessible name and opens on keyboard focus as well as pointer hover.
+
+Use accurate author details and only show a verified badge when your application can confirm that status.
+
+## Best Practices
+
+- Replace all sample quotes, names, handles, and avatars with content you are authorized to publish.
+- Keep each handle unique so React can identify cards consistently.
+- Use an image that clearly represents the author, and provide appropriate fallback initials.
+- Treat the verified badge as decorative sample UI until it is connected to a trustworthy verification source.
+
+## Related Components
+
+- [Avatar](/docs/components/avatar) — author image and fallback.
+- [Card](/docs/components/card) — testimonial surface and spacing.
+- [Tooltip](/docs/components/tooltip) — verified badge hint.

@@ -80,7 +80,7 @@ export const CommandBox = ({ className }: { className?: string }) => {
               <TabsContent asChild key={key} value={key}>
                 <span className="block sm:inline-block">
                   <span className="select-none">$ </span>
-                  {command} frakment@latest add{" "}
+                  {command} frakment add{" "}
                   <span aria-hidden="true" className="select-none sm:hidden">
                     \
                   </span>
@@ -103,7 +103,7 @@ export const CommandBox = ({ className }: { className?: string }) => {
         className="absolute top-2 right-2 z-10 size-7 opacity-70 hover:opacity-100 focus-visible:opacity-100"
         event="copy_npm_command"
         value={() =>
-          `${pmCommands[packageManager]} frakment@latest add ${currentItemRef.current}`
+          `${pmCommands[packageManager]} frakment add ${currentItemRef.current}`
         }
       />
     </div>

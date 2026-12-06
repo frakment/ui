@@ -137,13 +137,11 @@ export const CommandMenu = ({
       setShowGoToPage(true);
       const parsed = parseDocPageUrl(item.url);
       if (parsed.kind === "theme") {
-        setCopyPayload(
-          `${packageManager} frakment@latest add theme-${parsed.slug}`
-        );
+        setCopyPayload(`${packageManager} frakment add theme-${parsed.slug}`);
         return;
       }
       if (parsed.kind === "component" || parsed.kind === "template") {
-        setCopyPayload(`${packageManager} frakment@latest add ${parsed.slug}`);
+        setCopyPayload(`${packageManager} frakment add ${parsed.slug}`);
         return;
       }
       setCopyPayload("");
@@ -154,7 +152,7 @@ export const CommandMenu = ({
   const handleBlockHighlight = useCallback(
     (block: { name: string; description: string; categories: string[] }) => {
       setShowGoToPage(true);
-      setCopyPayload(`${packageManager} frakment@latest add ${block.name}`);
+      setCopyPayload(`${packageManager} frakment add ${block.name}`);
     },
     [packageManager]
   );

@@ -309,7 +309,7 @@ import { XDemo } from "@/examples/x-demo";
   <Step>Install</Step>
 
 ```bash
-npx frakment@latest add x
+npx frakment add x
 ```
 </Steps>
 

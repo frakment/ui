@@ -1,116 +1,38 @@
-# frakment CLI
+# Frakment
 
-[![npm](https://img.shields.io/npm/v/frakment?style=for-the-badge&color=000)](https://www.npmjs.com/package/frakment)
-[![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](./LICENSE)
-
-Monochrome design system and component registry CLI.
-
-Frakment-authored CLI code is licensed under MIT, which permits commercial use, modification, distribution, and sublicensing. Third-party dependencies retain their own licenses; see the [repository third-party notices](https://github.com/frakment/ui/blob/main/docs/legal/THIRD_PARTY_NOTICES.md).
+A CLI for adding components to your project.
 
 ## Requirements
 
 - Node.js >= 22.22.2
-- Tailwind CSS v4 (`@import "tailwindcss";` in your `globals.css`)
-
-## Package managers
-
-The commands below use `npx`. Every package manager works.
-
-| Package manager | Run                                  |
-| :-------------- | :----------------------------------- |
-| npm             | `npx frakment@latest <command>`      |
-| pnpm            | `pnpm dlx frakment@latest <command>` |
-| yarn            | `yarn dlx frakment@latest <command>` |
-| bun             | `bunx frakment@latest <command>`     |
+- Tailwind CSS v4
 
 The CLI auto-detects your package manager from the project lockfile when installing dependencies.
 
 ## Usage
 
-### `frakment init`
+Use the init command to initialize dependencies for a new project.
+
+The init command installs dependencies, adds the cn util, configures Tailwind CSS, and CSS variables for the project.
 
 ```bash
 npx frakment@latest init
 ```
 
-What it does: <!-- context-drift-ignore-next-line CD001 -->
+## Add
 
-<!-- context-drift-ignore-next-line CD001 -->
-1. Writes `components.json` at project root (CLI config) <!-- context-drift-ignore-next-line CD003 -->
-2. Replaces the selected global CSS file with `@import "tailwindcss" important;` and the Frakment design system <!-- context-drift-ignore-next-line CD003 -->
-3. Removes all existing CSS from that file, so back up any project-specific styles before running `init` <!-- context-drift-ignore-next-line CD001 -->
-4. Creates `lib/utils.ts` and `lib/motion.ts` if missing
-5. Installs four dependencies used by Frakment components: `clsx`, `tailwind-merge`, `class-variance-authority`, `lucide-react`
-
-The optional `motion` npm package is not installed by `frakment init`; install it separately for custom JavaScript animations. Frakment component `motion` props use CSS transitions and do not require the package.
-
-**Idempotent.** Re-running `init` regenerates the global CSS file from the Frakment theme:
-
-<!-- context-drift-ignore-next-line CD001 -->
-- Existing `components.json` is preserved unless you choose to overwrite
-- Existing CSS in the selected file is replaced again
-
-### `frakment add <component>`
+Use the add command to add components to your project. The add command adds a component to your project and installs all required dependencies.
 
 ```bash
-npx frakment@latest add button
+npx frakment add [component]
 ```
 
-Fetches the component (plus all `registryDependencies` recursively) from the registry, writes all files, and installs any missing npm dependencies.
-
-Flags:
-<!-- context-drift-ignore-next-line CD001 -->
-- `--registry <url>` — override the registry URL (default: from `components.json`)
-- `--overwrite` — overwrite existing files without prompting
-
-- `--dry-run` - show planned file and dependency changes without changing the project
-- `--skip-dependencies` — write component files without installing missing npm dependencies
-
-### `frakment list`
+### Example
 
 ```bash
-npx frakment@latest list
+npx frakment add accordion
 ```
-
-Lists all available components from the registry.
-
-## Registry
-
-<!-- context-drift-ignore-next-line CD001 -->
-The default registry URL is written to `components.json` during `init`. If the public registry is not live yet, pass `--registry <url>` explicitly:
-
-```bash
-npx frakment@latest add badge --registry http://localhost:8765
-```
-
-The CLI verifies official registry payloads against a Sigstore-signed manifest published by the Frakment GitHub repository. Custom registry URLs are outside that signature policy and should only be used when trusted.
-
-## Troubleshooting
-
-### "Frakment requires Tailwind v4"
-
-Your `globals.css` must contain `@import "tailwindcss";`. Frakment relies on Tailwind v4 features (`@theme`, `@utility`, `@custom-variant`). Tailwind v3 is not supported.
-
-### "Could not find globals.css"
-
-The CLI looks for one of:
-<!-- context-drift-ignore-next-line CD001 -->
-- `app/globals.css` <!-- context-drift-ignore-next-line CD001 -->
-- `src/app/globals.css` <!-- context-drift-ignore-next-line CD001 -->
-- `styles/globals.css` <!-- context-drift-ignore-next-line CD001 -->
-- `src/styles/globals.css`
-
-If none exist, create one with at minimum:
-
-```css
-@import "tailwindcss";
-```
-
-### `src/` directory projects
-
-<!-- context-drift-ignore-next-line CD001 -->
-If your `globals.css` lives at `src/app/globals.css`, component files are written to `src/components/`, `src/lib/`, `src/hooks/`. Binary assets under `public/` are written to `public/` at the project root (Next.js serves `public/` from the root regardless of `src/` layout).
 
 ## License
 
-The CLI's own source is MIT licensed; see [LICENSE](./LICENSE). Third-party dependencies retain their respective licenses.
+Licensed under the [MIT License](./LICENSE).

@@ -22,7 +22,7 @@ When a contribution to any Frakment repository changes shipped behavior, install
 
 Link and coordinate related pull requests so the documentation change ships with the source change.
 
-The deployed site consumes published skill files through the `apps/skills-source` submodule. When published skill content changes, update that submodule pointer in the UI repository; link related pull requests when both changes use pull requests. Update the Skills documentation page when its user-facing guidance also changes.
+The deployed site consumes published skill files through the `@frakment/skills` npm package. When published skill content changes, update the dependency version in the UI repository; link related pull requests when both changes use pull requests. Update the Skills documentation page when its user-facing guidance also changes.
 
 For repository-specific steps, see the [MCP contribution guide](https://github.com/frakment/mcp/blob/main/CONTRIBUTING.md) and the [Skills contribution guide](https://github.com/frakment/skills/blob/main/CONTRIBUTING.md).
 

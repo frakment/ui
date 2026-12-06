@@ -50,8 +50,6 @@ Preview first: for visual changes, `<ComponentPreview>` goes above the prose.
 
 `apps/registry/*.tsx` is the source of truth for components. `apps/components/ui/*.tsx` must be byte-identical. After editing registry sources or metadata, run `npm run registry:build`. If a component imports `@/lib/icons`, its `registryDependencies` must include `icons`.
 
-Initialize the Skills submodule with `git submodule update --init apps/skills-source` before running registry builds or tests.
-
 ### Commit policy
 
 All of `npm run check`, `npm run typecheck`, and `npm test` must pass before committing. Do not use `--no-verify`. Commit messages use conventional prefixes: `feat:`, `fix:`, `docs:`, `chore:`, `ci:`.

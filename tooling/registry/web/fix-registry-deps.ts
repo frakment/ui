@@ -23,28 +23,18 @@ for (const dir of fs.readdirSync(path.join(repoRoot, "packages"))) {
 }
 
 const trackedPkgs = [
-  "radix-ui",
   "class-variance-authority",
   "lucide-react",
-  "motion",
-  "input-otp",
-  "sonner",
   "next-themes",
-  "ai",
 ];
 
-const importPatterns = {
-  ai: /from\s+["']ai["']/,
+const importPatterns: Record<string, RegExp> = {
   "class-variance-authority": /from\s+["']class-variance-authority["']/,
-  "input-otp": /from\s+["']input-otp["']/,
   "lucide-react": /from\s+["']lucide-react["']/,
-  motion: /from\s+["']motion\/react["']|from\s+["']motion["']/,
   "next-themes": /from\s+["']next-themes["']/,
-  "radix-ui": /from\s+["']radix-ui["']|from\s+["']@radix-ui\//,
-  sonner: /from\s+["']sonner["']/,
 };
 
-function resolveVersion(pkg) {
+function resolveVersion(pkg: string): string | null {
   const v = versionMap[pkg];
   if (!v) {
     return null;
@@ -121,7 +111,7 @@ for (const c of data.components) {
   }
 }
 
-function fmt(v, depth = 0) {
+function fmt(v: unknown, depth = 0): string {
   const pad = "  ".repeat(depth);
   const padIn = "  ".repeat(depth + 1);
   if (v === null || typeof v !== "object") {
@@ -141,14 +131,15 @@ function fmt(v, depth = 0) {
     }
     return "[\n" + items.map((x) => padIn + x).join(",\n") + "\n" + pad + "]";
   }
-  const keys = Object.keys(v);
+  const obj = v as Record<string, unknown>;
+  const keys = Object.keys(obj);
   if (keys.length === 0) {
     return "{}";
   }
   return (
     "{\n" +
     keys
-      .map((k) => padIn + JSON.stringify(k) + ": " + fmt(v[k], depth + 1))
+      .map((k) => padIn + JSON.stringify(k) + ": " + fmt(obj[k], depth + 1))
       .join(",\n") +
     "\n" +
     pad +

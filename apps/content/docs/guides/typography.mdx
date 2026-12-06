@@ -3,17 +3,16 @@ title: Typography
 description: Font setup and text styles used by Frakment components.
 ---
 
-Frakment uses a single typographic scale for every surface. Sizes, weights, and line heights come from the default Tailwind scale, with three font tokens layered on top: `--font-sans`, `--font-mono`, and `--font-heading`. Change a token once and every heading, paragraph, and caption follows.
+Frakment uses the default Tailwind scale for sizes, weights, and line heights, with `--font-sans` and `--font-mono` mapped by its theme.
 
 ## Font tokens
 
-Three CSS variables define the font families used everywhere.
+Two CSS variables define the default font families.
 
 | Token | Default | Used for |
-| :-- | :-- | :-- |
+| :--- | :--- | :--- |
 | `--font-sans` | System UI stack | Body text, UI labels |
 | `--font-mono` | System mono stack | Code, keyboard shortcuts, tabular numbers |
-| `--font-heading` | Inherits `--font-sans` | Page titles, section headings |
 
 These are defined in `theme.css` and exposed to Tailwind through `@theme inline`. Override any of them in `:root` to swap the typographic voice of the system.
 
@@ -21,7 +20,18 @@ These are defined in `theme.css` and exposed to Tailwind through `@theme inline`
 :root {
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-heading: "Inter Display", "Inter", system-ui, sans-serif;
+}
+```
+
+To add a separate heading family, define an application-specific variable and expose it as a Tailwind font token.
+
+```css title="globals.css"
+:root {
+  --app-font-heading: "Inter Display", "Inter", system-ui, sans-serif;
+}
+
+@theme inline {
+  --font-heading: var(--app-font-heading);
 }
 ```
 
@@ -124,5 +134,5 @@ You do not need to add `.prose` manually to content files. It is applied by the 
 ## Related
 
 - [Theming](/docs/guides/theming) - token system and color scale
-- [Dark mode](/docs/guides/dark-mode) - dark variants for every token
+- [Dark mode](/docs/guides/dark-mode) - token switching and class-based dark variants
 - [Code Block](/docs/components/code-block) - styled fenced code

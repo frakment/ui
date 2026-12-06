@@ -3,7 +3,7 @@ title: Tailwind CSS v4
 description: Frakment requires Tailwind v4. Setup notes, migration, and common errors.
 ---
 
-Frakment requires **Tailwind v4**. The theme block uses `@theme inline`, `@utility`, and `@custom-variant` — none of these exist in Tailwind v3. This page covers how to verify, migrate, and troubleshoot.
+Frakment requires **Tailwind v4**. Its token theme uses `@theme inline`, and the CLI configures the class-based dark variant with `@custom-variant`; neither directive exists in Tailwind v3.
 
 ## Prerequisites
 
@@ -23,12 +23,11 @@ Output must show `tailwindcss@^4`. If it shows `^3`, follow the migration below.
 
 | Feature | Used in | v3 equivalent |
 | :-- | :-- | :-- |
-| `@theme inline` | Token mapping | None |
-| `@utility` | `no-scrollbar`, `scroll-fade`, `container`, `step` | `plugin()` |
-| `@custom-variant` | `dark`, `data-*` variants | `addVariant()` |
-| `@apply` | Component classes | Same |
+| `@theme inline` | Frakment design-token mapping | None |
+| `@custom-variant` | Class-based `dark:` utilities | `addVariant()` |
+| Arbitrary properties and variants | Component class composition | No direct equivalent |
 
-None of the first three work in v3. There is no shim — the theme block is v4-only.
+There is no v3 compatibility shim for Frakment's theme or component classes.
 
 ## Migrating from v3
 
@@ -77,7 +76,7 @@ In your CSS entry file:
 npx frakment@latest add <component> --overwrite
 ```
 
-v4 registry files use `@theme`, `@utility`, and `@custom-variant`.
+The generated token theme uses `@theme inline`, and `frakment init` adds the class-based dark variant to the CSS entry file.
 
 </Steps>
 
@@ -87,9 +86,13 @@ v4 registry files use `@theme`, `@utility`, and `@custom-variant`.
 
 ```css
 @import "tailwindcss" important;
+
+@custom-variant dark (&:is(.dark *));
 ```
 
 Tailwind's `important` flag ensures generated Frakment utilities take precedence over normal global CSS declarations.
+
+The imported Frakment theme contains design tokens only; component-specific styles ship with their component source.
 
 ## Common errors
 
@@ -117,7 +120,7 @@ Your CSS entry file is missing the import. Add `@import "tailwindcss";` at the t
 <AccordionTrigger>Tokens not applied</AccordionTrigger>
 <AccordionContent>
 
-Run `frakment init` to regenerate the CSS entry point with the Tailwind import and Frakment tokens.
+Follow the [installation guide](/docs/getting-started/installation) to set up the Tailwind entry point and Frakment tokens.
 
 </AccordionContent>
 </AccordionItem>

@@ -36,9 +36,13 @@ Check the API section of the component page before overriding its transition.
 
 ## Reduced motion
 
-Frakment web components respect the `prefers-reduced-motion` system preference.
+Transitions configured through the `motion` prop respect the `prefers-reduced-motion` system preference.
 
-When reduced motion is enabled, component transitions are disabled.
+When reduced motion is enabled, those component transitions are disabled.
+
+Independent continuous animations, including Shimmer, are not automatically disabled by the `motion` prop.
+
+Use the `motion-reduce:animate-none` class on Shimmer when it should stop for users who request reduced motion.
 
 ## Custom animations
 
@@ -67,4 +71,4 @@ Use CSS animations for custom effects, and disable them when reduced motion is p
 }
 ```
 
-See the [component catalog](/docs/components) for component-specific APIs.
+See the [component catalog](/docs/components) for component-specific APIs and [Shimmer](/docs/components/shimmer) for its reduced-motion behavior.

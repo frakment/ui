@@ -63,7 +63,7 @@ npx frakment@latest init
 npx frakment@latest add button
 ```
 
-`init` creates `components.json`, adds Frakment's theme styles to the configured CSS file, creates shared helpers, and installs the base dependencies used by the registry.
+`init` creates `components.json`, replaces the selected CSS file with the Tailwind entry, class-based dark variant, and Frakment design tokens, creates shared helpers, and installs the base dependencies used by the registry.
 
 `add` retrieves the requested component, follows its registry dependencies, writes the source into the configured component directory, and installs any missing npm dependencies declared by those entries.
 
@@ -77,9 +77,9 @@ The [Installation guide](/docs/getting-started/installation) explains the initia
 
 ## Customize styles and motion
 
-The theme styles added during initialization provide CSS variables and dark-mode tokens that you can adapt to your product's colors and appearance.
+The token theme added during initialization provides CSS variables and dark-mode values that you can adapt to your product's colors and appearance.
 
-Components use Tailwind CSS v4 utilities and the configured project aliases, so their source can be changed alongside your application rather than through a separate theme API.
+Component-specific styles ship with each component, and the copied source can be changed alongside your application rather than through a separate theme API.
 
 Some components expose a `motion` prop for adjusting their transitions, and those transitions respect the user's reduced-motion preference.
 

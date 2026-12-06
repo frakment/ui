@@ -10,7 +10,7 @@ Frakment is a set of components you install into your own project. There are two
 **What you'll get from this guide:**
 
 - A working `components.json` with registry URL and import aliases
-- The Frakment design system in your global stylesheet
+- Frakment design tokens and the class-based dark variant in your global stylesheet
 - `lib/utils.ts` and `lib/motion.ts`
 - Four dependencies used by Frakment components
 - Your first component installed and rendering
@@ -36,7 +36,7 @@ For all commands, flags, and registry format, see the [CLI Reference](/docs/libr
 npx frakment@latest init
 ```
 
-`frakment init` replaces the selected global CSS file with the Tailwind entry point and Frakment design system, then creates `components.json`, shared helper files, and installs the base dependencies.
+`frakment init` replaces the selected global CSS file with the Tailwind entry point, class-based dark variant, and Frakment design tokens, then creates `components.json` and shared helper files and installs the base dependencies.
 
 **Warning:** Existing CSS in the selected global stylesheet is deleted, so back up any project-specific styles before running `init`.
 
@@ -84,7 +84,7 @@ After `frakment init`, your project will have:
 </FileTree>
 
 - **`components.json`** - registry URL, import aliases, Tailwind CSS path. Read by the CLI on every `add`.
-- **`app/globals.css`** - the Tailwind entry point, Frakment design tokens, and dark-mode styles.
+- **`app/globals.css`** - the Tailwind entry point, class-based dark variant, Frakment design tokens, and dark-mode values.
 - **`lib/utils.ts`** - `cn()` helper for merging Tailwind classes.
 - **`lib/motion.ts`** - The per-component motion API. `parseMotion()` parses the `motion?: string` prop into duration and easing. `getTransition()` turns that into a CSS transition. `useReducedMotion()` and `useMotionGuard()` handle reduced motion and style overrides.
 
@@ -101,7 +101,7 @@ Component transitions use the generated `lib/motion.ts` helper and CSS.
 
 Adding a component installs any additional dependencies declared by its registry entry.
 
-The theme block includes `.dark` and `@custom-variant dark`. As soon as your app toggles `.dark` on `<html>` (via `next-themes`, a custom button, or anything else), components switch automatically - no extra config needed. See [Theming](/docs/guides/theming) for the full wiring.
+The token theme includes a `.dark` value set, and the initializer configures the `dark:` variant to use the `.dark` class. When your app toggles `.dark` on `<html>`, both token colors and `dark:` utilities update automatically. See [Theming](/docs/guides/theming) and [Dark mode](/docs/guides/dark-mode) for details.
 
 ## Existing Project
 

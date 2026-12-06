@@ -53,6 +53,24 @@ afterEach(() => {
 });
 
 describe("production public URLs", () => {
+  it("prefixes internal MDX links and images with the production base path", async () => {
+    useProductionBasePath();
+    const { withLocalBasePath } = await import("@/config/base-path");
+
+    expect(withLocalBasePath("/docs/getting-started/installation/manual")).toBe(
+      "/frakment/docs/getting-started/installation/manual"
+    );
+    expect(withLocalBasePath("/examples/example.avif")).toBe(
+      "/frakment/examples/example.avif"
+    );
+    expect(withLocalBasePath("//cdn.example/image.avif")).toBe(
+      "//cdn.example/image.avif"
+    );
+    expect(withLocalBasePath("https://example.com/image.avif")).toBe(
+      "https://example.com/image.avif"
+    );
+  });
+
   it("does not treat a lookalike host as a local URL", () => {
     expect(isLocalUrl(`${origin}.attacker.example/frakment/docs`)).toBe(false);
   });

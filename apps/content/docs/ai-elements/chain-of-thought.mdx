@@ -142,7 +142,8 @@ The composition pulls local React state and the `badge`, `bubble`, `button`, `co
 
 - **TraceIcon** is `aria-hidden`. **TraceTitle** is the accessible name. Write it as a sentence: "Searched for minimumReleaseAge", not just "minimumReleaseAge".
 - Status is conveyed by icon shape and color, not color alone.
-- `prefers-reduced-motion`: shimmer stops automatically.
+- Reduced motion disables the collapsible transition, but not the Shimmer animation on running titles.
+- Use a static status title when continuous motion must be avoided.
 - Use `open={open ?? running}` so a reader's manual toggle wins over the auto state.
 
 ## Anatomy

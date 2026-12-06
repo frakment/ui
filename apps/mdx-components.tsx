@@ -8,6 +8,7 @@ import { CodeTabs } from "@/components/docs/code-tabs";
 import { ComponentAgentSkill } from "@/components/docs/component-agent-skill";
 import { ComponentPreview } from "@/components/docs/component-preview";
 import { ComponentSource } from "@/components/docs/component-source";
+import { UtilityAgentSkill } from "@/components/docs/utility-agent-skill";
 import { CopyButton } from "@/components/docs/copy-button";
 import {
   FileTree,
@@ -33,6 +34,7 @@ import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { withLocalBasePath } from "@/config/base-path";
 import type { IconComponent } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 
@@ -69,9 +71,10 @@ export const mdxComponents = {
   AlertDescription,
   AlertTitle,
   AspectRatio,
-  a: ({ className, children, ...props }: React.ComponentProps<"a">) => (
+  a: ({ className, children, href, ...props }: React.ComponentProps<"a">) => (
     <a
       className={cn("font-medium underline underline-offset-4", className)}
+      href={withLocalBasePath(href)}
       {...props}
     >
       {children}
@@ -94,6 +97,7 @@ export const mdxComponents = {
   ComponentPreview,
   ComponentSource,
   ComponentsList,
+  UtilityAgentSkill,
   code: ({
     className,
     __raw__,
@@ -352,14 +356,19 @@ export const mdxComponents = {
       alt={alt || ""}
       className={cn("mt-6 rounded-md border", className)}
       height={Number(height)}
-      src={src?.toString() || ""}
+      src={withLocalBasePath(src?.toString()) || ""}
       width={Number(width)}
       {...props}
     />
   ),
   IntroFeatureCard,
-  img: ({ className, alt, ...props }: React.ComponentProps<"img">) => (
-    <img alt={alt} className={cn("rounded-md", className)} {...props} />
+  img: ({ className, alt, src, ...props }: React.ComponentProps<"img">) => (
+    <img
+      alt={alt}
+      className={cn("rounded-md", className)}
+      src={typeof src === "string" ? withLocalBasePath(src) : src}
+      {...props}
+    />
   ),
   Kbd,
   Link: ({ className, ...props }: React.ComponentProps<typeof Link>) => (

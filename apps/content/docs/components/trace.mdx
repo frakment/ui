@@ -253,7 +253,8 @@ Extends `React.ComponentProps<"div">`. Animates height via CSS grid rows (`0fr` 
 
 - `TraceIcon` is `aria-hidden`. Use `TraceTitle` as the accessible name — write it as a sentence.
 - Status is conveyed by icon shape and color, not color alone.
-- `prefers-reduced-motion` disables shimmer and collapse animation.
+- `prefers-reduced-motion` disables the collapsible transition, but not the Shimmer animation on a running title.
+- Use a static title instead of `status="running"` when continuous motion must be avoided.
 
 ## Best Practices
 

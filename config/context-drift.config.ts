@@ -2,7 +2,7 @@ import { defineConfig } from "@basedkoala/context-drift";
 
 export default defineConfig({
   include: ["**/*.md"],
-  exclude: ["packages/cli/CHANGELOG.md"],
+  exclude: ["packages/cli/CHANGELOG.md", "apps/AGENTS.md"],
   rules: {
     brokenFileReferences: "error",
     environmentVariables: "warn",

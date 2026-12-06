@@ -96,7 +96,7 @@ export async function init() {
     path.join(templatesDir, "theme.css"),
     "utf-8"
   );
-  const generatedCss = `@import "tailwindcss" important;\n\n${themeContent.trim()}\n`;
+  const generatedCss = `@import "tailwindcss" important;\n\n@custom-variant dark (&:is(.dark *));\n\n${themeContent.trim()}\n`;
   await writeFileWithinProject(cwd, cssPath, generatedCss);
   themeSpinner.succeed(`Replaced ${cssPath} with the Frakment design system.`);
   const utilsPath = await resolveSafePath(cwd, "lib/utils.ts");

@@ -9,7 +9,7 @@ description: Wire dark mode in Next.js with next-themes.
 
 - **Next.js** 15 or newer (App Router)
 - **React** 19
-- Frakment theme block already in `globals.css`
+- Frakment token theme and class-based `dark:` variant already in `globals.css`
 
 ## Install next-themes
 
@@ -140,7 +140,7 @@ Add `suppressHydrationWarning` to `<html>`. `next-themes` sets the class attribu
 <AccordionTrigger>Toggle sets the theme but nothing changes</AccordionTrigger>
 <AccordionContent>
 
-The theme block is missing from `globals.css`, or `.dark` tokens are not defined. Run `npx frakment init` again.
+The Frakment token theme is missing from `globals.css`, or `.dark` token values are not defined. Follow the [installation guide](/docs/getting-started/installation) instead of re-running `init`, which replaces the selected stylesheet.
 
 </AccordionContent>
 </AccordionItem>

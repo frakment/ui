@@ -2613,12 +2613,12 @@ const Toaster = ({
           </div>
         ),
         success: (
-          <div className="flex size-7 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+          <div className="flex size-7 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 [.dark_&]:text-emerald-400">
             <CircleCheckIcon className="size-4" />
           </div>
         ),
         warning: (
-          <div className="flex size-7 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
+          <div className="flex size-7 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600 [.dark_&]:text-amber-400">
             <TriangleAlertIcon className="size-4" />
           </div>
         ),

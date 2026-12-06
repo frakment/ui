@@ -1,4 +1,5 @@
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker";
+import { Shimmer } from "@/components/ui/shimmer";
 import { Spinner } from "@/components/ui/spinner";
 
 export function MarkerStatus() {
@@ -8,19 +9,25 @@ export function MarkerStatus() {
         <MarkerIcon>
           <Spinner />
         </MarkerIcon>
-        <MarkerContent className="shimmer">Thinking...</MarkerContent>
+        <MarkerContent>
+          <Shimmer>Thinking...</Shimmer>
+        </MarkerContent>
       </Marker>
       <Marker className="mx-auto w-fit" role="status">
         <MarkerIcon>
           <Spinner />
         </MarkerIcon>
-        <MarkerContent className="shimmer">Reading 4 files...</MarkerContent>
+        <MarkerContent>
+          <Shimmer>Reading 4 files...</Shimmer>
+        </MarkerContent>
       </Marker>
       <Marker className="mx-auto w-fit" role="status">
         <MarkerIcon>
           <Spinner />
         </MarkerIcon>
-        <MarkerContent className="shimmer">Running tests...</MarkerContent>
+        <MarkerContent>
+          <Shimmer>Running tests...</Shimmer>
+        </MarkerContent>
       </Marker>
     </div>
   );

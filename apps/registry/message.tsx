@@ -7,11 +7,39 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import {
   getTransition,
+  installFrakmentComponentStyles,
   parseMotion,
   useMotionGuard,
   useReducedMotion,
 } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+
+const scrollFadeStyles = [
+  `@property --scroll-fade-size {
+    syntax: "<length-percentage>";
+    inherits: false;
+    initial-value: 24px;
+  }`,
+  `@property --scroll-fade-b {
+    syntax: "<length-percentage>";
+    inherits: false;
+    initial-value: 0px;
+  }`,
+  `@keyframes frakment-scroll-fade-b {
+    0% {
+      --scroll-fade-b: var(--scroll-fade-size);
+    }
+    100% {
+      --scroll-fade-b: 0px;
+    }
+  }`,
+];
+
+const scrollFadeBottom =
+  "[--scroll-fade-size:24px] [--scroll-fade-b:var(--scroll-fade-size)] [-webkit-mask-image:linear-gradient(to_bottom,black_0,black_calc(100%_-_var(--scroll-fade-b)),transparent_100%)] [mask-image:linear-gradient(to_bottom,black_0,black_calc(100%_-_var(--scroll-fade-b)),transparent_100%)] supports-[animation-timeline:scroll()]:[animation:frakment-scroll-fade-b_linear_both] supports-[animation-timeline:scroll()]:[animation-timeline:scroll(self_y)]";
+
+const scrollbarStyles =
+  "[scrollbar-width:thin] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-track-piece]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-[1.5px] [&::-webkit-scrollbar-thumb]:border-transparent [&::-webkit-scrollbar-thumb]:bg-[rgba(150,150,150,0.65)] [&::-webkit-scrollbar-thumb]:[background-clip:padding-box] [&::-webkit-scrollbar-thumb:hover]:bg-[rgba(150,150,150,0.9)] [&::-webkit-scrollbar-thumb:hover]:[background-clip:padding-box] [&::-webkit-scrollbar-button]:hidden [&::-webkit-scrollbar-corner]:bg-transparent";
 
 interface UIMessagePart {
   text?: string;
@@ -138,17 +166,17 @@ const bubbleVariants = cva(
         default:
           "*:data-[slot=bubble-content]:bg-primary *:data-[slot=bubble-content]:text-primary-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-primary/80",
         destructive:
-          "*:data-[slot=bubble-content]:bg-destructive/10 *:data-[slot=bubble-content]:text-destructive dark:*:data-[slot=bubble-content]:bg-destructive/20 [&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/20 dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/30",
+          "*:data-[slot=bubble-content]:bg-destructive/10 *:data-[slot=bubble-content]:text-destructive [.dark_&]:*:data-[slot=bubble-content]:bg-destructive/20 [&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/20 [.dark_&]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/30",
         ghost:
-          "[&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted/50 border-none *:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:p-0",
+          "[&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground [.dark_&]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted/50 border-none *:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:p-0",
         muted:
           "*:data-[slot=bubble-content]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_5%)]",
         outline:
-          "*:data-[slot=bubble-content]:border-border *:data-[slot=bubble-content]:bg-background [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-input/30",
+          "*:data-[slot=bubble-content]:border-border *:data-[slot=bubble-content]:bg-background [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground [.dark_&]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-input/30",
         secondary:
           "*:data-[slot=bubble-content]:bg-secondary *:data-[slot=bubble-content]:text-secondary-foreground [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]",
         tinted:
-          "*:data-[slot=bubble-content]:text-foreground *:data-[slot=bubble-content]:bg-[oklch(from_var(--primary)_0.93_calc(c*0.4)_h)] dark:*:data-[slot=bubble-content]:bg-[oklch(from_var(--primary)_0.3_calc(c*0.4)_h)] [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[oklch(from_var(--primary)_0.88_calc(c*0.5)_h)] dark:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[oklch(from_var(--primary)_0.35_calc(c*0.5)_h)]",
+          "*:data-[slot=bubble-content]:text-foreground *:data-[slot=bubble-content]:bg-[oklch(from_var(--primary)_0.93_calc(c*0.4)_h)] [&>[data-slot=bubble-content]:is(button,a):hover]:bg-[oklch(from_var(--primary)_0.88_calc(c*0.5)_h)] [.dark_&]:*:data-[slot=bubble-content]:bg-[oklch(from_var(--primary)_0.3_calc(c*0.4)_h)] [.dark_&]:[&>[data-slot=bubble-content]:is(button,a):hover]:bg-[oklch(from_var(--primary)_0.35_calc(c*0.5)_h)]",
       },
     },
   }
@@ -683,10 +711,19 @@ function MessageScrollerViewport({
   className,
   ...props
 }: React.ComponentProps<"div"> & { preserveScrollOnPrepend?: boolean }) {
+  React.useInsertionEffect(() => {
+    installFrakmentComponentStyles(
+      "frakment-scroll-fade-message",
+      scrollFadeStyles
+    );
+  }, [scrollFadeStyles]);
+
   return (
     <ScrollerViewport
       className={cn(
-        "scroll-fade-b size-full min-h-0 min-w-0 overflow-y-auto overscroll-contain contain-content data-pending-scroll:invisible",
+        scrollFadeBottom,
+        scrollbarStyles,
+        "size-full min-h-0 min-w-0 [scrollbar-gutter:stable] overflow-y-auto overscroll-contain contain-content data-pending-scroll:invisible",
         className
       )}
       data-slot="message-scroller-viewport"

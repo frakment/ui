@@ -391,7 +391,7 @@ function HoverCardContent({
       id={ctx.contentId}
       {...props}
       className={cn(
-        "bg-popover dark:bg-card text-popover-foreground ring-foreground/10 fixed z-50 w-64 rounded-lg p-3 text-sm shadow-sm ring-1 outline-hidden",
+        "bg-popover [.dark_&]:bg-card text-popover-foreground ring-foreground/10 fixed z-50 w-64 rounded-lg p-3 text-sm shadow-sm ring-1 outline-hidden",
         className
       )}
       onPointerEnter={() => scheduleOpen()}

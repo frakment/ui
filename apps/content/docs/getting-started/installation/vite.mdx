@@ -60,15 +60,7 @@ Follow the [Tailwind v4 guide for Vite](https://tailwindcss.com/docs/installatio
 
 <Step>Run `frakment init`</Step>
 
-Run `npx frakment@latest init` — it injects the theme block into `globals.css` between FRAKMENT THEME markers. Alternatively, paste the block manually from [Theming](/docs/guides/theming):
-
-```css title="globals.css"
-@import "tailwindcss";
-
-/* ==== FRAKMENT THEME START ==== */
-/* ... theme block ... */
-/* ==== FRAKMENT THEME END ==== */
-```
+Run `npx frakment@latest init` — it replaces the entire contents of `globals.css` with the Tailwind entry point and Frakment theme, so back up existing styles first.
 
 See [Manual](/docs/getting-started/installation/manual) for details.
 

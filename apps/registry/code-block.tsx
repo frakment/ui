@@ -12,7 +12,59 @@ import {
 } from "lucide-react";
 import * as React from "react";
 import { Button } from "@/components/ui/button";
+import { installFrakmentComponentStyles } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+
+const scrollFadeX =
+  "[--scroll-fade-size:24px] [--scroll-fade-l:var(--scroll-fade-size)] [--scroll-fade-r:var(--scroll-fade-size)] [-webkit-mask-image:linear-gradient(to_right,transparent_0,black_var(--scroll-fade-l),black_calc(100%_-_var(--scroll-fade-r)),transparent_100%)] [mask-image:linear-gradient(to_right,transparent_0,black_var(--scroll-fade-l),black_calc(100%_-_var(--scroll-fade-r)),transparent_100%)] supports-[animation-timeline:scroll()]:[animation:frakment-scroll-fade-x_linear_both] supports-[animation-timeline:scroll()]:[animation-timeline:scroll(self_inline)]";
+
+const scrollFadeStyles = [
+  `@property --scroll-fade-size {
+    syntax: "<length-percentage>";
+    inherits: false;
+    initial-value: 24px;
+  }`,
+  `@property --scroll-fade-t {
+    syntax: "<length-percentage>";
+    inherits: false;
+    initial-value: 0px;
+  }`,
+  `@property --scroll-fade-b {
+    syntax: "<length-percentage>";
+    inherits: false;
+    initial-value: 0px;
+  }`,
+  `@property --scroll-fade-l {
+    syntax: "<length-percentage>";
+    inherits: false;
+    initial-value: 0px;
+  }`,
+  `@property --scroll-fade-r {
+    syntax: "<length-percentage>";
+    inherits: false;
+    initial-value: 0px;
+  }`,
+  `@keyframes frakment-scroll-fade-x {
+    0% {
+      --scroll-fade-l: 0px;
+      --scroll-fade-r: var(--scroll-fade-size);
+    }
+    100% {
+      --scroll-fade-l: var(--scroll-fade-size);
+      --scroll-fade-r: 0px;
+    }
+  }`,
+  `@keyframes frakment-scroll-fade-y {
+    0% {
+      --scroll-fade-t: 0px;
+      --scroll-fade-b: var(--scroll-fade-size);
+    }
+    100% {
+      --scroll-fade-t: var(--scroll-fade-size);
+      --scroll-fade-b: 0px;
+    }
+  }`,
+];
 
 const codeBlockVariants = cva(
   "group/code-block has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/30 relative flex w-full min-w-0 flex-col overflow-hidden rounded-2xl text-sm has-[>[data-slot=code-block-content]:focus-visible]:ring-3 data-[size=sm]:rounded-xl data-[size=sm]:text-xs",
@@ -23,9 +75,9 @@ const codeBlockVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-muted text-foreground ring-foreground/5 dark:ring-foreground/10 ring-1",
+          "bg-muted text-foreground ring-foreground/5 [.dark_&]:ring-foreground/10 ring-1",
         destructive:
-          "bg-destructive/5 text-destructive ring-destructive/15 dark:bg-destructive/10 dark:ring-destructive/20 ring-1",
+          "bg-destructive/5 text-destructive ring-destructive/15 [.dark_&]:bg-destructive/10 [.dark_&]:ring-destructive/20 ring-1",
       },
     },
   }
@@ -135,7 +187,7 @@ function CodeBlockActions({
   return (
     <div
       className={cn(
-        "*:data-[slot=button]:hover:bg-foreground/5 dark:*:data-[slot=button]:hover:bg-foreground/10 [[data-slot=code-block]>&]:*:[button]:bg-background [[data-slot=code-block]>&]:*:[button]:ring-foreground/10 -my-1 ms-auto -me-1.5 flex shrink-0 items-center gap-1 [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:end-3 [[data-slot=code-block]>&]:top-3 [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-2 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:pointer-coarse:opacity-100 [[data-slot=code-block]>&]:*:[button]:ring-1",
+        "*:data-[slot=button]:hover:bg-foreground/5 [.dark_&]:*:data-[slot=button]:hover:bg-foreground/10 [[data-slot=code-block]>&]:*:[button]:bg-background [[data-slot=code-block]>&]:*:[button]:ring-foreground/10 -my-1 ms-auto -me-1.5 flex shrink-0 items-center gap-1 [[data-slot=code-block]>&]:absolute [[data-slot=code-block]>&]:end-3 [[data-slot=code-block]>&]:top-3 [[data-slot=code-block]>&]:z-10 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:opacity-0 [[data-slot=code-block]>&]:transition-opacity [[data-slot=code-block]>&]:group-focus-within/code-block:opacity-100 [[data-slot=code-block]>&]:group-hover/code-block:opacity-100 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-2 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-2 [[data-slot=code-block]>&]:pointer-coarse:opacity-100 [[data-slot=code-block]>&]:*:[button]:ring-1",
         className
       )}
       data-slot="code-block-actions"
@@ -168,7 +220,7 @@ function CodeBlockCopyButton({
       <Button
         aria-label={copied ? "Copied" : "Copy"}
         className={cn(
-          "hover:bg-foreground/5 dark:hover:bg-foreground/10",
+          "hover:bg-foreground/5 [.dark_&]:hover:bg-foreground/10",
           className
         )}
         data-copied={copied || undefined}
@@ -206,10 +258,18 @@ function CodeBlockContent({
   lineNumbers?: boolean;
   startLine?: number;
 }) {
+  React.useInsertionEffect(() => {
+    installFrakmentComponentStyles(
+      "frakment-scroll-fade-code-block",
+      scrollFadeStyles
+    );
+  }, [scrollFadeStyles]);
+
   return (
     <pre
       className={cn(
-        "scroll-fade-x data-wrap:scroll-fade-y min-h-0 min-w-0 scrollbar-thin overflow-auto px-4 py-4 text-start font-mono text-sm leading-relaxed outline-none group-has-data-[slot=code-block-footer]/code-block:pb-2 group-has-data-[slot=code-block-header]/code-block:pt-2 group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:py-3 group-data-[size=sm]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-1.5 data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap",
+        scrollFadeX,
+        "min-h-0 min-w-0 [scrollbar-width:thin] overflow-auto px-4 py-4 text-start font-mono text-sm leading-relaxed outline-none group-has-data-[slot=code-block-footer]/code-block:pb-2 group-has-data-[slot=code-block-header]/code-block:pt-2 group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:py-3 group-data-[size=sm]/code-block:group-has-data-[slot=code-block-header]/code-block:pt-1.5 data-wrap:[mask-image:linear-gradient(to_bottom,transparent_0,black_var(--scroll-fade-t),black_calc(100%_-_var(--scroll-fade-b)),transparent_100%)] data-wrap:wrap-break-word data-wrap:whitespace-pre-wrap data-wrap:[--scroll-fade-b:var(--scroll-fade-size)] data-wrap:[--scroll-fade-size:24px] data-wrap:[--scroll-fade-t:var(--scroll-fade-size)] data-wrap:[-webkit-mask-image:linear-gradient(to_bottom,transparent_0,black_var(--scroll-fade-t),black_calc(100%_-_var(--scroll-fade-b)),transparent_100%)] data-wrap:supports-[animation-timeline:scroll()]:[animation:frakment-scroll-fade-y_linear_both] data-wrap:supports-[animation-timeline:scroll()]:[animation-timeline:scroll(self_y)] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-button]:hidden [&::-webkit-scrollbar-corner]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-[1.5px] [&::-webkit-scrollbar-thumb]:border-transparent [&::-webkit-scrollbar-thumb]:bg-[rgba(150,150,150,0.65)] [&::-webkit-scrollbar-thumb]:[background-clip:padding-box] [&::-webkit-scrollbar-thumb:hover]:bg-[rgba(150,150,150,0.9)] [&::-webkit-scrollbar-thumb:hover]:[background-clip:padding-box] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-track-piece]:bg-transparent",
         className
       )}
       data-numbered={lineNumbers || undefined}

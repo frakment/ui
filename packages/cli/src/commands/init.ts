@@ -20,12 +20,6 @@ const templatesDir = path.resolve(__dirname, "../../templates");
 
 const defaultRegistry = "https://www.arrafi.dev/frakment/r";
 const configFile = "components.json";
-const themeMarkerStart = "/* ==== FRAKMENT THEME START ==== */";
-const themeMarkerEnd = "/* ==== FRAKMENT THEME END ==== */";
-
-function escapeRegex(s: string): string {
-  return s.replaceAll(/[.*+?^${}()|[\]\\]/gu, "\\$&");
-}
 
 export async function init() {
   let cwd: string;
@@ -46,8 +40,7 @@ export async function init() {
     logger.error("Frakment needs an existing Tailwind v4 entry file.");
     process.exit(1);
   }
-  let css = await readFile(cssFullPath, "utf-8");
-  css = css.replace(/^\uFEFF/u, "");
+  const css = (await readFile(cssFullPath, "utf-8")).replace(/^\uFEFF/u, "");
   if (!/^@import\s+["']tailwindcss(\/|["'])/mu.test(css)) {
     cssCheck.fail("Frakment requires Tailwind v4.");
     logger.error(`Could not find @import "tailwindcss" in ${cssPath}`);
@@ -96,37 +89,16 @@ export async function init() {
     );
     s.succeed("Writing components.json.");
   }
-  const themeSpinner = ora("Updating CSS variables").start();
-  css = css.replaceAll(
-    new RegExp(
-      `\\n*${escapeRegex(themeMarkerStart)}[\\s\\S]*?${escapeRegex(themeMarkerEnd)}\\n*`,
-      "g"
-    ),
-    "\n"
-  );
-  css = css.replaceAll(/^@import\s+["']\.\/theme\.css["'];?\s*$\n?/gmu, "");
-  css = `${css.replaceAll(/\n{3,}/gu, "\n\n").trimEnd()}\n`;
-
+  const themeSpinner = ora(
+    "Replacing global CSS with the Frakment theme"
+  ).start();
   const themeContent = await readFile(
     path.join(templatesDir, "theme.css"),
     "utf-8"
   );
-  const wrapped = `${themeMarkerStart}\n${themeContent.trim()}\n${themeMarkerEnd}`;
-
-  const importMatches = [...css.matchAll(/^@import\s+[^;\n]+;\s*$/gmu)];
-  if (importMatches.length > 0) {
-    const lastMatch = importMatches.at(-1);
-    if (lastMatch?.index === undefined) {
-      css = `${css.trimEnd()}\n\n${wrapped}\n`;
-    } else {
-      const insertAt = lastMatch.index + lastMatch[0].length;
-      css = `${css.slice(0, insertAt)}\n\n${wrapped}${css.slice(insertAt)}`;
-    }
-  } else {
-    css = `${css.trimEnd()}\n\n${wrapped}\n`;
-  }
-  await writeFileWithinProject(cwd, cssPath, css);
-  themeSpinner.succeed(`Updating CSS variables in ${cssPath}`);
+  const generatedCss = `@import "tailwindcss" important;\n\n${themeContent.trim()}\n`;
+  await writeFileWithinProject(cwd, cssPath, generatedCss);
+  themeSpinner.succeed(`Replaced ${cssPath} with the Frakment design system.`);
   const utilsPath = await resolveSafePath(cwd, "lib/utils.ts");
   if (!existsSync(utilsPath)) {
     const s = ora("Creating lib/utils.ts").start();
@@ -146,14 +118,36 @@ export function cn(...inputs: ClassValue[]) {
   }
 
   const motionPath = await resolveSafePath(cwd, "lib/motion.ts");
+  const motionTemplate = await readFile(
+    path.join(templatesDir, "lib/motion.ts"),
+    "utf-8"
+  );
   if (existsSync(motionPath)) {
+    const existingMotion = await readFile(motionPath, "utf-8");
+    if (
+      !existingMotion.includes(
+        "export function installFrakmentComponentStyles("
+      )
+    ) {
+      const helperStart = motionTemplate.indexOf(
+        "const frakmentInstalledComponentStyles"
+      );
+      const helperEnd = motionTemplate.indexOf(
+        "\nconst durationRegex",
+        helperStart
+      );
+      if (helperStart < 0 || helperEnd < 0) {
+        throw new Error("Could not locate component style helper in template.");
+      }
+      const helper = motionTemplate.slice(helperStart, helperEnd).trim();
+      const updatedMotion = `${existingMotion.trimEnd()}\n\n${helper}\n`;
+      const s = ora("Updating lib/motion.ts").start();
+      await writeFileWithinProject(cwd, "lib/motion.ts", updatedMotion);
+      s.succeed("Updated lib/motion.ts with component style support.");
+    }
   } else {
     const s = ora("Creating lib/motion.ts").start();
-    const motion = await readFile(
-      path.join(templatesDir, "lib/motion.ts"),
-      "utf-8"
-    );
-    await writeFileWithinProject(cwd, "lib/motion.ts", motion);
+    await writeFileWithinProject(cwd, "lib/motion.ts", motionTemplate);
     s.succeed("Created 1 file:");
     logger.log("  - lib/motion.ts");
   }

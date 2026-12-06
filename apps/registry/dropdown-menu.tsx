@@ -1113,7 +1113,7 @@ function DropdownMenuSubTrigger({
       aria-expanded={sub.open}
       aria-haspopup="menu"
       className={cn(
-        "focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground flex cursor-pointer items-center rounded-sm px-2 py-1.5 text-sm outline-none select-none data-inset:pl-8",
+        "focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground flex cursor-pointer items-center rounded-sm px-2 py-1.5 text-sm outline-none select-none data-inset:pl-8",
         className
       )}
       data-disabled={disabled ? "" : undefined}

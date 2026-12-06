@@ -37,19 +37,18 @@ What it does: <!-- context-drift-ignore-next-line CD001 -->
 
 <!-- context-drift-ignore-next-line CD001 -->
 1. Writes `components.json` at project root (CLI config) <!-- context-drift-ignore-next-line CD003 -->
-2. Injects the theme block into `globals.css` between `/* ==== FRAKMENT THEME START/END ==== */` markers (design tokens + 9 `@utility` + `.dark` + `@custom-variant dark`) <!-- context-drift-ignore-next-line CD003 -->
-3. Preserves anything outside the markers — your `@import` statements, overrides, and custom CSS stay untouched <!-- context-drift-ignore-next-line CD001 -->
+2. Replaces the selected global CSS file with `@import "tailwindcss" important;` and the Frakment design system <!-- context-drift-ignore-next-line CD003 -->
+3. Removes all existing CSS from that file, so back up any project-specific styles before running `init` <!-- context-drift-ignore-next-line CD001 -->
 4. Creates `lib/utils.ts` and `lib/motion.ts` if missing
 5. Installs four dependencies used by Frakment components: `clsx`, `tailwind-merge`, `class-variance-authority`, `lucide-react`
 
 The optional `motion` npm package is not installed by `frakment init`; install it separately for custom JavaScript animations. Frakment component `motion` props use CSS transitions and do not require the package.
 
-**Idempotent.** Safe to re-run:
+**Idempotent.** Re-running `init` regenerates the global CSS file from the Frakment theme:
 
 <!-- context-drift-ignore-next-line CD001 -->
 - Existing `components.json` is preserved unless you choose to overwrite
-- Marker block is replaced in place (no duplicates) <!-- context-drift-ignore-next-line CD001 -->
-- Legacy inline theme blocks (from older `init` versions) are auto-migrated
+- Existing CSS in the selected file is replaced again
 
 ### `frakment add <component>`
 

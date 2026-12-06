@@ -8,6 +8,66 @@ export interface ParsedMotion {
   easing: string;
 }
 
+const frakmentInstalledComponentStyles = new WeakMap<Document, Set<string>>();
+
+export function installFrakmentComponentStyles(
+  id: string,
+  rules: readonly string[]
+): void {
+  if (typeof document === "undefined") {
+    return;
+  }
+
+  let installed = frakmentInstalledComponentStyles.get(document);
+  if (!installed) {
+    installed = new Set();
+    frakmentInstalledComponentStyles.set(document, installed);
+  }
+  if (installed.has(id)) {
+    return;
+  }
+
+  const stylesheet = Array.from(document.styleSheets).find((candidate) => {
+    if (candidate.disabled) {
+      return false;
+    }
+    try {
+      void candidate.cssRules;
+      return true;
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "SecurityError") {
+        return false;
+      }
+      throw error;
+    }
+  });
+  if (!stylesheet) {
+    console.warn(
+      `[motion] Cannot install component styles "${id}": no accessible stylesheet.`
+    );
+    return;
+  }
+
+  let rejectedRules = 0;
+  for (const rule of rules) {
+    try {
+      stylesheet.insertRule(rule, stylesheet.cssRules.length);
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "SyntaxError") {
+        rejectedRules += 1;
+        continue;
+      }
+      throw error;
+    }
+  }
+  if (rejectedRules > 0) {
+    console.warn(
+      `${rejectedRules} injected component style rule(s) are unsupported in this browser.`
+    );
+  }
+  installed.add(id);
+}
+
 const durationRegex = /^(\d+(?:\.\d+)?)(ms|s)?$/u;
 const cubicBezierRegex =
   /^cubic-bezier\(\s*-?\d*\.?\d+\s*,\s*-?\d*\.?\d+\s*,\s*-?\d*\.?\d+\s*,\s*-?\d*\.?\d+\s*\)$/u;

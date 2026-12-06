@@ -1,6 +1,6 @@
 ---
 title: "Shimmer"
-description: "Animated gradient utility for loading text."
+description: "Animated gradient text component for loading states."
 ---
 
 import { ShimmerDemo } from "@/examples/shimmer-demo";
@@ -16,7 +16,7 @@ import { ShimmerNone } from "@/examples/shimmer-none";
   <ShimmerDemo />
 </ComponentPreview>
 
-Shimmer is a registry component (`npx frakment add shimmer`) that also exposes a `shimmer` utility class. Apply the class to any text element to animate a gradient that signals a loading or streaming state.
+Shimmer is a registry component (`npx frakment add shimmer`) that animates text with a moving gradient.
 
 ## Installation
 
@@ -27,7 +27,9 @@ npx frakment add shimmer
 ## Usage
 
 ```tsx
-<p className="shimmer">Generating response&hellip;</p>
+import { Shimmer } from "@/components/ui/shimmer";
+
+<Shimmer>Generating response&hellip;</Shimmer>
 ```
 
 ## With Marker
@@ -38,7 +40,9 @@ npx frakment add shimmer
 
 ## Color
 
-Change the highlight color with `shimmer-color-[color]`.
+Set the highlight color with the `--shimmer-color` CSS variable.
+
+Use an arbitrary property class such as `[--shimmer-color:#378ADD]`.
 
 <ComponentPreview name="shimmer-color" title="shimmer-color.tsx">
   <ShimmerColor />
@@ -46,7 +50,9 @@ Change the highlight color with `shimmer-color-[color]`.
 
 ## Duration
 
-Change the animation duration with `shimmer-duration-[time]`.
+Change the animation duration with the `--shimmer-duration` CSS variable.
+
+Use an arbitrary property class such as `[--shimmer-duration:1s]`.
 
 <ComponentPreview name="shimmer-duration" title="shimmer-duration.tsx">
   <ShimmerDuration />
@@ -70,7 +76,7 @@ Change the gradient angle with `[--shimmer-angle:deg]`.
 
 ## Once
 
-`shimmer-once` runs the animation once.
+Set `[animation-iteration-count:1]` to run the animation once.
 
 <ComponentPreview name="shimmer-once" title="shimmer-once.tsx">
   <ShimmerOnce />
@@ -78,7 +84,7 @@ Change the gradient angle with `[--shimmer-angle:deg]`.
 
 ## Disable
 
-`shimmer-none` disables the animation. Combine with a breakpoint for responsive control.
+Use `animate-none` to disable the animation, or combine it with a breakpoint such as `md:animate-none`.
 
 <ComponentPreview name="shimmer-none" title="shimmer-none.tsx">
   <ShimmerNone />

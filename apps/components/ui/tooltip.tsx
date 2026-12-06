@@ -294,6 +294,7 @@ function TooltipTrigger({
   as,
   asChild = false,
   children,
+  className,
   onBlur,
   onFocus,
   onPointerEnter,
@@ -302,6 +303,16 @@ function TooltipTrigger({
   ...props
 }: TooltipTriggerProps) {
   const ctx = useTooltipContext("TooltipTrigger");
+  const child =
+    asChild && React.isValidElement<Record<string, unknown>>(children)
+      ? children
+      : null;
+  const childIsLink =
+    child !== null && (child.type === "a" || "href" in child.props);
+  const Comp = (as ??
+    (props.href === undefined ? "button" : "a")) as React.ElementType;
+  const isLink = Comp === "a" || childIsLink || props.href !== undefined;
+  const cursorClassName = isLink ? "cursor-pointer" : "cursor-default";
 
   const setRef = React.useCallback(
     (node: HTMLElement | null) => {
@@ -317,6 +328,7 @@ function TooltipTrigger({
 
   const handlers: Record<string, unknown> = {
     "aria-describedby": ctx.open ? ctx.contentId : undefined,
+    "data-slot": "tooltip-trigger",
     "data-state": ctx.open ? "open" : "closed",
     onBlur: (event: React.FocusEvent<HTMLElement>) => {
       (onBlur as ((e: React.FocusEvent<HTMLElement>) => void) | undefined)?.(
@@ -349,19 +361,22 @@ function TooltipTrigger({
     ref: setRef,
   };
 
-  if (asChild && React.isValidElement(children)) {
-    return React.cloneElement(
-      children as React.ReactElement<Record<string, unknown>>,
-      handlers
-    );
+  if (child) {
+    const childClassName =
+      typeof child.props.className === "string"
+        ? child.props.className
+        : undefined;
+    return React.cloneElement(child, {
+      ...handlers,
+      className: cn(cursorClassName, childClassName, className),
+    });
   }
 
-  const Comp = (as ?? "button") as React.ElementType;
   const isNativeButton = Comp === "button";
 
   return (
     <Comp
-      data-slot="tooltip-trigger"
+      className={cn(cursorClassName, className)}
       type={isNativeButton ? ((props.type as string) ?? "button") : undefined}
       {...props}
       {...handlers}
@@ -514,7 +529,7 @@ function TooltipContent({
 
   const arrowSize = 8;
   const arrowStyle: React.CSSProperties = {
-    background: "var(--foreground)",
+    backgroundColor: "inherit",
     height: arrowSize,
     position: "absolute",
     transform: "rotate(45deg)",

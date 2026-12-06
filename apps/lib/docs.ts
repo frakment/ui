@@ -71,6 +71,8 @@ export const docsImageRoute = `${ROUTES.OG}${ROUTES.DOCS}`;
 export const pagesNew: ReadonlySet<string> = new Set([
   "/docs/blocks/login-form",
   "/docs/blocks/signup-form",
+  "/docs/blocks/testimonial",
+  "/docs/blocks/kanban",
 ]);
 
 export interface NavItem {

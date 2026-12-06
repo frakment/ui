@@ -15,6 +15,8 @@ const ProgressContext = React.createContext<{ value?: number }>({});
 type ProgressProps = Omit<React.ComponentProps<"div">, "role"> & {
   "aria-label"?: string;
   children?: React.ReactNode;
+  indicatorClassName?: string;
+  indicatorColor?: string;
   max?: number;
   min?: number;
   motion?: string;
@@ -58,6 +60,8 @@ function useProgressIndicatorStyle(
 
 function ProgressBar({
   className,
+  indicatorClassName,
+  indicatorColor,
   max = 100,
   min = 0,
   motion,
@@ -90,11 +94,15 @@ function ProgressBar({
       <div
         className={cn(
           "bg-primary size-full flex-1",
+          indicatorClassName,
           motion === undefined && "transition-transform duration-500 ease-out"
         )}
         data-slot="progress-indicator"
         ref={internalRef}
-        style={indicatorStyle}
+        style={{
+          ...indicatorStyle,
+          ...(indicatorColor ? { backgroundColor: indicatorColor } : {}),
+        }}
       />
     </div>
   );

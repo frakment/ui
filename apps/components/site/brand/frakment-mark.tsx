@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 import { forwardRef } from "react";
-import { frakmentMarkPath, frakmentMarkViewBox } from "@/lib/frakment-mark";
+import { frakmentMarkSizes, getFrakmentMarkVariant } from "@/lib/frakment-mark";
 
 export interface FrakmentMarkProps extends SVGProps<SVGSVGElement> {
   color?: string;
@@ -22,6 +22,10 @@ export const FrakmentMark = forwardRef<SVGSVGElement, FrakmentMarkProps>(
   ) => {
     const resolvedWidth = width ?? size ?? 32;
     const resolvedHeight = height ?? size ?? 32;
+    const numericSize = Number(size ?? width ?? height ?? 32);
+    const mark = getFrakmentMarkVariant(
+      Number.isFinite(numericSize) ? numericSize : 32
+    );
 
     return (
       <svg
@@ -30,13 +34,13 @@ export const FrakmentMark = forwardRef<SVGSVGElement, FrakmentMarkProps>(
         height={resolvedHeight}
         ref={ref}
         role="img"
-        viewBox={frakmentMarkViewBox}
+        viewBox={mark.viewBox}
         width={resolvedWidth}
         xmlns="http://www.w3.org/2000/svg"
         {...props}
       >
         <title>{title}</title>
-        <path d={frakmentMarkPath} fill={color} />
+        <path d={mark.path} fill={color} fillRule="evenodd" />
       </svg>
     );
   }
@@ -44,7 +48,9 @@ export const FrakmentMark = forwardRef<SVGSVGElement, FrakmentMarkProps>(
 
 FrakmentMark.displayName = "FrakmentMark";
 
+const defaultMark = frakmentMarkSizes[32];
+
 export const getFrakmentMarkSvg = (color: string) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="${frakmentMarkViewBox}" fill="none"><path d="${frakmentMarkPath}" fill="${color}"/></svg>`;
+  `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="${defaultMark.viewBox}" fill="none"><path d="${defaultMark.path}" fill="${color}" fill-rule="evenodd"/></svg>`;
 
 export default FrakmentMark;

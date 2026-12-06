@@ -51,7 +51,11 @@ import { Progress } from "@/components/ui/progress";
 
 ```tsx
 <Progress value={60} />
+<Progress indicatorClassName="bg-emerald-500" value={60} />
+<Progress indicatorColor="#0ea5e9" value={60} />
 ```
+
+Use `indicatorClassName` to customize the filled portion with CSS utilities, or `indicatorColor` to set an arbitrary fill color (such as a hex or rgb value) without changing the track. Works for any usage, not just kanban.
 
 ## Examples
 
@@ -88,6 +92,8 @@ Pass `ProgressLabel` and `ProgressValue` as children to render a header row abov
 <PropsTable
   rows={[
     { name: "value", type: "number", description: "Current progress. Values outside min..max are clamped." },
+    { name: "indicatorClassName", type: "string", description: "Additional classes for the filled indicator, such as a background color utility." },
+    { name: "indicatorColor", type: "string", description: "Arbitrary fill color for the indicator, such as a hex or rgb value. Overrides the default color when set." },
     { name: "min", type: "number", defaultValue: "0", description: "Minimum value." },
     { name: "max", type: "number", defaultValue: "100", description: "Maximum value." },
     { name: "motion", type: "string", description: "CSS transition override for the indicator; e.g. 300 ease-out or 500 cubic-bezier(...). Respects prefers-reduced-motion." },

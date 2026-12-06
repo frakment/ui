@@ -1,0 +1,292 @@
+---
+title: Kanban
+description: A CRM-style Kanban board with deal cards, win probabilities, and assignee avatars.
+---
+
+import { Kanban } from "@/examples/kanban";
+import { KanbanSingle } from "@/examples/kanban-single";
+
+<Kanban />
+
+Kanban displays a responsive sales pipeline organized into columns. Each column contains deal cards showing company details, win probability, assignee avatar, location, region, close date, amount, label, and forecast note.
+
+Deal cards can be dragged between columns. The card follows the pointer while a ghost placeholder marks the drop position, and remaining cards shift with a FLIP animation to make room. Press Escape during a drag to cancel and return the card to its original position.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+  <TabsContent value="cli">
+
+```bash
+npx frakment add avatar badge card progress
+npm install lucide-react
+```
+
+The Avatar, Badge, Card, and Progress primitives provide the components used by the board.
+
+  </TabsContent>
+
+  <TabsContent value="manual">
+    <Steps className="mb-0 pt-2">
+      <Step>Install the icon dependency.</Step>
+
+      ```bash
+      npm install lucide-react
+      ```
+
+      <Step>Copy the Avatar, Badge, Card, and Progress primitives into your project.</Step>
+
+      <ComponentSource name="avatar" title="components/ui/avatar.tsx" />
+      <ComponentSource name="badge" title="components/ui/badge.tsx" />
+      <ComponentSource name="card" title="components/ui/card.tsx" />
+      <ComponentSource name="progress" title="components/ui/progress.tsx" />
+
+      <Step>Copy the Kanban block source into your project.</Step>
+
+      <ComponentSource src="examples/kanban.tsx" title="components/blocks/kanban.tsx" />
+
+      <Step>Replace the sample avatar URLs with images available in your public directory.</Step>
+
+      <Step>Update the import paths to match your project setup.</Step>
+    </Steps>
+
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx title="kanban.tsx"
+import { Kanban } from "@/components/blocks/kanban";
+
+export function ProjectBoard() {
+  return <Kanban />;
+}
+```
+
+The board stacks its columns on narrow screens, uses two columns on medium screens, and displays all three columns on wide screens.
+
+The typed column and deal data in `kanban.tsx` supplies each card, and each column total is calculated from its deals.
+
+While a deal is being dragged, the full card follows the pointer while a translucent placeholder stays in its original slot, then slides to the hovered drop position; after it arrives, it reserves space there and the cards shift to make room before release.
+
+Dropping on a card inserts before it, while dropping in open column space appends it.
+
+Press Escape during a drag to cancel and return the card to its original position.
+
+The column drag handle and plus icon are decorative and do not implement column movement or adding deals.
+
+### Custom columns and deals
+
+Edit the `columns` array in `kanban.tsx` to change the sales pipeline. Each column has an `id`, `title`, `colorClass`, and `deals`. Each deal has an `id`, `company`, `opportunity`, `industry`, `avatar`, `initials`, `probability`, `location`, `region`, `closeDate`, `amount`, `label`, and `forecast`.
+
+```tsx
+import type { KanbanColumnData, KanbanDeal } from "@/examples/kanban";
+
+const columns: KanbanColumnData[] = [
+  {
+    id: "qualified",
+    title: "Qualified",
+    colorClass: "bg-blue-500",
+    deals: [
+      {
+        id: "deal-1",
+        company: "Northstar Health",
+        opportunity: "Platform",
+        industry: "Health",
+        avatar: "/avatars/female-l-1.avif",
+        initials: "NH",
+        probability: 68,
+        location: "Seattle, WA",
+        region: "NA-West",
+        closeDate: "Dec 18, 2026",
+        amount: 58_000,
+        label: "New",
+        forecast: "Discovery complete",
+      },
+    ],
+  },
+];
+```
+
+### Single-column example
+
+Use one pipeline column with a single deal card when a compact Kanban view is enough.
+
+<ComponentPreview
+  name="kanban-single"
+  title="kanban-single.tsx"
+  src="examples/kanban-single.tsx"
+  hideCode
+  previewClassName="h-auto p-8"
+>
+  <KanbanSingle />
+</ComponentPreview>
+
+<ComponentSource
+  src="examples/kanban-single.tsx"
+  title="components/blocks/kanban-single.tsx"
+/>
+
+The single-column example reuses `KanbanColumn` from `kanban.tsx` and supplies a separate deal record.
+
+## Anatomy
+
+```text
+Kanban
+└── Responsive sales pipeline
+    └── KanbanColumn
+        ├── Stage and calculated deal total
+        └── Deal cards
+            ├── Company, opportunity, and industry
+            ├── Assignee avatar and win probability
+            ├── Location, region, close date, and amount
+            └── Deal label and forecast note
+```
+
+Each column renders its own deals through the shared `KanbanColumn` component.
+
+## Data Types
+
+### KanbanColumnData
+
+```tsx
+interface KanbanColumnData {
+  colorClass: string;
+  deals: KanbanDeal[];
+  id: string;
+  title: string;
+}
+```
+
+| Field        | Type           | Description                                                  |
+| ------------ | -------------- | ------------------------------------------------------------ |
+| `id`         | `string`       | Unique column identifier.                                    |
+| `title`      | `string`       | Column heading displayed in the header.                      |
+| `colorClass` | `string`       | Tailwind background color utility for the column marker dot. |
+| `deals`      | `KanbanDeal[]` | Deals rendered in this column.                               |
+
+### KanbanDeal
+
+```tsx
+interface KanbanDeal {
+  amount: number;
+  avatar: string;
+  closeDate: string;
+  company: string;
+  forecast: string;
+  id: string;
+  industry: string;
+  initials: string;
+  label: string;
+  location: string;
+  opportunity: string;
+  probability: number;
+  region: string;
+}
+```
+
+| Field         | Type     | Description                                                   |
+| ------------- | -------- | ------------------------------------------------------------- |
+| `id`          | `string` | Unique deal identifier.                                       |
+| `company`     | `string` | Deal company name.                                            |
+| `opportunity` | `string` | Opportunity description.                                      |
+| `industry`    | `string` | Industry label shown under the company.                       |
+| `avatar`      | `string` | Image URL for the assignee avatar.                            |
+| `initials`    | `string` | Fallback initials shown when the avatar image is unavailable. |
+| `probability` | `number` | Win probability from 0 to 100, rendered as a progress bar.    |
+| `location`    | `string` | Deal location.                                                |
+| `region`      | `string` | Sales region shown in a badge.                                |
+| `closeDate`   | `string` | Expected close date.                                          |
+| `amount`      | `number` | Deal amount used for the column total.                        |
+| `label`       | `string` | Deal status label shown in a badge.                           |
+| `forecast`    | `string` | Forecast note shown below the amount.                         |
+
+## API
+
+`Kanban` and `KanbanSingle` do not accept props.
+
+Edit the `columns` array in `kanban.tsx` to change the sales pipeline.
+
+| Element            | Description                                                                                                                                            |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `KanbanColumn`     | Reusable column renderer that accepts one `KanbanColumnData` value.                                                                                    |
+| `KanbanColumnData` | Defines a column `id`, `title`, `colorClass`, and its `deals`.                                                                                         |
+| `KanbanDeal`       | Defines each deal's unique `id`, company and opportunity details, avatar, probability, location, region, close date, amount, label, and forecast note. |
+| Column total       | Calculated from the amounts of deals in that column.                                                                                                   |
+| `KanbanSingle`     | Example that reuses `KanbanColumn` with one deal.                                                                                                      |
+
+## Customizing
+
+### Column colors
+
+Set `colorClass` on each column to change the marker dot color in the column header. Use any Tailwind background utility such as `bg-blue-500`, `bg-amber-500`, `bg-violet-500`, or `bg-emerald-500`.
+
+```tsx
+colorClass: "bg-emerald-500",
+```
+
+### Deal progress color
+
+Each deal card renders a `Progress` bar for `probability`. The default fill is `bg-blue-500`. To change it, edit the `indicatorClassName` on the `Progress` element inside `KanbanDealCard` in `kanban.tsx`.
+
+```tsx
+<Progress
+  className="w-full max-w-sm text-xs"
+  indicatorClassName="bg-emerald-500"
+  value={deal.probability}
+>
+```
+
+Use `indicatorColor` to set an arbitrary fill color such as a hex or rgb value:
+
+```tsx
+<Progress
+  className="w-full max-w-sm text-xs"
+  indicatorColor="#0ea5e9"
+  value={deal.probability}
+>
+```
+
+## Drag & Drop
+
+- Click and hold a deal card to pick it up.
+- Drag the card over a column to move it there.
+- The ghost placeholder shows where the card will be inserted.
+- Drop on a card to insert before it, or in open column space to append it.
+- Press Escape or click outside the board to cancel the drag.
+- Cards shift with a FLIP animation to make room for the dropped card.
+- Auto-scroll triggers when the pointer is near the top or bottom edge of the viewport.
+
+The column drag handle and plus icon are decorative and do not implement column movement or adding deals.
+
+## Accessibility
+
+Company names remain visible as text alongside decorative avatar images.
+
+Avatar fallbacks display initials when an image is unavailable.
+
+The progress bar renders `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax` managed automatically.
+
+Keep the drag handle and plus icon decorative unless you connect them to keyboard-operable actions.
+
+## Best Practices
+
+- Give each deal a stable unique `id` and replace the sample pipeline data with records from your application.
+- Use image URLs available to the browser and keep fallback initials for missing images.
+- Add the interaction and persistence behavior required by your application because this block is presentational only.
+- Always show the win probability value through the progress bar so the task state is never ambiguous.
+- Keep animation under 1 second for the FLIP card shifts and ghost transitions.
+- Use `colorClass` consistently per column so users can recognize stages by color at a glance.
+- Test with `prefers-reduced-motion` because the board disables transitions when reduced motion is enabled.
+
+## Related Components
+
+- [Avatar](/docs/components/avatar) — assignee image and fallback.
+- [Badge](/docs/components/badge) — deal labels.
+- [Card](/docs/components/card) — deal surfaces.
+- [Progress](/docs/components/progress) — win probability indicator.

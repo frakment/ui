@@ -17,6 +17,7 @@
       "!**/.changeset",
       "!**/public/r",
       "!**/public/skills",
+      "!**/skills-source",
       "!mdx-components.tsx",
       "!**/mdx-components.tsx",
       "!**/lib/questionnaire"

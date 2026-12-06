@@ -1,5 +1,11 @@
 # frakment
 
+## 6.0.0
+
+### Major Changes
+
+- e8e188a: `frakment init` now replaces the selected global stylesheet with the Frakment design system.
+
 ## 5.0.3
 
 ### Patch Changes

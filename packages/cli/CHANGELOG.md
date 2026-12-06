@@ -1,5 +1,11 @@
 # frakment
 
+## 6.0.2
+
+### Patch Changes
+
+- 9fe0838: Update the published CLI README with the current installation commands and concise usage guide.
+
 ## 6.0.1
 
 ### Patch Changes

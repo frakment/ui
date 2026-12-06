@@ -53,6 +53,20 @@ afterEach(() => {
 });
 
 describe("production public URLs", () => {
+  it("traces dynamically loaded docs sources and workspace root marker", async () => {
+    const { default: nextConfig } = await import("../../next.config");
+
+    expect(nextConfig.outputFileTracingIncludes?.["/*"]).toEqual(
+      expect.arrayContaining([
+        "./examples/**/*",
+        "./registry/**/*",
+        "../packages/cli/templates/**/*",
+        "../pnpm-workspace.yaml",
+      ])
+    );
+    expect(nextConfig.outputFileTracingRoot).toBeTruthy();
+  });
+
   it("prefixes internal MDX links and images with the production base path", async () => {
     useProductionBasePath();
     const { withLocalBasePath } = await import("@/config/base-path");

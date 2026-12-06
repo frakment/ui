@@ -1,7 +1,10 @@
+import path from "node:path";
 import { createMDX } from "fumadocs-mdx/next";
 import type { NextConfig } from "next";
 import { BASE_PATH, withBasePath } from "./config/base-path";
 import { ROUTES } from "./config/routes";
+
+const workspaceRoot = path.resolve(process.cwd(), "..");
 
 const securityHeaders = [
   {
@@ -56,8 +59,14 @@ const nextConfig: NextConfig = {
     ],
   },
   outputFileTracingIncludes: {
-    "/*": ["./registry/**/*"],
+    "/*": [
+      "./examples/**/*",
+      "./registry/**/*",
+      "../packages/cli/templates/**/*",
+      "../pnpm-workspace.yaml",
+    ],
   },
+  outputFileTracingRoot: workspaceRoot,
   redirects() {
     return [
       {

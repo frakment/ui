@@ -1,4 +1,0 @@
-[submodule "apps/skills-source"]
-	path = apps/skills-source
-	url = https://github.com/frakment/skills.git
-	branch = main

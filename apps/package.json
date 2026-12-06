@@ -18,17 +18,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@frakment/skills": "^1.0.2",
     "@icons-pack/react-simple-icons": "^13.16.0",
     "@phosphor-icons/react": "^2.1.10",
     "@tailwindcss/postcss": "^4.3.5",
     "@vercel/analytics": "^2.0.1",
-    "@web-kits/audio": "^0.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "fumadocs-core": "^16.19.8",
     "fumadocs-mdx": "^15.6.4",
     "fumadocs-ui": "^16.19.8",
-    "input-otp": "^1.5.0",
     "jiti": "^2.7.0",
     "jotai": "^3.1.0",
     "lru-cache": "^11.5.4",
@@ -48,7 +47,6 @@
     "tailwind-merge": "^3.7.3",
     "ts-morph": "^28.0.0",
     "use-stick-to-bottom": "^1.1.6",
-    "web-haptics": "^0.0.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {

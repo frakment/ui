@@ -2,9 +2,9 @@
   "skills": [
     {
       "description": "Provider-neutral instructions for discovering, inspecting, and installing Frakment React components through HTTP, MCP, or the CLI.",
-      "digest": "sha256:c1fdb20a8c4b0f1be83a3f59574fcb2aceb9556bde99648d90c80355c2568481",
+      "digest": "sha256:7f773a75ad58b3bd25d4bacb499497abc2a6eb279b58c5bf321f238c79e9224d",
       "name": "frakment-usage",
-      "size": 5498,
+      "size": 4872,
       "title": "Frakment Usage",
       "url": "/skills/frakment-usage/SKILL.md",
       "version": "1.0.2"

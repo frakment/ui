@@ -7,7 +7,7 @@ import { parse } from "yaml";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const appRoot = path.resolve(scriptDir, "../../../apps");
-const sourceRoot = path.join(appRoot, "skills-source/skills");
+const sourceRoot = path.join(appRoot, "node_modules/@frakment/skills/skills");
 const publicRoot = path.join(appRoot, "public");
 const outputRoot = path.join(publicRoot, "skills");
 const skillNamePattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;

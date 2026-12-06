@@ -23,24 +23,14 @@ const fail = (m) => {
 };
 const manifest = JSON.parse(fs.readFileSync(MANIFEST, "utf8"));
 const tracked = [
-  "radix-ui",
   "class-variance-authority",
   "lucide-react",
-  "motion",
-  "input-otp",
-  "sonner",
   "next-themes",
-  "ai",
 ];
 const pats = {
-  ai: /from\s+["']ai["']/,
   "class-variance-authority": /from\s+["']class-variance-authority["']/,
-  "input-otp": /from\s+["']input-otp["']/,
   "lucide-react": /from\s+["']lucide-react["']/,
-  motion: /from\s+["']motion\/react["']|from\s+["']motion["']/,
   "next-themes": /from\s+["']next-themes["']/,
-  "radix-ui": /from\s+["']radix-ui["']|from\s+["']@radix-ui\//,
-  sonner: /from\s+["']sonner["']/,
 };
 console.log("Audit: imports vs manifest");
 for (const c of manifest.components) {

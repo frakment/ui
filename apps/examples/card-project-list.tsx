@@ -17,9 +17,7 @@ export function CardProjectList() {
           <CardDescription>Primitives for product surfaces.</CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-sm">
-            42 components. Radix-based. Copy-paste first.
-          </p>
+          <p className="text-sm">First-party primitives. Copy-paste ready.</p>
         </CardContent>
         <CardFooter>
           <Button size="sm" variant="outline">

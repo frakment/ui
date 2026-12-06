@@ -274,9 +274,9 @@ type ChatMessage = UIMessage<
 type PlanPart = Extract<ChatMessage["parts"][number], { type: "data-plan" }>;
 
 const STEPS = [
-  "Install @base-ui/react",
-  "Replace the Radix imports",
-  "Rename asChild to render",
+  "Review the built-in dialog",
+  "Use Frakment's dialog primitive",
+  "Update dialog props",
   "Run the type checker",
 ];
 
@@ -287,7 +287,7 @@ function _planAt(current: number) {
         index < current ? "done" : index === current ? "running" : "pending",
       title,
     })),
-    title: "Plan: migrate to Base UI",
+    title: "Plan: use built-in primitives",
   } satisfies PlanPart["data"];
 }
 
@@ -299,7 +299,7 @@ const transcript: ChatMessage[] = [
     },
     parts: [
       {
-        text: "Migrate the dialog components to Base UI.",
+        text: "Use Frakment's built-in dialog primitive.",
         type: "text",
       },
     ],
@@ -316,22 +316,22 @@ const transcript: ChatMessage[] = [
           steps: [
             {
               status: "done",
-              title: "Install @base-ui/react",
+              title: "Review the built-in dialog",
             },
             {
               status: "done",
-              title: "Replace the Radix imports",
+              title: "Use Frakment's dialog primitive",
             },
             {
               status: "done",
-              title: "Rename asChild to render",
+              title: "Update dialog props",
             },
             {
               status: "done",
               title: "Run the type checker",
             },
           ],
-          title: "Plan: migrate to Base UI",
+          title: "Plan: use built-in primitives",
         },
         id: "plan",
         type: "data-plan",

@@ -30,7 +30,7 @@ The CLI requires Node.js 22.22.2 or newer.
 
 \`\`\`bash
 npx frakment@latest init
-npx frakment@latest add button
+npx frakment add button
 \`\`\`
 
 The CLI resolves registry dependencies and installs the required npm packages automatically.

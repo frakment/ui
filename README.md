@@ -10,7 +10,7 @@ Composable, accessible and customizable UI primitives for React with motion buil
 
 ```bash
 npx frakment@latest init
-npx frakment@latest add button
+npx frakment add accordion
 ```
 
 - **46 registry entries** across primitives, AI elements, blocks, and utilities
@@ -18,8 +18,6 @@ npx frakment@latest add button
 - **Configurable web transitions** — supported components expose CSS motion controls
 
 Counts refer to registry entries, not individual exports; compound entries may expose multiple related components.
-
-[Hosted documentation](https://www.arrafi.dev/frakment/docs) · [Docs source](./apps/content/docs) · [Components](https://www.arrafi.dev/frakment/docs/components) · [Changelog](https://github.com/frakment/ui/releases)
 
 ## Requirements
 
@@ -34,16 +32,12 @@ npm ci && npm run build
 pnpm install --frozen-lockfile && pnpm build
 ```
 
-See [CONTRIBUTING.md](https://github.com/frakment/ui/blob/main/CONTRIBUTING.md#package-manager) for the full policy, lockfile rules, and troubleshooting.
-
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/frakment/ui/blob/main/CONTRIBUTING.md).
+See [CONTRIBUTING.md](https://github.com/frakment/ui/blob/main/CONTRIBUTING.md) for contribution guidelines, package manager policy, lockfile rules, and troubleshooting.
 
 For questions and community standards, see the [organization Support guide](https://github.com/frakment/.github/blob/main/SUPPORT.md) and [Code of Conduct](https://github.com/frakment/.github/blob/main/CODE_OF_CONDUCT.md); security reports are handled under [SECURITY.md](./SECURITY.md).
 
 ## License
 
-Frakment-authored code in this repository is licensed under MIT; see [LICENSE](./LICENSE).
-
-Third-party code and dependencies retain their respective licenses; see [third-party notices](./docs/legal/THIRD_PARTY_NOTICES.md).
+Licensed under the [MIT License](./LICENSE).

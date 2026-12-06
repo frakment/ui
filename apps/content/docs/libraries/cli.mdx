@@ -54,7 +54,7 @@ The CLI requires Node.js 22.22.2 or newer.
 
 <Callout type="info" title="Multiple components">
   Pass several names in one call — dependencies are deduplicated across the
-  batch. Example: `npx frakment@latest add button card badge`.
+  batch. Example: `npx frakment add button card badge`.
 </Callout>
 
 Before writing files, `add` intersects dependency version ranges requested by all fetched components. It stops with the component names and ranges when those requirements conflict, or when a declared or installed package version is incompatible. Missing packages are installed with the compatible range; `--dry-run` shows the planned dependency changes.
@@ -96,4 +96,4 @@ Specific errors (Tailwind v4 requirement, missing `globals.css`, `src/` layout) 
 
 ## License
 
-Frakment-authored CLI code is licensed under MIT for personal, educational, and commercial use. Third-party dependencies retain their respective licenses; see the [third-party notices](https://github.com/frakment/ui/blob/main/docs/legal/THIRD_PARTY_NOTICES.md).
+Frakment-authored CLI code is licensed under MIT for personal, educational, and commercial use. Third-party dependencies retain their respective licenses.

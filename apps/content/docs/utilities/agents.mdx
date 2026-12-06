@@ -42,7 +42,7 @@ Chat interface with auto-scroll and animated turns
 
 Components: message, avatar
 
-Install: npx frakment@latest add message
+Install: npx frakment add message
 
 message includes the message, bubble, scroll, and animated message primitives. Add avatar separately.
 ```
@@ -59,7 +59,7 @@ The agent calls `get_install_command`:
 MCP responds:
 
 ```bash
-npx frakment@latest add message
+npx frakment add message
 ```
 
 `message` includes the message, bubble, scroll, and animated message primitives. Add `avatar` separately if needed.
@@ -85,7 +85,7 @@ Agent activity view with trace steps and code output
 
 Components: trace, code-block
 
-Install: npx frakment@latest add trace code-block
+Install: npx frakment add trace code-block
 
 trace pulls collapsible and shimmer; code-block pulls button.
 ```
@@ -102,7 +102,7 @@ The agent calls `get_install_command`:
 MCP responds:
 
 ```bash
-npx frakment@latest add trace
+npx frakment add trace
 ```
 
 `trace` pulls `collapsible` and `shimmer`. `compose` includes all requested components in its install command.
@@ -128,7 +128,7 @@ Accessible login form with remember-me toggle
 
 Components: field, label, input, button, checkbox
 
-Install: npx frakment@latest add field input button checkbox
+Install: npx frakment add field input button checkbox
 
 field pulls label and separator; the CLI resolves registry dependencies for all components.
 ```
@@ -145,7 +145,7 @@ The agent calls `get_install_command`:
 MCP responds:
 
 ```bash
-npx frakment@latest add field
+npx frakment add field
 ```
 
 `field` pulls `label` and `separator`.

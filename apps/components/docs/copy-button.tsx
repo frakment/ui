@@ -15,10 +15,8 @@ import { trackEvent } from "@/lib/events";
 import { CheckIcon, CopyIcon } from "@/lib/icons";
 import { cn } from "@/lib/utils";
 
-export interface CopyButtonProps extends Omit<
-  React.ComponentProps<typeof Button>,
-  "value"
-> {
+export interface CopyButtonProps
+  extends Omit<React.ComponentProps<typeof Button>, "value"> {
   event?: Event["name"];
   showTooltip?: boolean;
   src?: string;
@@ -54,7 +52,7 @@ export const CopyButton = ({
 
       if (!hasCopied) {
         toast.error(
-          "Could not copy to clipboard. Check browser permissions and try again.",
+          "Could not copy to clipboard. Check browser permissions and try again."
         );
         return;
       }
@@ -78,8 +76,8 @@ export const CopyButton = ({
       className={cn(
         children
           ? ""
-          : "bg-code absolute top-1.5 cursor-pointer right-2 z-10 size-7 hover:opacity-100 focus-visible:opacity-100",
-        className,
+          : "bg-code absolute top-1.5 right-2 z-10 size-7 cursor-pointer hover:opacity-100 focus-visible:opacity-100",
+        className
       )}
       data-slot="copy-button"
       onClick={handleCopy}

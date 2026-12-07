@@ -1,10 +1,10 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { getTransition, parseMotion, useReducedMotion } from "@/lib/motion";
-import { cn } from "@/lib/utils";
 import * as React from "react";
 import { createPortal } from "react-dom";
+import { Button } from "@/components/ui/button";
+import { useReducedMotion } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 interface AlertDialogContextValue {
   contentRef: React.RefObject<HTMLDivElement | null>;
@@ -24,7 +24,9 @@ const AlertDialogContext = React.createContext<AlertDialogContextValue | null>(
 function useAlertDialogContext(): AlertDialogContextValue {
   const ctx = React.useContext(AlertDialogContext);
   if (!ctx) {
-    throw new Error("Alert dialog components must be used within <AlertDialog>.");
+    throw new Error(
+      "Alert dialog components must be used within <AlertDialog>."
+    );
   }
   return ctx;
 }
@@ -36,9 +38,9 @@ function getFocusable(root: HTMLElement | null): HTMLElement[] {
   if (!root) {
     return [];
   }
-  return Array.from(root.querySelectorAll<HTMLElement>(focusableSelector)).filter(
-    (el) => !el.hasAttribute("disabled") && el.offsetParent !== null
-  );
+  return Array.from(
+    root.querySelectorAll<HTMLElement>(focusableSelector)
+  ).filter((el) => !el.hasAttribute("disabled") && el.offsetParent !== null);
 }
 
 interface AlertDialogProps {
@@ -166,7 +168,11 @@ type AlertDialogOverlayProps = React.ComponentPropsWithoutRef<"div"> & {
   motion?: string;
 };
 
-function AlertDialogOverlay({ className, style, ...props }: AlertDialogOverlayProps) {
+function AlertDialogOverlay({
+  className,
+  style,
+  ...props
+}: AlertDialogOverlayProps) {
   const ctx = useAlertDialogContext();
   return (
     <div
@@ -293,7 +299,7 @@ function AlertDialogContent({
         aria-labelledby={titleId ?? undefined}
         aria-modal="true"
         className={cn(
-          "bg-popover fixed top-1/2 left-1/2 z-50 grid w-full gap-4 rounded-xl p-4 text-popover-foreground ring-1 ring-foreground/10",
+          "bg-popover text-popover-foreground ring-foreground/10 fixed top-1/2 left-1/2 z-50 grid w-full gap-4 rounded-xl p-4 ring-1",
           size === "default" && "max-w-xs sm:max-w-sm",
           size === "sm" && "max-w-xs",
           className
@@ -340,7 +346,7 @@ const AlertDialogFooter = ({
 }: React.ComponentProps<"div">) => (
   <div
     className={cn(
-      "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end",
+      "bg-muted/50 -mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t p-4 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end",
       className
     )}
     data-slot="alert-dialog-footer"
@@ -354,7 +360,7 @@ const AlertDialogMedia = ({
 }: React.ComponentProps<"div">) => (
   <div
     className={cn(
-      "mb-2 inline-flex size-10 items-center justify-center rounded-md bg-muted *:[svg:not([class*='size-'])]:size-6",
+      "bg-muted mb-2 inline-flex size-10 items-center justify-center rounded-md *:[svg:not([class*='size-'])]:size-6",
       className
     )}
     data-slot="alert-dialog-media"
@@ -398,7 +404,7 @@ const AlertDialogDescription = ({
   }, [ctx, descId]);
   return (
     <p
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn("text-muted-foreground text-sm", className)}
       data-slot="alert-dialog-description"
       id={descId}
       {...props}
@@ -418,10 +424,10 @@ const AlertDialogAction = ({
   const ctx = useAlertDialogContext();
   return (
     <Button
-      variant={variant}
-      size={size}
-      onClick={() => ctx.setOpen(false)}
       className={className}
+      onClick={() => ctx.setOpen(false)}
+      size={size}
+      variant={variant}
       {...props}
     />
   );
@@ -439,10 +445,10 @@ const AlertDialogCancel = ({
   const ctx = useAlertDialogContext();
   return (
     <Button
-      variant={variant}
-      size={size}
-      onClick={() => ctx.setOpen(false)}
       className={className}
+      onClick={() => ctx.setOpen(false)}
+      size={size}
+      variant={variant}
       {...props}
     />
   );

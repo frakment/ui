@@ -191,6 +191,13 @@
     },
     {
       "deprecated": false,
+      "description": "A callout for important information or feedback.",
+      "name": "alert",
+      "title": "Alert",
+      "version": "0.0.0"
+    },
+    {
+      "deprecated": false,
       "description": "Maintains a fixed width-to-height ratio for its content.",
       "name": "aspect-ratio",
       "title": "Aspect Ratio",

@@ -1,0 +1,178 @@
+﻿---
+title: Alert Dialog
+description: A modal dialog that interrupts the user with important content and expects a response.
+---
+
+import { AlertDialogDemo } from "@/examples/alert-dialog-demo";
+import { AlertDialogBasic } from "@/examples/alert-dialog-basic";
+import { AlertDialogSmall } from "@/examples/alert-dialog-small";
+
+<ComponentPreview name="alert-dialog" title="alert-dialog.tsx">
+  <AlertDialogDemo />
+</ComponentPreview>
+
+Alert Dialog is a modal dialog that interrupts the user with important content and expects a response.
+
+## Installation
+
+<CodeTabs>
+  <TabsList>
+    <TabsTrigger value="cli">Command</TabsTrigger>
+    <TabsTrigger value="manual">Manual</TabsTrigger>
+  </TabsList>
+
+<TabsContent value="cli">
+
+```bash
+npx frakment add alert-dialog
+```
+
+</TabsContent>
+
+  <TabsContent value="manual">
+    <Steps className="mb-0 pt-2">
+      <Step>Copy and paste the following code into your project.</Step>
+
+      <ComponentSource name="alert-dialog" title="components/ui/alert-dialog.tsx" />
+
+      <Step>Update the import paths to match your project setup.</Step>
+    </Steps>
+
+  </TabsContent>
+</CodeTabs>
+
+## Usage
+
+```tsx title="alert-dialog.tsx"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+```
+
+```tsx title="alert-dialog.tsx"
+<AlertDialog>
+  <AlertDialogTrigger asChild>
+    <Button variant="outline">Show Dialog</Button>
+  </AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+      <AlertDialogDescription>
+        This action cannot be undone.
+      </AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction>Continue</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+## Basic
+
+<ComponentPreview name="alert-dialog-basic" title="alert-dialog-basic.tsx" src="examples/alert-dialog-basic.tsx">
+  <AlertDialogBasic />
+</ComponentPreview>
+
+## Small
+
+<ComponentPreview name="alert-dialog-small" title="alert-dialog-small.tsx" src="examples/alert-dialog-small.tsx">
+  <AlertDialogSmall />
+</ComponentPreview>
+
+## Agent skill
+
+<ComponentAgentSkill name="alert-dialog" />
+
+## API Reference
+
+### AlertDialog
+
+<PropsTable
+  rows={[
+    {
+      name: "open",
+      type: "boolean",
+      description: "Controlled open state.",
+    },
+    {
+      name: "defaultOpen",
+      type: "boolean",
+      default: "false",
+      description: "Initial open state when uncontrolled.",
+    },
+    {
+      name: "onOpenChange",
+      type: "function",
+      description: "Called when the open state changes.",
+    },
+  ]}
+/>
+
+### AlertDialogContent
+
+<PropsTable
+  rows={[
+    {
+      name: "size",
+      type: "default | sm",
+      default: "default",
+      description: "The size of the dialog.",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "Additional class names applied to the content.",
+    },
+  ]}
+/>
+
+### AlertDialogTitle
+
+<PropsTable
+  rows={[
+    {
+      name: "className",
+      type: "string",
+      description: "Additional class names applied to the title.",
+    },
+  ]}
+/>
+
+### AlertDialogDescription
+
+<PropsTable
+  rows={[
+    {
+      name: "className",
+      type: "string",
+      description: "Additional class names applied to the description.",
+    },
+  ]}
+/>
+
+## Accessibility
+
+- The Alert Dialog has `role="alertdialog"` for screen reader announcements.
+- Focus is trapped within the dialog while open.
+- Press `Escape` to dismiss.
+
+## Best Practices
+
+- **Use for destructive or irreversible actions.**
+- **Keep the title and description concise.**
+- **Provide a clear cancel action.**
+
+## Related Components
+
+- [Dialog](/docs/components/dialog) — general-purpose modal
+- [Alert](/docs/components/alert) — inline callout

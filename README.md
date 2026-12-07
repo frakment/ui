@@ -15,7 +15,7 @@ npx frakment add accordion
 
 Inspired by shadcn/ui’s visual style, Frakment offers its own independently developed components.
 
-- **46 registry entries** across primitives, AI elements, blocks, and utilities
+- **53 registry entries** across primitives, AI elements, blocks, and utilities
 - **Accessibility checks** — selected web components have axe tests and focused keyboard/ARIA interaction tests
 - **Configurable web transitions** — supported components expose CSS motion controls
 

@@ -2,7 +2,7 @@
   "title": "Components",
   "root": true,
   "pages": [
-    "accordion",
+    "accordion","alert","alert-dialog",
     "aspect-ratio",
     "attachment",
     "avatar",

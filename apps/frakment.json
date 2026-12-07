@@ -315,6 +315,16 @@
       "type": "registry:ui"
     },
     {
+      "name": "alert-dialog",
+      "title": "Alert Dialog",
+      "description": "A modal dialog that interrupts the user with important content and expects a response.",
+      "source": "registry/alert-dialog.tsx",
+      "target": "components/ui/alert-dialog.tsx",
+      "dependencies": [],
+      "registryDependencies": [],
+      "type": "registry:ui"
+    },
+    {
       "name": "aspect-ratio",
       "title": "Aspect Ratio",
       "description": "Maintains a fixed width-to-height ratio for its content.",

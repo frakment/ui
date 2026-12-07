@@ -198,6 +198,13 @@
     },
     {
       "deprecated": false,
+      "description": "A modal dialog that interrupts the user with important content and expects a response.",
+      "name": "alert-dialog",
+      "title": "Alert Dialog",
+      "version": "0.0.0"
+    },
+    {
+      "deprecated": false,
       "description": "Maintains a fixed width-to-height ratio for its content.",
       "name": "aspect-ratio",
       "title": "Aspect Ratio",

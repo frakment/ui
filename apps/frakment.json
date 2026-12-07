@@ -305,6 +305,16 @@
       "type": "registry:ui"
     },
     {
+      "name": "alert",
+      "title": "Alert",
+      "description": "A callout for important information or feedback.",
+      "source": "registry/alert.tsx",
+      "target": "components/ui/alert.tsx",
+      "dependencies": ["class-variance-authority@^0.7.1"],
+      "registryDependencies": [],
+      "type": "registry:ui"
+    },
+    {
       "name": "aspect-ratio",
       "title": "Aspect Ratio",
       "description": "Maintains a fixed width-to-height ratio for its content.",

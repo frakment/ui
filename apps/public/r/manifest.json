@@ -1,6 +1,7 @@
 {
   "files": {
     "accordion.json": "sha256:a03ae78ca55448fefb3f64849f71b91f966afff74b41fc84c76d587e43b82298",
+    "alert.json": "sha256:dc70c7240e2bf6fe46b2f915bf50fd162fce6e06f90906fc6458f1bb02908ea0",
     "aspect-ratio.json": "sha256:ee2a7e0a07c68fc92082fa66c411fc30e5e37093fb034d38a29150208951b320",
     "attachment.json": "sha256:64fe3af7ae6a04986d5f7e6669dabd3d2b75516b9d244fca2d8272398ea88762",
     "avatar.json": "sha256:ada3f3946f7a80dca2be628d6fd28098fad0715e8d9e6e445f6afffd3f14315e",
@@ -22,7 +23,7 @@
     "empty.json": "sha256:78828815d58f85abf23731f916e31f4696ac631bb78d97b2bf338eadb9fa9986",
     "field.json": "sha256:e46f3c74345aa1fc8cddb10dab4b71dfd7f99582b35d6b4bd62ff0e8e174502e",
     "hover-card.json": "sha256:4979bb7dd717f4ef00e5a9f22b4106d87891e923f19f4e3701b4948d533f9ff1",
-    "index.json": "sha256:f0628137ef5000a5d03c24b659c1c5180baa9910d580a161a9af9544ce3ad539",
+    "index.json": "sha256:acc593cc2c8a77e465741a59a26125e841311a2f250bb9d3e2ca370a9d7409ad",
     "input-group.json": "sha256:9798407d80eabe17d1de595321ff9d7767a0bdfccd78d3d43657623d633d2fe4",
     "input-otp.json": "sha256:92feda4fb13f16e57a547e889276f9056a000a8f4a2872a0623f70365ca02f44",
     "input.json": "sha256:6a93f6537034a96b74d8850ab490e9427b6749d197139f80c37cb8a1960f3beb",

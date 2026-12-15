@@ -53,6 +53,7 @@
     "@types/node": "^26.6.11",
     "doclify-guardrail": "2.0.3",
     "lightningcss": "1.33.0",
+    "next": "^16.5.1",
     "playwright": "^1.65.2",
     "textlint": "16.1.4",
     "textlint-plugin-mdx": "1.1.0",

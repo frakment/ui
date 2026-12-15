@@ -1,9 +1,10 @@
 import type { Node as PageTreeNode } from "fumadocs-core/page-tree";
 import type { InferPageType } from "fumadocs-core/source";
 import { loader } from "fumadocs-core/source";
+import { metaSchema, pageSchema } from "fumadocs-core/source/schema";
+import { defineDocs } from "fumadocs-mdx/macro";
 import type { ReactNode } from "react";
 
-import { docs } from "@/.source/server";
 import { NewDot } from "@/components/docs/new-dot";
 import { withBasePath } from "@/config/base-path";
 import { ROUTES } from "@/config/routes";
@@ -14,6 +15,19 @@ import {
   normalizeActivePath,
   pagesNew,
 } from "@/lib/docs";
+
+const docs = defineDocs({
+  dir: "content/docs",
+  docs: {
+    postprocess: {
+      includeProcessedMarkdown: true,
+    },
+    schema: pageSchema,
+  },
+  meta: {
+    schema: metaSchema,
+  },
+});
 
 const baseSource = loader({
   baseUrl: ROUTES.DOCS,

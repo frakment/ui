@@ -124,6 +124,7 @@ const Page = async (props: { params: Promise<{ slug?: string[] }> }) => {
   }
 
   const doc = page.data;
+  const { toc } = await doc.load();
   const MdxContent = doc.body;
   const _isChangelog = params.slug?.[0] === "changelog";
   const neighbours = getNeighbours(params.slug, page.url);
@@ -257,9 +258,9 @@ const Page = async (props: { params: Promise<{ slug?: string[] }> }) => {
           </div>
           <div className="sticky top-[calc(var(--header-height)+1px)] z-30 ml-auto hidden h-[calc(100svh-var(--footer-height)+2rem)] w-72 flex-col gap-4 overflow-hidden overscroll-none pb-8 xl:flex">
             <div className="h-(--top-spacing) shrink-0" />
-            {doc.toc?.length ? (
+            {toc.length ? (
               <div className="no-scrollbar mx-8 overflow-y-auto">
-                <DocsTableOfContents toc={doc.toc} />
+                <DocsTableOfContents toc={toc} />
               </div>
             ) : null}
           </div>

@@ -166,10 +166,10 @@ describe("production public URLs", () => {
     }
     const headerRules = await nextConfig.headers();
     const homepageRule = headerRules.find(
-      (rule) => rule.source === "/frakment/"
+      (rule: { source: string }) => rule.source === "/frakment/"
     );
     const linkHeader = homepageRule?.headers.find(
-      (header) => header.key === "Link"
+      (header: { key: string; value: string }) => header.key === "Link"
     )?.value;
     if (!linkHeader) {
       throw new Error("The homepage response is missing its Link header.");

@@ -4,14 +4,14 @@
       "frontmatter": {
         "name": "frakment-usage",
         "description": "Provider-neutral instructions for discovering, inspecting, and installing Frakment React components through HTTP, MCP, or the CLI.",
-        "version": "1.0.2"
+        "version": "1.0.3"
       },
       "resources": [
         {
-          "digest": "sha256:7f773a75ad58b3bd25d4bacb499497abc2a6eb279b58c5bf321f238c79e9224d",
+          "digest": "sha256:3a79e16df23ba167eb877b0e1ce0ef2d8202c830bef7294b061f8b8b518218ff",
           "mimeType": "text/markdown",
           "path": "skills/frakment-usage/SKILL.md",
-          "size": 4872,
+          "size": 5498,
           "uri": "skill://frakment/frakment-usage/SKILL.md"
         }
       ],

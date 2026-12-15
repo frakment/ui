@@ -139,6 +139,10 @@ const nextConfig: NextConfig = {
   },
 };
 
-const withMDX = createMDX({});
+const withMDX = createMDX({
+  macro: {
+    include: ["**/*.tsx"],
+  },
+});
 
 export default withMDX(nextConfig);

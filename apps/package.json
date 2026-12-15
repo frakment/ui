@@ -8,7 +8,6 @@
     "assets:install": "node ../tooling/assets/install-assets.ts",
     "build": "cross-env NEXT_WORKER_THREADS=1 next build",
     "dev": "next dev",
-    "postinstall": "fumadocs-mdx",
     "registry:audit": "node ../tooling/registry/web/audit-registry.ts",
     "registry:build": "node ../tooling/registry/web/build-registry.ts",
     "registry:validate": "node ../tooling/registry/web/validate-manifest.ts",

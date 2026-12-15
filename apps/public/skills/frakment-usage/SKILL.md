@@ -1,7 +1,7 @@
 ---
 name: frakment-usage
 description: Provider-neutral instructions for discovering, inspecting, and installing Frakment React components through HTTP, MCP, or the CLI.
-version: 1.0.2
+version: 1.0.3
 ---
 
 # Frakment Usage
@@ -96,6 +96,18 @@ Example:
 
 The `chat` scenario returns `message` and `avatar` with an install command for `message`; add `avatar` separately if the design needs it.
 
+## Command component
+
+The `command` component provides searchable grouped options, keyboard navigation, disabled items, selection callbacks, and shortcut labels.
+
+Install it with `npx frakment add command`; the CLI also adds the Dialog component required by `CommandDialog`.
+
+Read https://www.arrafi.dev/frakment/docs/components/command for the complete API, keyboard behavior, accessibility details, and five usage examples.
+
+Set explicit unique `value` props when labels repeat, and use `keywords` for additional searchable terms.
+
+Custom wrapper components are supported when they render `CommandItem` inside the `Command` tree.
+
 ## Discover and install
 
 Use the registry index to find a component.
@@ -105,7 +117,7 @@ Use the registry index to find a component.
 3. **Install** with the CLI from the target project:
 
    ```bash
-   npx frakment@latest add <name>
+   npx frakment add <name>
    ```
 
    The CLI resolves `registryDependencies` recursively and installs npm dependencies automatically.

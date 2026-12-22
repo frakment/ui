@@ -280,10 +280,28 @@ Skills are instructions, not executable tools; the server does not run them, exe
       default: "https://www.arrafi.dev/frakment",
       description: "Registry root URL without the trailing `/r` path; custom registries are not covered by Frakment's Sigstore verification.",
     },
+    {
+      name: "MCP_CACHE_TTL",
+      type: "number",
+      default: "0",
+      description: "Whole seconds to keep the component index in memory. Unset or `0` fetches it on every call.",
+    },
   ]}
 />
 
 The official registry responses are verified against a Sigstore-signed manifest, while custom registry endpoints are not covered by this verification policy.
+
+### Index cache
+
+With `MCP_CACHE_TTL` set, a registry change can take up to that many seconds to appear.
+
+An expired index is fetched again and is never served if that fetch fails.
+
+An official index is cached only after it matches the signed manifest.
+
+The cache covers `list_components`, `search_components`, `get_install_command`, `fetch_components`, and `component_dependencies`.
+
+Component files, skills, `health_check`, and `component_health` are always fetched.
 
 ## Troubleshooting
 
